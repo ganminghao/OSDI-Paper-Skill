@@ -1,0 +1,6 @@
+{
+ "total_tokens": 0,
+ "duration_ms": 206100,
+ "total_duration_seconds": 206.1,
+ "note": "tokens not captured by orchestrator; duration approximated from output file mtime minus launch time"
+}

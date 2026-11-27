@@ -1,0 +1,77 @@
+% OSDI-style paper skeleton (two-column, 10pt). Adapt to the official USENIX template
+% (usenix2019_v3.sty or the current OSDI call-for-papers style) before submission.
+% Page budget: OSDI technical content is 12 pages excluding references (check the current CFP).
+% Word-share targets come from OSDI '22-'26 full texts: Intro ~11%, Eval ~25-30% when measured
+% over technical sections, Related Work ~3-5%.
+\documentclass[letterpaper,twocolumn,10pt]{article}
+\usepackage{usenix2019_v3}   % official style file; replace if the CFP ships a newer one
+\usepackage{xspace,booktabs,graphicx,amsmath,amssymb,enumitem,hyperref,cleveref}
+
+% ---- macros ----
+\newcommand{\sys}{\textsc{SysName}\xspace}          % rename once; use everywhere
+\newcommand{\para}[1]{\vspace{2pt}\noindent\textbf{#1.}\xspace}  % run-in bold paragraph heads
+\newcommand{\RQ}[1]{\textbf{RQ#1}}
+\newcommand{\todo}[1]{{\color{red}[TODO: #1]}}
+
+\begin{document}
+\date{}
+\title{\sys: Short Subtitle That States What It Does or Enables}   % ~9 words total
+\author{Anonymous Authors}
+\maketitle
+
+\begin{abstract}
+% 150-230 words, 5 moves, one to two sentences each:
+% (1) stakes/context  (2) problem: why today's approach hits a wall (measured or concrete)
+% (3) key insight (named)  (4) what \sys is / how it works, one sentence
+% (5) implementation + headline numbers vs. strongest baseline (+ deployment if any).
+\end{abstract}
+
+\section{Introduction}   % ~10-12% of the paper; 4-6 dense paragraphs
+% P1 stakes + workload/trend (1 cite cluster)
+% P2 the architectural wall: what existing systems assume and why that breaks (numbers!)
+% P3 why the obvious fixes (strawmen) fail -- analysis, not chronology
+% P4 key insight(s), named, with the one-sentence intuition
+% P5 \sys overview + the 2-3 technical challenges the insight creates and how each is solved
+% P6 implementation/eval headline results; then contributions list (3-4 bullets, each testable)
+% Optional: Figure 1 = architecture or the motivating plot, referenced in the intro.
+
+\section{Background and Motivation}  % keep background minimal; motivation = measurement
+\subsection{Background}      % only what a PC member outside the subarea needs
+\subsection{Motivating Study}   % measured limitation: setup, figure, takeaway sentence
+\subsection{Design Goals and Challenges}  % 3-4 goals/challenges that sections 4-5 answer one-to-one
+
+\section{\sys Overview}
+% architecture figure; end-to-end walk-through of one request/operation/proof;
+% system model, failure model / threat model, assumptions; roadmap by challenge.
+
+\section{Design}
+% one subsection per challenge: Challenge -> strawman -> mechanism -> corner cases / failure handling.
+% Prefer mechanism/policy separation; give a running example; put heavy proofs in appendix.
+\subsection{Mechanism 1}
+\subsection{Mechanism 2}
+\subsection{Handling Failures and Corner Cases}
+
+\section{Implementation}   % short: base system, LoC, notable engineering, porting effort
+\sys is implemented in X lines of Y on top of Z.
+
+\section{Evaluation}   % ~25-30% of technical content
+We evaluate \sys to answer the following questions:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+  \item \RQ{1}: How does \sys compare with the best prior systems end to end on realistic workloads?
+  \item \RQ{2}: Which design components contribute how much (ablation / factor analysis)?
+  \item \RQ{3}: How does \sys behave as scale / load / skew / failures vary (sensitivity)?
+  \item \RQ{4}: What does \sys cost (CPU, memory, bandwidth, engineering effort)?
+\end{itemize}
+\subsection{Setup}    % testbed, baselines and why they are the right ones, workloads/traces, metrics
+\subsection{End-to-End Results}
+\subsection{Ablation and Breakdown}
+\subsection{Sensitivity, Scalability, and Failure Behavior}
+\subsection{Overheads}
+
+\section{Discussion and Limitations}   % state assumptions, what \sys does not do, deployment lessons
+\section{Related Work}   % organise by axis of difference, end each group with how \sys differs
+\section{Conclusion}     % 3-5 sentences: problem, insight, result, what it opens up
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

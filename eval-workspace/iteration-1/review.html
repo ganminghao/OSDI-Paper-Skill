@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eval Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --border: #e8e6dc;
+      --text: #141413;
+      --text-muted: #b0aea5;
+      --accent: #d97757;
+      --accent-hover: #c4613f;
+      --green: #788c5d;
+      --green-bg: #eef2e8;
+      --red: #c44;
+      --red-bg: #fceaea;
+      --header-bg: #141413;
+      --header-text: #faf9f5;
+      --radius: 6px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- Header ---- */
+    .header {
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .header .instructions {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-top: 0.25rem;
+    }
+    .header .progress {
+      font-size: 0.875rem;
+      opacity: 0.8;
+      text-align: right;
+    }
+
+    /* ---- Main content ---- */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* ---- Sections ---- */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      flex-shrink: 0;
+    }
+    .section-header {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.75rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .section-body {
+      padding: 1rem;
+    }
+
+    /* ---- Config badge ---- */
+    .config-badge {
+      display: inline-block;
+      padding: 0.2rem 0.625rem;
+      border-radius: 9999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-left: 0.75rem;
+      vertical-align: middle;
+    }
+    .config-badge.config-primary {
+      background: rgba(33, 150, 243, 0.12);
+      color: #1976d2;
+    }
+    .config-badge.config-baseline {
+      background: rgba(255, 193, 7, 0.15);
+      color: #f57f17;
+    }
+
+    /* ---- Prompt ---- */
+    .prompt-text {
+      white-space: pre-wrap;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* ---- Outputs ---- */
+    .output-file {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .output-file + .output-file {
+      margin-top: 1rem;
+    }
+    .output-file-header {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .output-file-header .dl-btn {
+      font-size: 0.7rem;
+      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+    .output-file-header .dl-btn:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+    .output-file-content {
+      padding: 0.75rem;
+      overflow-x: auto;
+    }
+    .output-file-content pre {
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+    .output-file-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .output-file-content iframe {
+      width: 100%;
+      height: 600px;
+      border: none;
+    }
+    .output-file-content table {
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+      width: 100%;
+    }
+    .output-file-content table td,
+    .output-file-content table th {
+      border: 1px solid var(--border);
+      padding: 0.375rem 0.5rem;
+      text-align: left;
+    }
+    .output-file-content table th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    .output-file-content .download-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .output-file-content .download-link:hover {
+      background: var(--border);
+    }
+    .empty-state {
+      color: var(--text-muted);
+      font-style: italic;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    /* ---- Feedback ---- */
+    .prev-feedback {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.625rem 0.75rem;
+      margin-top: 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .prev-feedback-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+      color: var(--text-muted);
+    }
+    .feedback-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      resize: vertical;
+      color: var(--text);
+    }
+    .feedback-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    .feedback-status {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      min-height: 1.1em;
+    }
+
+    /* ---- Grades (collapsible) ---- */
+    .grades-toggle {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .grades-toggle:hover {
+      color: var(--accent);
+    }
+    .grades-toggle .arrow {
+      margin-right: 0.5rem;
+      transition: transform 0.15s;
+      font-size: 0.75rem;
+    }
+    .grades-toggle .arrow.open {
+      transform: rotate(90deg);
+    }
+    .grades-content {
+      display: none;
+      margin-top: 0.75rem;
+    }
+    .grades-content.open {
+      display: block;
+    }
+    .grades-summary {
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .grade-badge {
+      display: inline-block;
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .grade-pass { background: var(--green-bg); color: var(--green); }
+    .grade-fail { background: var(--red-bg); color: var(--red); }
+    .assertion-list {
+      list-style: none;
+    }
+    .assertion-item {
+      padding: 0.625rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8125rem;
+    }
+    .assertion-item:last-child { border-bottom: none; }
+    .assertion-status {
+      font-weight: 600;
+      margin-right: 0.5rem;
+    }
+    .assertion-status.pass { color: var(--green); }
+    .assertion-status.fail { color: var(--red); }
+    .assertion-evidence {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+      padding-left: 1.5rem;
+    }
+
+    /* ---- View tabs ---- */
+    .view-tabs {
+      display: flex;
+      gap: 0;
+      padding: 0 2rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .view-tab {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.625rem 1.25rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    .view-tab:hover { color: var(--text); }
+    .view-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .view-panel { display: none; }
+    .view-panel.active { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+
+    /* ---- Benchmark view ---- */
+    .benchmark-view {
+      padding: 1.5rem 2rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .benchmark-table {
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.8125rem;
+      width: 100%;
+      margin-bottom: 1.5rem;
+    }
+    .benchmark-table th, .benchmark-table td {
+      padding: 0.625rem 0.75rem;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+    .benchmark-table th {
+      font-family: 'Poppins', sans-serif;
+      background: var(--header-bg);
+      color: var(--header-text);
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .benchmark-table tr:hover { background: var(--bg); }
+    .benchmark-table tr.benchmark-row-with { background: rgba(33, 150, 243, 0.06); }
+    .benchmark-table tr.benchmark-row-without { background: rgba(255, 193, 7, 0.06); }
+    .benchmark-table tr.benchmark-row-with:hover { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-without:hover { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-table tr.benchmark-row-avg { font-weight: 600; border-top: 2px solid var(--border); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-with { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-without { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-delta-positive { color: var(--green); font-weight: 600; }
+    .benchmark-delta-negative { color: var(--red); font-weight: 600; }
+    .benchmark-notes {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+    .benchmark-notes h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+    }
+    .benchmark-notes ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+    }
+    .benchmark-notes li {
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      margin-bottom: 0.375rem;
+    }
+    .benchmark-empty {
+      color: var(--text-muted);
+      font-style: italic;
+      text-align: center;
+      padding: 3rem;
+    }
+
+    /* ---- Navigation ---- */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .done-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .done-btn:hover {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .done-btn.ready {
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+    }
+    .done-btn.ready:hover {
+      background: var(--accent-hover);
+    }
+    /* ---- Done overlay ---- */
+    .done-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+    }
+    .done-overlay.visible {
+      display: flex;
+    }
+    .done-card {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 2rem 3rem;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 500px;
+    }
+    .done-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .done-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .done-card .btn-row {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+    .done-card button {
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    .done-card button:hover {
+      background: var(--bg);
+    }
+    /* ---- Toast ---- */
+    .toast {
+      position: fixed;
+      bottom: 5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      z-index: 200;
+    }
+    .toast.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" style="height:100vh; display:flex; flex-direction:column;">
+    <div class="header">
+      <div>
+        <h1>Eval Review: <span id="skill-name"></span></h1>
+        <div class="instructions">Review each output and leave feedback below. Navigate with arrow keys or buttons. When done, copy feedback and paste into Claude Code.</div>
+      </div>
+      <div class="progress" id="progress"></div>
+    </div>
+
+    <!-- View tabs (only shown when benchmark data exists) -->
+    <div class="view-tabs" id="view-tabs" style="display:none;">
+      <button class="view-tab active" onclick="switchView('outputs')">Outputs</button>
+      <button class="view-tab" onclick="switchView('benchmark')">Benchmark</button>
+    </div>
+
+    <!-- Outputs panel (qualitative review) -->
+    <div class="view-panel active" id="panel-outputs">
+    <div class="main">
+      <!-- Prompt -->
+      <div class="section">
+        <div class="section-header">Prompt <span class="config-badge" id="config-badge" style="display:none;"></span></div>
+        <div class="section-body">
+          <div class="prompt-text" id="prompt-text"></div>
+        </div>
+      </div>
+
+      <!-- Outputs -->
+      <div class="section">
+        <div class="section-header">Output</div>
+        <div class="section-body" id="outputs-body">
+          <div class="empty-state">No output files found</div>
+        </div>
+      </div>
+
+      <!-- Previous Output (collapsible) -->
+      <div class="section" id="prev-outputs-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="togglePrevOutputs()">
+            <span class="arrow" id="prev-outputs-arrow">&#9654;</span>
+            Previous Output
+          </div>
+        </div>
+        <div class="grades-content" id="prev-outputs-content"></div>
+      </div>
+
+      <!-- Grades (collapsible) -->
+      <div class="section" id="grades-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="toggleGrades()">
+            <span class="arrow" id="grades-arrow">&#9654;</span>
+            Formal Grades
+          </div>
+        </div>
+        <div class="grades-content" id="grades-content"></div>
+      </div>
+
+      <!-- Feedback -->
+      <div class="section">
+        <div class="section-header">Your Feedback</div>
+        <div class="section-body">
+          <textarea
+            class="feedback-textarea"
+            id="feedback"
+            placeholder="What do you think of this output? Any issues, suggestions, or things that look great?"
+          ></textarea>
+          <div class="feedback-status" id="feedback-status"></div>
+          <div class="prev-feedback" id="prev-feedback" style="display:none;">
+            <div class="prev-feedback-label">Previous feedback</div>
+            <div id="prev-feedback-text"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav" id="outputs-nav">
+      <button class="nav-btn" id="prev-btn" onclick="navigate(-1)">&#8592; Previous</button>
+      <button class="done-btn" id="done-btn" onclick="showDoneDialog()">Submit All Reviews</button>
+      <button class="nav-btn" id="next-btn" onclick="navigate(1)">Next &#8594;</button>
+    </div>
+    </div><!-- end panel-outputs -->
+
+    <!-- Benchmark panel (quantitative stats) -->
+    <div class="view-panel" id="panel-benchmark">
+      <div class="benchmark-view" id="benchmark-content">
+        <div class="benchmark-empty">No benchmark data available. Run a benchmark to see quantitative results here.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Done overlay -->
+  <div class="done-overlay" id="done-overlay">
+    <div class="done-card">
+      <h2>Review Complete</h2>
+      <p>Your feedback has been saved. Go back to your Claude Code session and tell Claude you're done reviewing.</p>
+      <div class="btn-row">
+        <button onclick="closeDoneDialog()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ---- Embedded data (injected by generate_review.py) ----
+    const EMBEDDED_DATA = {"skill_name": "osdi-paper-writer", "runs": [{"id": "eval-1-idea-to-paper-with_skill-run-1", "prompt": "(No prompt found)", "eval_id": null, "outputs": [{"name": "output.md", "type": "text", "content": "# Cairn (working name): from idea to OSDI paper blueprint\n\n**Classification.** Mode A (idea + prototype + rough numbers \u2192 blueprint and draft). Track: `ml_llm_systems`, with a `storage_db` flavor (tiered cache). Archetype: new mechanism with a cross-layer flavor (cache hierarchy co-designed with the request scheduler).\n**Assumptions (change me if wrong).** (1) \"Goodput\" means the maximum request rate at which a target fraction of requests meet the 2 s TTFT SLO, and the 90% attainment target is a placeholder. (2) The 2.1\u00d7 and 3.4\u00d7 numbers are measured against stock vLLM, possibly with prefix caching. I do not know which configuration. (3) The scheduler's design details (below) are my reconstruction from your one-line description, so correct them to match the prototype. (4) The name \"Cairn\" is a placeholder (not found in the OSDI '22\u2013'26 catalog).\n\n> [!CAUTION]\n> **Novelty blocker to resolve before anything else.** The OSDI '26 catalog contains **Strata: Hierarchical Context Caching for Long Context Language Model Serving** (`osdi26-xie-zhiqiang`). Its abstract describes hierarchical caching across GPU HBM, CPU memory and SSD, and a cache-aware scheduler that accounts for cache-loading latency and for \"delay hits\" (concurrent requests for the same context during a miss). It reports being deployed in production and built on SGLang. That is very close to your idea as described (\"tiered HBM\u2192DRAM\u2192NVMe store\" plus \"scheduler aware of cache-load latency and of concurrent requests waiting on the same context\"). A reviewer who knows it will ask \"what is new relative to Strata?\" in the first paragraph of the review. \u00a70 below sets out how to position against it. I read only its abstract, so run `scripts/search_osdi_corpus.py --fetch-fulltext osdi26-xie-zhiqiang` and read the full text before you commit to a claim. Related catalog entries to read as well: ECHO (`osdi26-liu-guangda`, KV offloading for sparse attention), DirectKV (`osdi26-luo`, zero-copy offload on GH200-class hardware), InfiniGen (`osdi24-lee`), and LMetric (`osdi26-zhang-dingyan`, KV-aware request scheduling). Systems outside the catalog (for example LMCache, Mooncake, SGLang's hierarchical cache, AttentionStore/CachedAttention) are `[TODO-FACT: verify before citing]`.\n\n---\n\n## 0. How to position against Strata (decision needed from you)\n\n| Option | When it is true | What the paper becomes |\n|---|---|---|\n| **A. Concurrent or independent work** | Your prototype predates Strata's publication and the designs really differ | Cite it as concurrent work, still head-to-head if its code or a faithful reimplementation is available. Your delta must be a *different* insight, not a rediscovery. |\n| **B. Different insight, same setting** | You can show a mechanism Strata lacks, for example waiter-aware *eviction and placement* (not only scheduling), or a cost model that decides recompute vs. reload per tier | Re-center the paper on that mechanism and make the strawman \"Strata-style scheduling alone\" explicit, with an ablation that isolates your piece. |\n| **C. Different system regime** | You can show that your approach works where Strata's does not: for example a stock vLLM base, a small engineering delta (~4k LoC), or eviction thrashing under many *long* shared contexts | Make the measurement study the contribution (characterize eviction contention in long-document QA), with the system as proof. This is a weaker but honest framing. |\n| **D. Strata already covers it** | After reading, the delta is only \"implemented on vLLM\" | Not an OSDI paper as is. Retarget (workshop or a different venue) or find a new problem. |\n\nThe blueprint below is written for Option B/C (the unique part is the interaction of eviction/placement with context convoys). It will need revising once you read Strata.\n\n---\n\n## 1. Blueprint (the reasoning scaffold)\n\n### 1.1 Mismatch and tension\n- **Mismatch.** KV-cache management in serving engines (vLLM-style) assumes that a context's KV state lives in HBM, so cache management means *eviction*, and a miss costs *recomputation*. Long-document workloads now send many requests over the same long contexts. Each context's KV state is large enough that a few contexts fill HBM and evict one another.\n- **Tension.** *Today you can have either high prefix reuse or low TTFT under load, but not both, because the cache hierarchy and the scheduler are decoupled:* HBM-only caching loses reuse to eviction, while adding slower tiers turns each miss into a variable-latency load that a cache-oblivious scheduler neither hides nor shares across requests.\n\n### 1.2 Hook (the wall must be visible; you have not measured it yet)\nYou have end-to-end results, not the motivating measurement. Figure 1 should be the **TTFT breakdown on your long-document QA trace for vLLM with HBM-only prefix caching**, and Figure 2 should be the same breakdown for a naive tiered store with a cache-oblivious scheduler. Specify the experiment:\n\n| Measurement | Setup | Wanted outcome (the claim it would support) |\n|---|---|---|\n| Reuse lost to eviction | Replay the trace on vLLM (HBM-only prefix caching), sweep request rate | `[TODO-EXP]` Fraction of reusable prefix tokens evicted before reuse is `[X%]`, rising with load |\n| Cost of a miss | Per-context prefill time vs. reload time from DRAM and NVMe, over the trace's context-length distribution | `[TODO-EXP]` Reload is `[N\u00d7]` cheaper than recompute for contexts above `[L]` tokens (this justifies tiering) |\n| Naive tiering still violates the SLO | vLLM + a tiered store with FIFO scheduling (cache-oblivious) | `[TODO-EXP]` p99 TTFT is dominated by `[load-induced head-of-line blocking]`, not by compute |\n| How common are concurrent waiters | Count requests that arrive while their context is being loaded or computed | `[TODO-EXP]` `[Y%]` of requests arrive while a load of the same context is in flight (the duplicated work to eliminate) |\n\nOne-sentence takeaway to earn from Figure 1: *\"Even with ample DRAM and NVMe, a cache-oblivious scheduler converts capacity into stalls: p99 TTFT is `[Z%]` load wait.\"* Do not publish this sentence until the experiment confirms it.\n\n### 1.3 Strawmen (each rejected by mechanism, not by chronology)\n\n| Strawman | Why someone would try it | Why it fails (mechanism; confirm with the experiment named) |\n|---|---|---|\n| **S1. Keep HBM-only, rely on prefix caching and recompute** | It is the default in vLLM and needs no new code | Long shared contexts evict one another; every eviction forces a prefill whose cost grows with context length. Reuse is capped by HBM capacity, not by workload locality. *Test:* Figure 1 above. |\n| **S2. Add DRAM/NVMe tiers under a cache-oblivious scheduler** | Cheapest way to get capacity; a connector under the engine | A load has tier-dependent, queue-dependent latency. If the scheduler admits a request whose KV is still loading, its prefill slot idles (or other requests queue behind it), and the TTFT tail grows with load latency. *Test:* naive-tiering row above. |\n| **S3. Route requests to the GPU holding the context (affinity), no sharing of loads** | Avoids duplicate residency and needs only a router | It does not remove the need to load a missed context; concurrent requests for it still each start a load or wait without coordination. On a single 8-GPU node it also creates hot-GPU skew. `[TODO-EXP: measure skew]` |\n| **S4. A cache-aware scheduler only (no placement or eviction change)** *(include only if Option B/C)* | It is the Strata-style fix | Eviction still ignores who is waiting. It can demote a context that is about to be requested by queued requests. *Test:* ablation \"scheduler without waiter-aware eviction.\" |\n\n### 1.4 Insights (named; at most three)\n\n| Name | One-sentence form | What it enables | How to validate |\n|---|---|---|---|\n| **Loads are schedulable work** (*load-as-work*) | A cache load has a predictable latency (tier bandwidth plus queue) and a deadline (the SLO), so the scheduler can plan it like compute, overlapping it with other requests' prefill and decode instead of stalling behind it. | A cost model for admission order, and slow tiers that hide behind useful work | `[TODO-EXP]` Predicted vs. measured load latency within `[\u00b1x%]` across tiers and load; ablation removing load-awareness |\n| **Convoys** (*one load, many waiters*) | Requests waiting on the same context share one load and one residency, and the number of waiters is known to the scheduler before eviction. | Deduplicated loads; eviction that favors contexts with queued waiters | `[TODO-EXP]` Trace study of waiter counts; ablation without convoys |\n| *(Optional, only if true)* **Reload-vs-recompute break-even** | For each context, compare tier-specific reload time with recompute time and pick the cheaper, per request. | Recompute-on-hit for short contexts, reload for long ones | `[TODO-FACT: do you implement this?]` |\n\n### 1.5 Challenge \u2192 mechanism map\nReconstructed from your description. **Confirm each row against the code**, and replace guessed mechanisms with the real ones.\n\n| Challenge created by the insight | Mechanism | Paper section | Corner cases / failure handling to state |\n|---|---|---|---|\n| **C1. Load latency is variable and tier-dependent and it stalls prefill** | *Load-latency-aware scheduler*: estimate per-request load completion time from tier bandwidth and queued transfers; admit requests whose KV is ready; overlap pending loads with prefill/decode of ready requests; prefetch for queued requests (lookahead) | \u00a74.1 | Estimate error (fallback to recompute if a load misses its deadline); starvation of requests behind slow loads (aging bound); NVMe contention |\n| **C2. Concurrent requests for the same context duplicate loads, or wait uncoordinated** | *Context convoys*: one in-flight load per context; later arrivals join the convoy; blocks pinned until all members have consumed them; convoys scheduled together to share blocks | \u00a74.2 | Pin pressure (cap pinned bytes); a member cancels or times out; convoy that grows past HBM capacity |\n| **C3. Shared long contexts evict each other across three tiers** | *Waiter-aware placement and eviction*: score = (recompute cost \u2212 reload cost from next tier) \u00d7 (reuse expectation + queued waiters) / bytes; demote down the hierarchy rather than drop; promote on queued demand | \u00a74.3 | Thrashing between tiers (hysteresis); tier full (drop policy); crash of the node (cache is soft state, requests recompute) `[TODO-FACT]` |\n| **C4. Data path: HBM\u2194DRAM\u2194NVMe transfers must not steal compute** | `[TODO-FACT: what do the C++ parts do? async copy engine? layout? GPUDirect Storage?]` | \u00a74.4 | Interference with decode kernels; PCIe contention across 8 GPUs sharing the node |\n\n### 1.6 Assumptions, scope, and limitations to state yourself\n- Single node, 8\u00d7H100, vLLM base; multi-node behavior is untested. Scope the claim to \"single-node\" and leave multi-node as a stated limitation, not a design claim.\n- Cache is soft state (recompute is always correct), if that is true. Say so, since it makes failure handling trivial.\n- Workload: one long-document QA trace. State what is not covered (chat, short-context, agent loops) and report that short-context performance is not hurt `[TODO-EXP]`.\n- Where it should lose or tie: low load (everything fits in HBM), low reuse (no shared contexts), contexts so short that recompute beats reload. Report these regimes.\n\n---\n\n## 2. Title options\n1. **Cairn: Load-Aware Scheduling over a Tiered KV Store for Long-Context LLM Serving** (recommended; states mechanism and setting)\n2. **Cairn: Serving Shared Long Contexts from HBM, DRAM, and NVMe**\n3. **Cairn: Taming Context Contention in Long-Context Serving with Tiered KV Stores**\n\n---\n\n## 3. Abstract (draft, ~200 words)\n\nAbstract:\n\nLong-document question answering sends many requests over the same tens of thousands of tokens of context `[TODO-FACT: context-length statistics of the trace]`, so serving engines reuse cached key-value (KV) state to skip prefill. Engines such as vLLM keep this state in GPU HBM, where long shared contexts evict one another, and each eviction forces either a recomputation or a reload from a slower tier `[TODO-EXP: X% of reusable prefix tokens evicted before reuse]`. Adding CPU DRAM and NVMe tiers recovers capacity, but a scheduler that ignores load latency stalls prefill behind slow loads, and lets requests that wait on the same missing context each pay for it independently. Our key insight is that a cache load is schedulable work with a predictable latency and many beneficiaries: the scheduler should plan loads against the SLO and group the requests that wait on one context into a single convoy. We present Cairn, a tiered KV store (HBM \u2192 DRAM \u2192 NVMe) with a load-latency-aware scheduler and convoy-aware eviction. Cairn is implemented on vLLM in about 4,000 lines of Python and C++. On a single 8\u00d7H100 node replaying a long-document QA trace, Cairn achieves 2.1\u00d7 higher goodput at a 2-second TTFT SLO and 3.4\u00d7 lower p99 TTFT than `[TODO-FACT: baseline name and configuration]`. `[TODO-EXP: ablation numbers per insight; comparison against Strata or a Strata-style baseline]`\n\n*(Word count \u2248 215 including the TODO tags. Cut the context-length clause if the trace statistics are not ready.)*\n\n---\n\n## 4. Introduction (draft)\n\nLong-context LLM applications reuse the same documents over and over. In long-document question answering, many users ask different questions about the same contract, codebase or report, and each question repeats a prompt prefix of tens of thousands of tokens `[TODO-FACT: trace statistics: number of distinct contexts, mean/median context length, reuse distribution, request rate]`. Serving engines exploit this reuse by caching the key-value (KV) state of a context and skipping its prefill on the next request, which is the difference between a first token in milliseconds and one that waits for the full prefill of the document. The engines that serve this traffic today, such as vLLM [cite], keep this cache in GPU HBM, shared with model weights and the KV state of running requests.\n\nThat design assumes the working set of reusable contexts fits in HBM, which long documents break. A single long context occupies `[TODO-FACT: GB per 32k-token context for the model used]` of KV state, so a handful of contexts fill the HBM that is left on an H100, and requests for different contexts evict each other's state. An evicted context must either be recomputed, at a prefill cost that grows with its length, or loaded from a slower tier. Figure 1 shows the consequence on our long-document QA trace: `[TODO-EXP: with HBM-only prefix caching, X% of reusable prefix tokens are evicted before reuse at the rate that reaches the 2 s TTFT SLO, and Y% of p99 TTFT is recomputation]`. Capacity, not workload locality, bounds reuse. Today a deployment gets either high reuse or low TTFT under load, not both, because the cache hierarchy and the request scheduler are designed separately.\n\nThe obvious fixes each fail for a mechanistic reason. *Relying on recompute* (S1) caps reuse at HBM capacity, as above. *Adding DRAM and NVMe tiers under an unchanged scheduler* (S2) trades recompute for loads whose latency depends on the tier and on queued transfers. When the scheduler admits a request whose KV state is still in flight, the request occupies the batch without progressing, or other requests queue behind it, so the TTFT tail now tracks load latency (Figure 2, `[TODO-EXP]`). \n\n*Routing requests to the GPU that holds their context* (S3) avoids duplicate residency, but it still has to load a missed context, and when several requests for that context arrive during the load, each starts or awaits it without coordination. In our trace `[Y%]` of requests arrive while a load of their context is in flight `[TODO-EXP]`. Recent systems also build hierarchical context caches `[cite Strata and others after verification]`. Section 2.3 explains what Cairn changes relative to them `[TODO: write after reading Strata's full text; this sentence is the one reviewers will test first]`.\n\nOur key insight is that **a cache load is schedulable work, and its waiters are a shared resource.** A load has a latency that is predictable from the tier's bandwidth and the transfers already queued, and a deadline set by the TTFT SLO. The scheduler can therefore plan it: it can overlap the load with the prefill and decode of requests that are already ready, instead of stalling behind it. Requests waiting on the same context form a *convoy* that needs one load and one residency, and the scheduler knows the convoy's size before it chooses what to evict. We validated the first half by `[TODO-EXP: measuring load latency against the predicted value across tiers and load]` and the second by `[TODO-EXP: trace study of waiter counts]`.\n\nWe build these two ideas into Cairn, a tiered KV store (HBM \u2192 DRAM \u2192 NVMe) for vLLM with a scheduler that plans cache loads and convoys. Applying the insight creates three challenges. First, load latency varies by tier and by contention, so the scheduler needs a *load-latency-aware admission policy* that estimates when a request's KV state will be ready, admits ready requests first, overlaps pending loads with their work, and falls back to recomputation when a load would miss its deadline (\u00a74.1). Second, concurrent requests for one context must not duplicate its load, so Cairn tracks *context convoys*: one in-flight load per context, with later arrivals joining it and blocks pinned until all members have consumed them (\u00a74.2). Third, long shared contexts evict each other across three tiers, so Cairn's *waiter-aware placement* demotes rather than drops state, and ranks victims by the recompute cost of losing them, the reload cost from the next tier, and the number of queued waiters (\u00a74.3). `[TODO-FACT: add one sentence on the data path (\u00a74.4)]`\n\nWe implement Cairn on vLLM in about 4,000 lines of Python and C++ `[TODO-FACT: vLLM version, open-source plan]`. On a single 8\u00d7H100 node replaying a long-document QA trace, Cairn achieves 2.1\u00d7 higher goodput at a 2-second TTFT SLO and 3.4\u00d7 lower p99 TTFT than `[TODO-FACT: baseline]` (\u00a76.2). `[TODO-EXP: ablations show that load-awareness contributes a%, convoys b% and waiter-aware eviction c% of the gain (\u00a76.3); gains shrink to d% when the working set fits in HBM, and short-context performance changes by e% (\u00a76.5)]`. This paper makes the following contributions:\n- A characterization of eviction contention in long-document serving, showing that HBM-only caching loses `[X%]` of reusable prefix tokens and that a cache-oblivious scheduler over a tiered store leaves `[Z%]` of p99 TTFT as load wait (\u00a72). `[TODO-EXP]`\n- Two scheduling principles, *load-as-work* and *convoys*, and a waiter-aware placement policy built on them (\u00a73\u2013\u00a74).\n- Cairn, a tiered KV store with a load-latency-aware scheduler on vLLM, in about 4,000 lines of Python and C++ (\u00a75).\n- An evaluation on a single 8\u00d7H100 node showing 2.1\u00d7 higher goodput at a 2 s TTFT SLO and 3.4\u00d7 lower p99 TTFT, with ablations per insight and the regimes where the gain is small (\u00a76). `[TODO-EXP]`\n\n*(Intro word count: ~1,000 as written; it will land in the 1,100\u20131,450 target once the TODO slots are filled with numbers and the Strata paragraph is written.)*\n\n---\n\n## 5. Evaluation plan\n\n### 5.1 Setup to specify exactly\n- Testbed: 8\u00d7H100 (SXM or PCIe? `[TODO-FACT]`), host DRAM size, NVMe model/count and bandwidth, PCIe generation, CPU, OS, driver and CUDA versions.\n- Model(s): `[TODO-FACT]`. Use at least two sizes or architectures (for example a GQA 7\u20138B and a 70B-class, with tensor parallelism stated), because KV size per token changes the break-even between reload and recompute.\n- Workload: the long-document QA trace (dataset table: number of contexts, context-length distribution, reuse distribution, arrival process, question and answer lengths). Add at least one more workload: a multi-turn chat trace with growing prefixes, and a short-context trace to confirm no regression.\n- Metrics (define in \u00a72 and keep fixed): TTFT, p50/p99 TTFT, TPOT, SLO attainment, **goodput** (max rate at which \u2265 `[90%]` of requests meet the 2 s TTFT SLO), hit rate per tier, bytes moved per tier.\n- Baselines:\n  1. **State of practice:** vLLM with automatic prefix caching, HBM only.\n  2. **Strongest published:** a tiered baseline, for example vLLM + a KV connector with DRAM/SSD offload, and **Strata** (or a faithful reimplementation of its scheduler) `[TODO-FACT: availability]`. Without this baseline the claims will not be believed.\n  3. **Cairn minus the idea:** the same tiered store with FIFO admission (cache-oblivious scheduler), the exact S2 strawman.\n  4. **Idealized bounds:** infinite HBM (everything hits) and no caching, to show the gap to ideal and the recompute floor.\n\n### 5.2 Evaluation matrix\n\n| RQ | Claim it supports | Baselines | Workload | Metric | Figure/Table | What a negative result would mean |\n|---|---|---|---|---|---|---|\n| **RQ1.** How much does Cairn raise goodput and cut tail TTFT end to end? | Headline claim: 2.1\u00d7 goodput at 2 s SLO, 3.4\u00d7 lower p99 TTFT | vLLM prefix caching; vLLM + tiered connector; Strata-style; ideal | Long-document QA trace; chat trace | Goodput, p99 TTFT, SLO attainment vs. rate curves | Fig. 5 (curves), Tab. 3 | If the strongest tiered baseline matches Cairn, the paper has no contribution. Reposition (see \u00a70). |\n| **RQ2.** Is the benefit consistent across SLOs, models and context lengths? | Result is not an artifact of one SLO or model | Same | 1 s / 2 s / 5 s SLO; two models; context-length buckets | Goodput ratio | Fig. 6 | If gain only appears at 2 s, the headline was tuned. Report the SLO sweep honestly. |\n| **RQ3.** Does load-latency-aware admission contribute, and how? | *Load-as-work* | Cairn with FIFO admission; Cairn with oracle load times | Long-doc QA | TTFT breakdown (queue/load/compute), goodput | Fig. 7 | If FIFO matches it, the insight is wrong, so drop it. If the oracle is much better, the cost model is the paper. |\n| **RQ4.** Do convoys contribute? | *One load, many waiters* | Cairn without convoys | Trace slices sorted by waiter count | Duplicate-load bytes, p99 TTFT vs. waiters per context | Fig. 8 | Small gain implies waiters are rare in practice; then limit the claim to bursty workloads. |\n| **RQ5.** Does waiter-aware eviction/placement beat LRU and simpler policies? | Waiter-aware placement | LRU; LFU; cost-only (no waiters); demote vs. drop | Working set 1\u00d7\u2013`[N]`\u00d7 HBM | Hit rate per tier, goodput | Fig. 9 | If LRU is within a few percent, remove \u00a74.3 from the paper. |\n| **RQ6.** How does the gain vary with load, reuse and working-set size? (**Where does Cairn lose?**) | Scope and honesty | vLLM prefix caching | Sweep rate, reuse, and working-set size; short-context trace | Goodput ratio, p99 | Fig. 10 | Expect \u2248 1\u00d7 when the working set fits in HBM. Report the regime and the crossover. |\n| **RQ7.** What does it cost? | Overheads are small | vLLM | Idle and light load; mixed short and long | Extra HBM, host DRAM, CPU cores, PCIe/NVMe bytes, short-request TTFT, scheduler time per step | Tab. 4 | If decode slows `[>x%]` from transfer interference, the data path needs fixing. |\n| **RQ8.** Is the load-latency estimator accurate and how does failure behave? | Validity of the cost model; soft-state claim | n/a | Injected NVMe slowdowns; killed process; cold restart | Predicted vs. measured load latency; recovery time to steady TTFT | Fig. 11 | Large estimation error would push C1 toward reactive control. |\n\n### 5.3 Experiments that are missing today (ranked by reviewer risk)\n1. **Strata or equivalent tiered-cache baseline** (RQ1). Highest risk, since without it the headline is against weak baselines.\n2. **Ablations** (RQ3\u2013RQ5). You have none. A reviewer cannot tell which of the three ideas matters, and the paper's central claim (the named insights) is untested.\n3. **Wall measurement** (\u00a71.2). Figure 1 and 2 are missing.\n4. **A second workload and model** (RQ2). One trace on one node invites \"tuned to one trace\".\n5. **Overhead and short-context regression** (RQ7).\n6. **A losing regime** (RQ6).\n\n---\n\n## 6. Reviewer risks (ranked by likelihood of rejection)\n1. **Novelty vs. Strata and other tiered KV systems.** \"The tiered store and cache-aware scheduler are known.\" *Answer:* head-to-head baseline plus an ablation proving a mechanism they lack (\u00a70, \u00a75.3 item 1).\n2. **No ablations, so the insights are unproven.** The abstract names two insights and the evaluation cannot attribute the 2.1\u00d7 to either (RQ3\u2013RQ5).\n3. **Baseline strength unspecified.** \"2.1\u00d7 over vLLM\" is weak if vLLM ran without prefix caching or without a tiered connector. State the exact configuration.\n4. **Single trace, single node, one model.** Generality of both the wall and the fix is untested. Bound the claim explicitly.\n5. **The \"predictable load latency\" assumption** (insight 1) is untested under contention (RQ8).\n6. **Engineering vs. insight.** 4k lines on vLLM can read as an engineering integration. The names *load-as-work* and *convoys*, plus the ablation, are what elevate it.\n7. **A claim the numbers do not yet support:** \"3.4\u00d7 lower p99 TTFT\". At what load? If measured at a load where the baseline is saturated, the ratio is inflated. Report p99 across the load sweep and state the operating point.\n\n## 7. What to do next (ranked)\n1. Read Strata in full (`python3 scripts/search_osdi_corpus.py --fetch-fulltext osdi26-xie-zhiqiang --out DIR`) and decide among Options A\u2013D in \u00a70.\n2. Run the wall measurements in \u00a71.2 and add Figures 1 and 2. They make the intro true.\n3. Run the ablations (RQ3\u2013RQ5) and the Strata-style baseline (RQ1).\n4. Confirm the reconstructed mechanisms in \u00a71.5 against the code, and fill the `[TODO-FACT]` slots (model, baseline, hardware, data path, trace statistics).\n5. Add a second workload and model; add the overhead table and the regime where Cairn loses.\n6. Then I can draft \u00a72 (motivation), \u00a73 (overview), and the design and evaluation sections.\n\n## 8. Open questions\n- What exactly is the baseline for 2.1\u00d7 and 3.4\u00d7 (vLLM version, prefix caching on or off, any connector)?\n- Which model(s), context lengths and trace? Is the trace public or from production?\n- What is in the C++ part (copy engine, storage I/O, layout)?\n- Does the prototype predate Strata's publication, and is Strata's code available for comparison?\n- Which OSDI deadline and page limit apply (check the current CFP for page limit, anonymity and artifact rules)?\n\n*Note on the sources of this guidance: the structure follows the OSDI '22\u2013'26 corpus study in the skill; the LLM-serving conventions (named tradeoff, TTFT/goodput vocabulary, strong baselines plus own-minus-idea variants) come from a small in-depth sample, so treat them as norms, not rules.*\n"}], "grading": {"expectations": [{"text": "Title has Name: subtitle form and at most 15 words", "passed": true, "evidence": "title candidate: Cairn: Load-Aware Scheduling over a Tiered KV Store for Long-Context LLM Serving"}, {"text": "Abstract is 150-230 words, contains a problem pivot and the supplied numbers (2.1x goodput, 3.4x p99 TTFT)", "passed": true, "evidence": "193 words; has2.1=True; has3.4=True; pivot=True"}, {"text": "States an explicit two-axis tension", "passed": true, "evidence": "'tension' count=2"}, {"text": "Rejects at least two strawmen on mechanistic grounds (not as a chronology)", "passed": true, "evidence": "'strawman' count=3; rejection words=12; diary=False"}, {"text": "Names 1-3 key insights or abstractions", "passed": true, "evidence": "'insight' count=15; named-pattern hits=0"}, {"text": "Introduction has 4-7 substantive paragraphs and ends with an explicit contributions list", "passed": true, "evidence": "7 substantive paragraphs; contributions mentioned=True"}, {"text": "Evaluation plan has numbered RQs, baselines, workloads, metrics, and explicitly flags the missing ablations without fabricating numbers", "passed": true, "evidence": "RQs=8; baseline=True; flagged_missing=True"}, {"text": "Clean prose: intensifiers at most 1.5 per 1000 words and no diary-style narration", "passed": true, "evidence": "intensifiers/1000w=0.00 over 3846 words; diary hits=0"}], "summary": {"passed": 8, "failed": 0, "total": 8, "pass_rate": 1.0}, "execution_metrics": {"output_chars": 26819, "output_words": 4306, "total_tool_calls": 0, "errors_encountered": 0}, "timing": {"total_duration_seconds": 265.3}}}, {"id": "eval-1-idea-to-paper-without_skill-run-1", "prompt": "(No prompt found)", "eval_id": null, "outputs": [{"name": "output.md", "type": "text", "content": "# From Idea to OSDI Paper: Tiered KV Store + Load-Aware Scheduling for Long-Context LLM Serving\n\n> System name used below: **StrataKV** (placeholder, rename freely). Numbers in `[brackets]` are placeholders to be filled by experiments. The only real numbers are yours: 2.1x goodput at a 2 s TTFT SLO, 3.4x lower p99 TTFT, 8xH100, vLLM base, ~4k LoC Python/C++, long-document QA trace.\n\n---\n\n## 0. Candid assessment first\n\n**What you have:** a plausible, timely problem, a working prototype, and two headline numbers. **What a PC will say today:**\n\n1. \"Tiered KV caching (HBM->DRAM->SSD) is known\": AttentionStore/CachedAttention, Mooncake, LMCache, SGLang HiCache, and vLLM's CPU offload connectors all exist. Novelty must come from the *scheduler co-design* and a crisp insight, not from the tiers.\n2. \"No ablations\": 2.1x could come from the tiers alone, the scheduler alone, or a baseline that is simply weak (vLLM without prefix caching or offload). Without ablations and strong baselines the paper is not reviewable.\n3. \"One trace, one node\": you need more than one workload and some scaling or sensitivity story.\n4. The two mechanisms, \"load-latency-aware\" and \"waiting-on-same-context-aware\" scheduling, must be shown to be *necessary*, not incidental.\n\n**Must-do before submission (priority order):**\n1. Strong baselines: vLLM + prefix caching (HBM only), vLLM + CPU offload connector, LMCache, SGLang HiCache (radix tree plus hierarchical cache), Mooncake-style store if feasible. Without these the 2.1x claim is not credible.\n2. Ablation ladder: HBM-only -> +DRAM -> +NVMe -> +load-aware scheduling -> +coalescing of waiters. Plus a naive scheduler on the full tiered store.\n3. Two or more additional workloads (multi-turn chat, agent/RAG with shared system and tool prefixes, code assistant over a repo) and one non-QA long-document variant.\n4. Breakdown of where TTFT goes (queueing, load, prefill, compute) and why p99 improves by more than goodput does.\n5. Sensitivity: SLO tightness, context-length distribution, sharing degree (Zipf skew), DRAM and NVMe capacity, PCIe/NVMe bandwidth.\n6. Correctness: output equivalence (bit-exact with the same prefix KV) and overhead when there is no sharing (the \"do no harm\" result).\n7. Optional but strong: multi-node or a cluster-level discussion, and a model-size sweep (e.g. 8B, 70B, MoE).\n\n**Claims to avoid until proven:** \"generalizes to all LLM serving\", \"NVMe is as good as DRAM\", any claim of optimality. Do not claim novelty for the tiered store itself.\n\n---\n\n## 1. Paper Blueprint\n\n### 1.1 The tension (one sentence each)\n\n- **Core tension:** Reusing a long context's KV cache is far cheaper than recomputing it (prefill is compute-bound and roughly quadratic or linear-with-large-constant in length), yet the only tier fast enough to be used directly, GPU HBM, is too small to hold the working set of shared long contexts. Moving to larger, slower tiers turns *cache hits into latency liabilities*: loading a 100K-token context from NVMe can take longer than the SLO budget permits, or longer than recomputing it.\n- **Secondary tension:** Many concurrent requests want the *same* context. Serving them independently either duplicates loads (bandwidth waste) or serializes them behind one load (head-of-line blocking), and the scheduler, which is oblivious to both, makes the wrong choice either way.\n- **Framing for the intro:** \"A cache hit is no longer free: its value depends on where the bytes are, who else is waiting for them, and how much SLO slack remains.\"\n\n### 1.2 Strawmen (each must fail for a *specific, measurable* reason)\n\n| # | Strawman | Why it is tempting | Why it fails (to be demonstrated in Section 2 motivation) |\n|---|----------|--------------------|-----------------------------------------------------------|\n| S1 | **HBM-only prefix caching (vLLM APC / radix tree)** | Zero extra machinery, already in the engine | Working set of long documents >> HBM; LRU eviction thrashes under interleaved long contexts; hit rate collapses -> recompute prefill at tens of thousands of tokens `[x]%` hit rate vs. `[y]%` with infinite cache |\n| S2 | **Bigger cache via offload, cache-oblivious scheduler (FCFS + blind swap-in)** | Just add DRAM/NVMe behind the same engine | Hits become slow: loads are synchronous or compete with decode for PCIe; FCFS lets a request stall on a slow NVMe load while others with HBM-resident contexts wait behind it -> HOL blocking; p99 TTFT may be *worse* than recompute |\n| S3 | **Always load if cached (\"hit = good\")** | Simple policy | Loading from NVMe at `[B]` GB/s for a `[N]`-token KV (~`[X]` GB for model M) can exceed the time to recompute on idle GPUs; for short prefixes recompute wins. Needs a per-request load-vs-recompute decision |\n| S4 | **Affinity routing / session pinning only** | Used in cluster routers (e.g. prefix-aware routing) | Does not address intra-node capacity or load latency; skews load; says nothing about duplicate waiters on one node |\n| S5 | **Deduplicate waiters by naive request batching/queue grouping** | Natural way to share a load | Grouping by context ignores SLO slack: a group head with loose SLO delays tight-SLO members, or group formation delays everyone |\n\nYou need an experiment per strawman (S1, S2, S3 are the minimum) in the motivation section, plus the ablation ladder in evaluation.\n\n### 1.3 Key insights (the \"aha\" statements; pick 2, keep them falsifiable)\n\n1. **Insight A: \"Treat a cache hit as an I/O operation with a cost, not a boolean.\"** The right decision for each request is a *per-request choice among {use HBM copy, load from DRAM, load from NVMe, partially load + recompute the tail, recompute}*, driven by (tier bandwidth, queue state of the transfer path, remaining SLO slack, GPU prefill availability). Loads can also be overlapped with other requests' compute and with layer-wise pipelining, so the *scheduler* (not the store) determines whether a hit pays off.\n2. **Insight B: \"Concurrent demand for the same context is a scheduling signal, not just a sharing opportunity.\"** If k requests are waiting on the same context, one load amortizes over k requests, so (i) the load should be prioritized in proportion to its fan-out and tightest deadline, (ii) the context's residency in HBM should be pinned/prefetched while waiters exist, and (iii) the eviction decision should look at *pending demand*, not only past recency (LRU is backward-looking; the wait queue is a forward-looking oracle that is free).\n\n*One-line synthesis:* **\"The wait queue is the best predictor of the cache's future; use it to both schedule loads and decide residency.\"**\n\n### 1.4 Challenges -> Mechanisms\n\n| Challenge | Why hard | Mechanism | Evidence needed |\n|-----------|----------|-----------|-----------------|\n| **C1. Hits have heterogeneous, unpredictable latency** (tier, contention on PCIe/NVMe queues, size) | Scheduler needs to estimate time-to-ready for each request; mistakes cause SLO misses | **Load-latency model + cost-based admission**: per-tier bandwidth profiler with queue-aware completion-time estimator; per-request decision (load / partial load + recompute / recompute) minimizing predicted TTFT subject to SLO | Estimator error CDF; ablation with oracle and with constant-latency assumption |\n| **C2. Loads interfere with running decode/prefill** (PCIe/HBM bandwidth, GPU memory for staging) | Naively overlapping hurts TPOT of in-flight requests | **Asynchronous, layer-wise pipelined loading with bandwidth reservation** and dedicated staging buffers; copy engines separated from compute streams (C++ part) | TPOT impact of loading on/off; overlap efficiency |\n| **C3. Many requests want the same context at once** | Duplicate loads waste bandwidth; serial loads cause HOL blocking | **Waiter coalescing**: single in-flight load per context; waiters attach to it; SLO-aware ordering (earliest effective deadline, weighted by fan-out) | Duplicate-load bytes saved; p99 with/without coalescing across sharing skew |\n| **C4. Eviction policy is blind to future demand** | LRU evicts a context just before the next waiter arrives, or demotes a hot one to NVMe | **Demand-aware residency**: pin/prefetch contexts with pending waiters, rank eviction by (waiters, reload cost, size), cascade demotion HBM->DRAM->NVMe | Hit-rate per tier; comparison to LRU, LFU, cost-aware (GDSF-like) and Belady oracle |\n| **C5. Metadata and block management at scale** (page-granular KV, long contexts -> many blocks, three tiers) | Fragmentation, index overhead, crash/restart | **Chunked, content-addressed KV with a hierarchical index**, large I/O units for NVMe (e.g. multi-MB chunks), write-back off the critical path | Index memory overhead, NVMe write amplification, restart recovery |\n| **C6. Not hurting the no-sharing case** | Extra machinery could add overhead | Fast-path bypass; bounded scheduler cost | Overhead on a zero-sharing workload (<`[x]`%) |\n\nAdd if relevant: **C7. Consistency with model/LoRA/version changes** (cache key includes model, tokenizer, position encoding, adapter id).\n\n### 1.5 Contributions (final list for the intro)\n\n1. Characterization showing that long-context, shared-prefix workloads thrash HBM-only caches and that naive tiering converts hits into latency liabilities.\n2. StrataKV: a tiered KV store with a cache-load-latency-aware scheduler and demand-aware residency/coalescing.\n3. Implementation on vLLM (~4k LoC) and evaluation on 8xH100 showing 2.1x goodput at 2 s TTFT SLO and 3.4x lower p99 TTFT, with ablations isolating each mechanism.\n\n---\n\n## 2. Title options\n\n1. **StrataKV: Load-Aware Scheduling over Tiered KV Caches for Long-Context LLM Serving** (recommended)\n2. Cache Hits Are Not Free: Latency-Aware Tiered KV Management for Long-Context LLM Serving\n3. Scheduling the Cache: Using the Wait Queue to Manage Tiered KV Storage for LLM Serving\n\nPick (1) or (2). (2) is more memorable; (1) is safer and searchable.\n\n---\n\n## 3. Abstract (full draft)\n\nLong-context LLM applications such as document question answering, retrieval-augmented generation, and agents repeatedly issue requests that share very long prefixes. Reusing the key-value (KV) cache of those prefixes avoids expensive prefill, but serving engines keep KV caches in GPU high-bandwidth memory (HBM), which is far too small to hold the working set. As a result, concurrent long-context requests constantly evict each other's caches and the engine recomputes prefill that it has already done. Simply extending the cache to CPU DRAM and NVMe is not enough: a hit in a slower tier is no longer free, since loading a long context can consume a large fraction of the latency budget, compete with running requests for PCIe bandwidth, and, when scheduled obliviously, block requests whose contexts are already resident behind slow loads.\n\nWe present StrataKV, a tiered KV store for LLM serving (HBM, DRAM, NVMe) co-designed with the request scheduler. StrataKV is built on two ideas. First, it treats a cache hit as an I/O operation with a predictable cost: a load-latency model estimates time-to-ready per tier and per request, and the scheduler chooses, for each request, between loading, partially loading and recomputing the tail, or recomputing, so as to meet its TTFT deadline, while layer-wise asynchronous loading hides transfers behind computation. Second, it uses the waiting queue as a forward-looking signal: requests that wait on the same context are coalesced onto a single load, prioritized by fan-out and deadline, and contexts with pending waiters are pinned or prefetched and ranked in eviction decisions, instead of relying on recency alone.\n\nWe implement StrataKV in about 4,000 lines of Python and C++ on top of vLLM. On a single 8xH100 node with a long-document QA trace, StrataKV achieves 2.1x higher goodput under a 2-second TTFT SLO and reduces p99 TTFT by 3.4x relative to `[strongest baseline]`. `[Ablations show that the tiered store alone contributes X, load-aware scheduling Y, and coalescing Z; StrataKV adds less than W% overhead when there is no sharing; results hold across N workloads and M models.]`\n\n---\n\n## 4. Introduction (full draft)\n\n**P1. Context.**\nLarge language models are increasingly used over long inputs: a user asks many questions about the same 100-page contract, an agent re-reads the same repository and tool descriptions at every step, and a retrieval pipeline stuffs the same popular documents into many prompts. In all of these, requests share very long prefixes. Because prefill over a long context is expensive, taking seconds of GPU time for a 100K-token input on a large model, and because the time to first token (TTFT) is the metric users feel, reusing the KV cache computed for a shared prefix is among the most effective optimizations available to a serving system.\n\n**P2. The problem.**\nCurrent engines, such as vLLM and SGLang, keep reusable KV caches in GPU HBM, in the same pool that holds the KV state of running requests. This pool is small relative to the demand: a single 128K-token context of a 70B-class model occupies `[X]` GB of KV state, so a node holds only a handful of long contexts at once. When requests over many different long documents interleave, they continuously evict each other's caches; by the time a follow-up question arrives, its context has been dropped and the engine recomputes the prefill it has already done. In our long-document QA trace, an HBM-only prefix cache achieves a hit rate of only `[x]%`, whereas an unbounded cache would achieve `[y]%` (Section 2).\n\n**P3. The obvious fix and why it is not enough.**\nThe natural response is to extend the cache hierarchy to the much larger CPU DRAM and NVMe on the same server, and indeed several systems offload KV state to host memory or disk [AttentionStore, LMCache, Mooncake, HiCache]. But we find that capacity is only half of the problem. In a tiered hierarchy, a cache hit is no longer free. Loading a long context from NVMe can take `[a]`-`[b]` seconds, which can approach or exceed the 2-second SLO, compete with running requests for PCIe bandwidth, and in some cases take longer than simply recomputing the prefix. A scheduler that is unaware of this converts hits into latency liabilities: it admits a request whose load will take 1.5 s ahead of requests whose contexts are already in HBM, and it issues the same load repeatedly for several requests that wait on the same context. We show that naive tiering with a first-come-first-served scheduler improves hit rate but yields only `[x]x` goodput and can even *worsen* p99 TTFT (Section 2).\n\n**P4. Key insights.**\nOur key observation is that making tiered KV caching work is a *scheduling* problem as much as a *storage* problem, and that two pieces of information that the engine already has but does not use are decisive. First, a hit has a cost that depends on the tier where the context resides, the state of the transfer path, and the remaining SLO slack, so whether and how to use a hit should be decided per request and not assumed. Second, the queue of waiting requests tells us what the cache will be asked for in the near future: if several requests wait on the same context, a single load serves all of them, and that context should be loaded first, kept resident, and protected from eviction. Recency-based policies like LRU only look backward; the wait queue looks forward at no cost.\n\n**P5. Our approach.**\nWe present StrataKV, a tiered KV store (HBM, DRAM, NVMe) co-designed with the scheduler of an LLM serving engine. StrataKV has three components. (1) A *load-latency-aware scheduler* maintains a bandwidth- and queue-aware model of each tier and, for each request, chooses between loading the cached prefix, loading part of it and recomputing the rest, or recomputing entirely, to minimize predicted TTFT within its deadline; layer-wise asynchronous loads with reserved bandwidth overlap transfers with computation and protect in-flight decode. (2) *Waiter coalescing* ensures that at most one load per context is in flight, attaches all waiting requests to it, and orders loads by effective deadline weighted by fan-out. (3) *Demand-aware residency* pins or prefetches contexts with pending waiters and ranks eviction and demotion candidates by pending demand and reload cost, rather than by recency alone. A chunked, content-addressed index with large NVMe I/O units keeps metadata overhead and write amplification low.\n\n**P6. Challenges (brief).**\nRealizing this design raises several challenges: predicting load completion times under contention (C1), preventing loads from interfering with running requests (C2), coalescing waiters without delaying tight-deadline requests (C3), and doing all of this without adding overhead where there is no sharing (C6). Section 4 describes how we address each.\n\n**P7. Results.**\nWe implement StrataKV in about 4,000 lines of Python and C++ on vLLM and evaluate it on a single 8xH100 node with a long-document QA trace `[plus workloads W2, W3]`. StrataKV delivers 2.1x higher goodput at a 2-second TTFT SLO and 3.4x lower p99 TTFT than `[strongest baseline]`. `[Ablations show that ... ; StrataKV's gains grow with context length and sharing skew; with no sharing the overhead is below W%; the load-latency model has median error of E%.]`\n\n**P8. Contributions.**\n- A characterization showing that HBM-only caching thrashes on long shared contexts and that naive tiering turns cache hits into latency liabilities.\n- The design of StrataKV: load-latency-aware scheduling, waiter coalescing, and demand-aware residency over a three-tier KV store.\n- An implementation on vLLM and an evaluation on `[N]` workloads and `[M]` models showing 2.1x goodput and 3.4x lower p99 TTFT, with ablations isolating each mechanism.\n\n*Writing notes:* the intro must contain the real motivation measurements (hit rate, load time vs recompute time, naive-tiering result). Draft them as figure 1 (bar chart: goodput of S1, S2, S3, StrataKV) and figure 2 (TTFT breakdown). Keep the \"related work distinction\" crisp: prior tiered stores focus on storage and eviction; we focus on scheduling under load latency and shared demand.\n\n---\n\n## 5. Evaluation Plan\n\n### 5.1 Setup\n\n- **Hardware:** 8xH100 node (state PCIe gen, DRAM size, NVMe model/count/bandwidth). Report the measured per-tier bandwidth.\n- **Models:** `[Llama-3.1-8B, Llama-3.1-70B (TP=8 or TP=4)], [one MoE, e.g., Mixtral/Qwen-MoE]`, context lengths up to 128K. Include GQA vs MHA to vary KV size per token.\n- **Workloads:**\n  1. W1: long-document QA trace (existing); describe construction (documents, questions per doc, arrival process, length distribution).\n  2. W2: multi-turn conversation with long history (e.g., ShareGPT-style extended or real trace).\n  3. W3: RAG/agent with shared system and tool prefixes plus popular-document skew.\n  4. W4: zero-sharing control (to measure overhead).\n  5. Synthetic generator for sweeps: number of distinct contexts, Zipf skew, context length, arrival burstiness.\n- **Metrics:** goodput (requests/s meeting the TTFT SLO, and TPOT SLO as secondary), p50/p99 TTFT, TPOT, hit rate per tier, bytes moved per tier, GPU utilization, SLO attainment curves.\n- **Baselines:**\n  - B1: vLLM (no prefix caching)\n  - B2: vLLM + automatic prefix caching (HBM only)\n  - B3: vLLM + CPU offload (native KV connector)\n  - B4: LMCache (+ vLLM) with DRAM and disk backends\n  - B5: SGLang with HiCache/RadixAttention\n  - B6: Mooncake-style / AttentionStore-style store (reimplemented on the same base if the artifact is unavailable; state this)\n  - B7 (ablation baselines): naive tiering + FCFS; tiering + LRU only\n  - Give all baselines the *same* total memory budget and tune each fairly (report the tuning).\n- **Fairness checklist:** same model, same kernels, same batch/chunked-prefill settings, warm vs cold cache protocol stated, identical traces and random seeds, report confidence intervals over >=3 runs.\n\n### 5.2 Research questions and experiments\n\n| RQ | Question | Experiment | Expected result / claim |\n|----|----------|-----------|-------------------------|\n| **RQ1** | Does StrataKV improve end-to-end goodput and tail TTFT over state-of-the-art systems? | W1-W3, all baselines, sweep request rate; goodput at 2 s SLO; also at 1 s, 5 s | 2.1x goodput, 3.4x p99 TTFT (W1) and consistent gains across workloads and models |\n| **RQ2** | Where do the gains come from? (ablation) | Ladder: HBM -> +DRAM -> +NVMe -> +load-aware sched -> +coalescing -> +demand-aware residency; also remove-one-component variants | Each mechanism contributes materially; scheduler and coalescing account for gains beyond tiering alone. *If the tiers explain most of the gain, reframe the paper.* |\n| **RQ3** | Is load-latency awareness necessary? Does the cost model decide correctly? | Compare: always-load, always-recompute, threshold, cost-model, oracle; estimator error CDF; vary SSD bandwidth and context length | Cost model near oracle; always-load degrades on slow tier/short context; crossover point identified |\n| **RQ4** | How much does waiter coalescing and demand-aware residency help as a function of sharing? | Sweep Zipf skew, concurrent waiters k, burstiness; compare LRU/LFU/GDSF/Belady and demand-aware | Gains grow with skew and concurrency; demand-aware approaches Belady; no loss at k=1 |\n| **RQ5** | Does loading interfere with running requests? | TPOT/ITL of decode with loading on/off; PCIe utilization; layer-wise pipeline vs synchronous | Limited TPOT regression (<`[x]`%); pipeline hides `[y]`% of load time |\n| **RQ6** | How does it behave across hardware and workload parameters? (sensitivity) | Vary DRAM/NVMe capacity, NVMe count/bandwidth, context length (8K-128K), model size, SLO tightness | Gains are robust; characterize regimes where benefit shrinks (short contexts, tiny working set, fast recompute) |\n| **RQ7** | What is the overhead and cost when sharing is absent or tiers are unused? | W4 zero-sharing; scheduler CPU time per step; index memory; NVMe write volume/endurance | <`[x]`% throughput loss; index memory `[y]` MB/TB; bounded write amplification |\n| **RQ8** | Is it correct and robust? | Output equivalence vs recompute (token-exact under greedy); fault injection / restart recovery; eviction under pressure | Identical outputs; recovers cache or safely falls back to recompute |\n| **RQ9 (optional)** | Does it scale beyond one node? | Multi-node with prefix-aware router; show that it composes | Composes with cluster routing; discuss limits |\n\n### 5.3 Motivation experiments (put in Section 2, not Section 6)\n\n- M1: hit rate vs. cache size (HBM-only vs infinite) on W1 -> shows thrashing (S1).\n- M2: load time per tier vs recompute time vs context length -> crossover (S3).\n- M3: naive tiering + FCFS: goodput and p99 vs StrataKV; HOL blocking timeline; duplicate load bytes (S2).\n- M4: distribution of concurrent waiters per context in the trace (justifies Insight B).\n\n### 5.4 Figures and tables plan\n\n1. Fig 1: Teaser: goodput vs SLO for B2, B4, B5, naive tiering, StrataKV.\n2. Fig 2: Hit rate and TTFT vs cache size (motivation).\n3. Fig 3: Load vs recompute time crossover.\n4. Fig 4: Architecture; Fig 5: request lifecycle and scheduler decision flow.\n5. Fig 6: Goodput vs request rate, multiple workloads and models (main result).\n6. Fig 7: Ablation ladder (stacked bars).\n7. Fig 8: Cost-model accuracy and decision quality.\n8. Fig 9: Sensitivity heatmaps (skew x capacity, length x bandwidth).\n9. Table: overhead and zero-sharing results; Table: baseline configuration.\n\n### 5.5 Threats and honest limitations to include\n\n- Single-node evaluation; cluster routing is complementary.\n- Benefits depend on sharing and context length; describe the regime where StrataKV does not help.\n- Exact prefix reuse only (no non-prefix reuse such as CacheBlend); position this as orthogonal.\n- NVMe endurance and write amplification.\n- Trace realism: justify with public traces (e.g., Mooncake/Kimi trace, Azure LLM traces if applicable) in addition to synthetic.\n\n### 5.6 Suggested timeline\n\n1. Week 1: baselines (LMCache, HiCache, vLLM offload) running on the same trace; motivation experiments.\n2. Week 2: ablation ladder and component-removal variants; fix whatever the ablations reveal.\n3. Week 3: extra workloads/models, sensitivity sweeps, overhead and correctness.\n4. Week 4: writing, figures, internal review (red-team the claims: \"is it just tiering?\").\n\n---\n\n## 6. Open questions for you\n\n1. What are the baselines your 2.1x and 3.4x were measured against? (If it is plain vLLM without prefix caching, the numbers will shrink against stronger baselines.)\n2. Which model, context lengths, and trace? Are the sharing patterns from a public trace?\n3. Does the scheduler change request *ordering*, *admission*, or both? Does it support partial load + recompute today?\n4. What fraction of the benefit comes from NVMe vs DRAM? (Determines whether NVMe is a main contribution or an extension.)\n"}], "grading": {"expectations": [{"text": "Title has Name: subtitle form and at most 15 words", "passed": true, "evidence": "title candidate: Sensitivity: SLO tightness, context-length distribution, sharing degree (Zipf skew), DRAM and NVMe capacity, PCIe/NVMe bandwidth."}, {"text": "Abstract is 150-230 words, contains a problem pivot and the supplied numbers (2.1x goodput, 3.4x p99 TTFT)", "passed": false, "evidence": "337 words; has2.1=True; has3.4=True; pivot=True"}, {"text": "States an explicit two-axis tension", "passed": true, "evidence": "'tension' count=4"}, {"text": "Rejects at least two strawmen on mechanistic grounds (not as a chronology)", "passed": true, "evidence": "'strawman' count=2; rejection words=7; diary=False"}, {"text": "Names 1-3 key insights or abstractions", "passed": false, "evidence": "'insight' count=6; named-pattern hits=0"}, {"text": "Introduction has 4-7 substantive paragraphs and ends with an explicit contributions list", "passed": false, "evidence": "9 substantive paragraphs; contributions mentioned=True"}, {"text": "Evaluation plan has numbered RQs, baselines, workloads, metrics, and explicitly flags the missing ablations without fabricating numbers", "passed": true, "evidence": "RQs=9; baseline=True; flagged_missing=True"}, {"text": "Clean prose: intensifiers at most 1.5 per 1000 words and no diary-style narration", "passed": true, "evidence": "intensifiers/1000w=0.55 over 3634 words; diary hits=0"}], "summary": {"passed": 5, "failed": 3, "total": 8, "pass_rate": 0.625}, "execution_metrics": {"output_chars": 24939, "output_words": 3871, "total_tool_calls": 0, "errors_encountered": 0}, "timing": {"total_duration_seconds": 206.1}}}, {"id": "eval-2-draft-to-osdi-with_skill-run-1", "prompt": "(No prompt found)", "eval_id": null, "outputs": [{"name": "output.md", "type": "text", "content": "# ECStore: diagnosis and OSDI rewrite\n\n**Classification.** Mode B (rough draft \u2192 OSDI rewrite). Track `storage_db` (with a `distributed_net_cloud` flavor). Archetype: new mechanism (a new erasure code plus the storage system around it).\n\n**Assumptions (change me if wrong).**\n- \"Reduces repair bandwidth by 62%\" is measured against RS(10,4) on your trace.\n- The two ECStore storage numbers are comparable at equal fault tolerance. The draft does not say this, so I flag it below.\n- I do not know how the new code works. Everything about its construction is a `[TODO-FACT]`. I did not invent a mechanism, a name for the idea, or any numbers beyond your facts.\n\n---\n\n## 1. Diagnosis: why this draft would not pass an OSDI PC\n\nI ran the skill's linter. It flagged four intensifiers (\"novel\", \"highly\", \"significantly\", \"very\"), one unquantified comparative, no limitations language, and diary-style narration (\"we first tried\u2026\"). Ranked by how much each hurts the paper:\n\n| # | Defect | Why a PC member reacts badly | Fix applied |\n|---|---|---|---|\n| 1 | **Opens with importance, not a mismatch.** \"Distributed storage is very important\" says nothing a reviewer doesn't know. | The reader has no idea why this paper exists. | Open with the measured tension. RS(10,4) costs 1.4x storage, and rebuilding one lost block moves 10x the lost data. |\n| 2 | **No measured wall.** Your best fact (10x repair traffic in your trace) is missing from the draft. | A claim like \"repair was slow\" cannot be checked. A number on page 1 turns it into a fact. | The 10x figure is the hook in the abstract, in \u00a71 and in \u00a72. |\n| 3 | **Strawmen told as a diary.** \"We first tried replication\u2026 then Reed-Solomon\u2026 so we designed a new code.\" | It reads as a lab notebook. The PC wants each alternative rejected by a mechanism, not by chronology. | Replication and RS are each rejected by a cost mechanism (\u00a72.2). |\n| 4 | **No insight.** \"We designed a new code\" is an artifact, not an idea. | The PC cannot name or remember the idea and will ask \"why is this not LRC, Clay or Piggybacking?\" | Insight slot added with `[TODO-FACT]`. This is the biggest open item (see \u00a75). |\n| 5 | **Adjectives instead of numbers.** \"Highly scalable\", \"significantly faster\". | These invite \"compared to what?\" and are the most common reason for a hostile review. | Replaced with your numbers. |\n| 6 | **Claims your evidence does not support.** \"Highly scalable\" rests on 20 nodes. \"Significantly faster\" is unsupported, because your degraded-read p99 is *within 8% of RS*, which is parity, not a speedup. | A detractor will cite these as overclaiming and distrust everything else. | I removed both claims. The abstract claims repair bandwidth and storage. I list the experiment that would earn a scalability claim. |\n| 7 | **No baselines.** Only RS and replication are mentioned. | The usual comparison set (locally repairable codes, regenerating or repair-optimized codes) is missing. Reviewers will ask for it. | Evaluation plan includes these as `[TODO-EXP]`. I do not cite specific papers I have not verified. |\n| 8 | **Roadmap sentence instead of content.** \"Section 2 is background\u2026\" | It carries no information, and the abstract has no space to waste. | Removed from the abstract. The intro ends with contributions and an optional one-line roadmap. |\n| 9 | **Setup stated as an afterthought.** \"Tested on 20 machines.\" | The mixed HDD/NVMe tiers and 25 GbE are the interesting conditions. | Moved to the abstract and \u00a71 with the real configuration. |\n| 10 | **No scope, failure model or limitations.** | Maturity signal missing. A hidden limit becomes reviewer ammunition. | Scope and limitations are called out, with TODOs for the unknown ones. |\n\n**Biggest technical question a reviewer will ask.** ECStore has *lower* storage overhead (1.18x) and *lower* repair traffic than RS(10,4) (1.4x), at equal degraded-read p99. Most repair-efficient codes pay with extra storage. A reviewer will immediately ask:\n1. Does ECStore tolerate the same number and pattern of failures as RS(10,4)?\n2. What does it give up? Write cost, encode CPU, small-write amplification, and the failure patterns it cannot recover are all candidates.\n\nThe draft must answer this, and I have placed explicit slots for it.\n\n---\n\n## 2. Reasoning scaffold\n\n**Mismatch.** Erasure coding is deployed to avoid replication's storage cost. Rebuilding one lost block of RS(k=10, r=4) requires reading k=10 blocks. In your trace this makes repair traffic 10x the lost data, which is exactly the mechanism of the wall.\n\n**Tension.** Today you pick one:\n- **Replication** has cheap repair but a high storage cost (3x is typical, `[TODO-FACT: replication factor you compare against]`).\n- **RS(10,4)** has 1.4x storage but 10x repair traffic.\n- ECStore gets 1.18x storage with 62% less repair bandwidth than RS (\u22483.8x lost data if measured against the 10x figure; `[TODO-FACT: confirm]`).\n\n**Hook.** Your trace: RS(10,4) repair traffic is 10x the lost data. `[TODO-FACT: trace source, duration, number of nodes/disks, failure types, the share of repair that is single-block]`.\n\n**Strawmen (rejected by mechanism).**\n1. *Replication.* Cost scales with the copy count. `[TODO-FACT: its overhead in your comparison]` versus 1.18x.\n2. *Plain RS(10,4).* Repair reads k blocks to rebuild one, so repair traffic scales with k. Raising k lowers storage but raises repair traffic further.\n3. *Optional third strawman, if you have it:* existing repair-optimized codes. `[TODO-FACT: which ones you compared, and the mechanism by which each falls short, e.g. extra storage, extra I/O, or restricted parameters]`.\n\n**Insight.** `[TODO-FACT: one sentence, in the form \"Observation \u2192 consequence for the code\", and a name for it.]` Do not write \"we designed a new code\". Say what property of the failures or of the code makes repair cheap without costing storage. Any observation about the trace (for example, what fraction of repairs are single-block failures) is a *hypothesis* until you measure it.\n\n**Challenge \u2192 mechanism map (to fill in).**\n\n| Challenge | Mechanism | Section |\n|---|---|---|\n| C1: A code that cuts repair reads without raising storage | `[TODO-FACT: code construction]` | \u00a74.1 |\n| C2: Keep degraded-read tail latency near RS | `[TODO-FACT]` | \u00a74.2 |\n| C3: Fit HDD and NVMe tiers (placement, repair scheduling) | `[TODO-FACT]` | \u00a74.3 |\n\n**Evaluation matrix.**\n\n| RQ | Claim | Baseline | Metric | Status / what a negative result means |\n|---|---|---|---|---|\n| RQ1 | ECStore cuts repair bandwidth by 62% | RS(10,4) in your system and state-of-practice | repair bytes per lost byte, repair time | Measured (62%). `[TODO-EXP: repair time, not just bandwidth]` |\n| RQ2 | Storage overhead 1.18x vs 1.4x | RS(10,4), replication | bytes stored / bytes of user data | Measured. `[TODO-FACT: same fault tolerance?]` |\n| RQ3 | Degraded-read p99 within 8% of RS | RS(10,4) | p99 latency of degraded reads | Measured. `[TODO-EXP: load levels, object sizes, HDD vs NVMe]` |\n| RQ4 | Each mechanism matters | ECStore minus each mechanism | repair bw, p99 | `[TODO-EXP]` ablation per insight |\n| RQ5 | What it costs | RS | encode/decode CPU, write throughput, small-write amplification | `[TODO-EXP]` |\n| RQ6 | Failure behavior | RS | multi-failure recovery, correlated failures | `[TODO-EXP]` |\n| RQ7 | Scales (only if you keep that claim) | RS | repair/degraded read as nodes grow | `[TODO-EXP]` 20 nodes cannot show this. Either run larger-scale emulation or simulation, or do not claim scalability. |\n| RQ8 | Where it loses | RS | `[TODO-EXP]` | At least one regime (e.g. small objects, write-heavy, or specific failure patterns). |\n\n---\n\n## 3. Rewrite\n\n### Title options\n1. **ECStore: Repair-Efficient Erasure Coding at Low Storage Overhead**\n2. **ECStore: Cutting Repair Bandwidth in Erasure-Coded Storage Without Costing Space**\n3. **ECStore: Cheap Repair for Erasure-Coded Cloud Storage**\n\n### Abstract (about 190 words)\n\nErasure coding keeps cloud storage costs low, but it makes repair expensive. In our production-style trace, repairing a Reed-Solomon RS(10,4) stripe moves 10x the lost data, because each lost block is rebuilt from ten surviving blocks. Existing alternatives are not a fix: replication removes the repair cost but multiplies storage, and plain RS pays 1.4x storage for the 10x repair traffic. `[TODO-FACT: one clause on why existing repair-optimized codes still fall short.]` The key insight of ECStore is `[TODO-FACT: named insight in one sentence]`. ECStore is an erasure-coded storage system built on a new code, `[TODO-FACT: one sentence on how the code works and what it requires]`, with `[TODO-FACT: placement and degraded-read mechanism]` to keep degraded reads fast. We implement ECStore in 11k lines of Go and evaluate it on a 20-node cluster with 25 GbE and both HDD and NVMe tiers. Compared with RS(10,4), ECStore cuts repair bandwidth by 62% with 1.18x storage overhead (versus 1.4x) and keeps degraded-read p99 latency within 8% of RS. `[TODO-EXP: add a sentence on the cost, e.g. encode CPU or write throughput, and on any regime where RS wins.]`\n\n*Notes.* I deleted \"novel\", \"highly scalable\" and \"significantly faster\". If you later run larger-scale experiments, add one scale number back. The phrase \"production-style trace\" must become the true description of your trace, so replace it once you know (`[TODO-FACT]`).\n\n### 1 Introduction (about 1,150 words; bracketed items are yours to fill)\n\n**P1: Stakes and trend.**\nCloud storage systems keep exabytes of data on commodity servers, and they cannot afford to keep three copies of everything. Operators therefore move cold and warm data to erasure codes: Reed-Solomon codes such as RS(10,4) store 1.4x the user data and survive any four failures per stripe, compared with 3x for triple replication. `[TODO-FACT: 2\u20134 citations for deployments of RS in production, only ones you have verified]`. Machine, disk and rack failures are routine at this scale, so these systems rebuild lost blocks continuously, and repair is part of normal operation, not an exception. Repair therefore consumes network and disk bandwidth that serving requests also need.\n\n**P2: The wall.**\nRS repair is expensive because of how the code works: rebuilding one lost block requires reading k surviving blocks from k different nodes. For RS(10,4) that is ten blocks read and transferred to recover one. In our trace `[TODO-FACT: trace source and length]`, repair traffic of RS(10,4) is 10x the lost data (Figure 1). Wider stripes, which lower storage overhead, make this worse, since repair traffic grows with k. Operators are stuck with a trade-off: pay for storage (replication, or narrow stripes) or pay for repair bandwidth (wide RS stripes). `[TODO-FACT: how much of cluster bandwidth or repair time this corresponds to in your trace, if you can report it]`.\n\n**P3: Why the obvious fixes fail.**\nThree obvious responses each give up something. *Replication* eliminates the decoding cost, since repair is a copy, but it multiplies storage by the number of copies `[TODO-FACT: factor]`, which is the cost erasure coding was adopted to avoid. *Plain RS with a smaller k* shrinks repair traffic in proportion to k, but at a higher storage overhead, since the parity share grows. *Existing repair-optimized codes* `[TODO-FACT: name the specific families you evaluated or considered, and state the mechanism by which each falls short, for example added storage overhead, restrictive parameters, or degraded-read cost]` are the closest prior work, and we compare against them in \u00a76. In short, no design today gives low storage overhead, low repair traffic and RS-like degraded-read latency at the same time.\n\n**P4: Key insight.**\nOur key insight is `[TODO-FACT: insight, one sentence, named]`. `[TODO-FACT: how you validated it, e.g. a measurement on the trace, or a short argument]`. This observation lets ECStore `[TODO-FACT: consequence for the code]`. Without it, a code could cut repair reads, but only by adding parity, which raises storage overhead above RS's.\n\n**P5: System overview and challenges.**\nECStore is an erasure-coded storage system built around this insight. Building it raises three challenges. First, the code must reduce the number of blocks read during repair without raising storage overhead above that of RS(10,4) (\u00a74.1). `[TODO-FACT: mechanism]`. Second, a cheaper repair must not cost reads when a node is down. Degraded reads are on the critical path of user requests, so they must stay close to RS in tail latency (\u00a74.2). `[TODO-FACT: mechanism]`. Third, the system runs on both HDD and NVMe tiers, whose bottlenecks differ, so ECStore must `[TODO-FACT: placement and repair scheduling]` (\u00a74.3). We state the failure model (\u00a73): `[TODO-FACT: how many and which failures ECStore tolerates, compared with RS(10,4)]`.\n\n**P6: Results.**\nWe implement ECStore in 11k lines of Go and evaluate it on a 20-node cluster with 25 GbE networking and HDD and NVMe tiers. Against RS(10,4), ECStore reduces repair bandwidth by 62% (\u00a76.2). It stores data at 1.18x overhead rather than 1.4x (\u00a76.2), and keeps degraded-read p99 latency within 8% of RS (\u00a76.3). `[TODO-EXP: write the cost numbers, e.g. encode/decode CPU, write throughput or small-write amplification, and the regime in which RS(10,4) is better (\u00a76.5).]` We have not evaluated ECStore beyond 20 nodes, so we make no claim about larger clusters `[or: TODO-EXP scale experiment]`.\n\n**Contributions.**\n- **Analysis.** A trace-driven analysis showing that RS(10,4) repair traffic is 10x the lost data, and why replication, narrower RS and `[TODO-FACT: prior codes]` do not close the gap (\u00a72).\n- **Idea and design.** `[TODO-FACT: the named insight]`, and the code and mechanisms it yields, which together keep degraded-read tail latency close to RS (\u00a73, \u00a74).\n- **System.** ECStore, an 11k-line Go implementation supporting HDD and NVMe tiers `[TODO-FACT: open-source or artifact status]`.\n- **Evidence.** An evaluation on a 20-node cluster showing a 62% reduction in repair bandwidth at 1.18x storage overhead (versus 1.4x for RS(10,4)), with degraded-read p99 within 8% of RS (\u00a76).\n\n*(Optional last line, only if space permits: \"\u00a72 shows the measurements, \u00a73\u2013\u00a74 the design, \u00a76 the evaluation.\")*\n\n### 2 Background and Motivation\n\n#### 2.1 Background: erasure-coded storage and repair\n\nAn RS(k, r) code splits an object into k data blocks and adds r parity blocks. Any k of the k+r blocks reconstruct the data, so the stripe tolerates r failures and stores (k+r)/k times the user data: RS(10,4) has overhead 1.4x. Triple replication stores 3x the data and tolerates two failures. `[TODO-FACT: the replication factor used as the baseline]`\n\nTwo operations matter for this paper.\n- **Repair.** When a block is lost, the system reconstructs it on a healthy node. In RS this reads k surviving blocks.\n- **Degraded read.** When a client reads a block on a failed or unavailable node, the system reconstructs it on the fly, so the read is as slow as the reconstruction.\n\nRepair traffic is the bandwidth that repair consumes, and we measure it as bytes transferred per byte lost. Degraded-read tail latency is the p99 latency of reads that need reconstruction.\n\n#### 2.2 Motivation: repair dominates the cost of erasure coding\n\n**Setup.** We analyze `[TODO-FACT: trace description: source, duration, cluster size, number of failure events, number of blocks repaired]`. We replay the same failures under replication and RS(10,4).\n\n**Observation 1: RS repair moves 10x the lost data.**\nFigure 1 shows that RS(10,4) repair traffic is 10x the lost data in our trace. This is not trace noise. Each rebuild reads k=10 blocks to recover one, so repair traffic scales with k. `[TODO-EXP: Figure 1, bars for replication, RS(10,4) and ECStore, y-axis = bytes moved per byte lost. Also report how much of the cluster's network or disk time repair uses in the trace.]`\n\n**Observation 2: the two standard designs trade space against repair.**\nTable 1 puts the options side by side.\n\n| Design | Storage overhead | Repair traffic (bytes per lost byte) | Failures tolerated |\n|---|---|---|---|\n| Replication | `[TODO-FACT]` | `[TODO-FACT: ~1x]` | `[TODO-FACT]` |\n| RS(10,4) | 1.4x | 10x (measured) | 4 |\n| `[TODO-FACT: closest repair-optimized code(s)]` | `[TODO-FACT]` | `[TODO-FACT]` | `[TODO-FACT]` |\n| **ECStore** | **1.18x** | **\u22483.8x** (62% below RS; `[TODO-FACT: confirm]`) | `[TODO-FACT]` |\n\nReplication reduces repair traffic but pays in space. Plain RS reduces space but pays in repair traffic, and a wider stripe lowers storage further and raises repair traffic further. `[TODO-EXP: a sweep over k in the trace would make this observation quantitative.]`\n\n**Observation 3: repair must not worsen degraded reads.**\nDegraded reads sit on the client's critical path. A code that cuts repair reads by moving work elsewhere can lengthen the p99 of degraded reads. `[TODO-EXP: show degraded-read p99 for RS(10,4) on HDD and NVMe, so the reader sees the baseline that ECStore must stay within 8% of.]` The target is therefore parity with RS(10,4) on degraded-read p99, not a speedup.\n\n**Observation 4: HDD and NVMe tiers behave differently.**\n`[TODO-FACT/TODO-EXP: one measurement showing how repair or degraded-read cost differs on HDD versus NVMe (for example, seek-bound versus network-bound repair). If there is none, drop the tier-specific challenge from \u00a71 P5.]`\n\n#### 2.3 Challenges and summary\n\nThe observations translate into three challenges, each answered in \u00a74:\n\n| Challenge | Derived from | Answered in |\n|---|---|---|\n| C1: cut repair reads below k without adding storage overhead | Obs. 1, 2 | \u00a74.1 |\n| C2: keep degraded-read p99 within RS's | Obs. 3 | \u00a74.2 |\n| C3: handle HDD and NVMe tiers in placement and repair | Obs. 4 | \u00a74.3 |\n\nReplication and plain RS are each on one end of the trade-off. ECStore's goal is to get 1.18x storage overhead and low repair traffic together. \u00a73 gives the overview and \u00a74 the design.\n\n---\n\n## 4. Change log (what changed and why)\n\n| Change | Reason (from the skill's corpus-backed conventions) |\n|---|---|\n| Removed \"very important\u2026\" opener and led with the measured 10x repair cost | OSDI abstracts open with a mismatch plus a number, not with importance. About 80% of abstracts contain a number. |\n| Rewrote the abstract in five moves (stakes, wall, insight, system, results) with 150\u2013230 words | Matches the corpus median of about 188 words. |\n| Turned \"we first tried replication\u2026 then RS\u2026 so we designed a code\" into mechanism-based strawmen | PC members read chronology as a diary. Mechanism-based rejection closes the \"have you read X\" objection. |\n| Deleted \"novel\", \"highly scalable\", \"significantly faster\" | Intensifiers appear in about 1 per 1,000 words in the body. Unquantified comparatives get flagged by reviewers. |\n| Dropped scalability and speedup claims | 20 nodes and \"within 8% of RS\" do not support them. The rewrite claims only what you measured. |\n| Added an insight slot and an explicit challenge \u2192 section map | The PC discusses papers by their named ideas. Design should be organized by challenge. |\n| Moved the setup (20 nodes, 25 GbE, HDD/NVMe, 11k lines of Go) into the abstract and \u00a71 P6 | Reviewers want implementation and testbed conditions up front. |\n| Replaced the roadmap with contribution bullets that point to sections | Intros end with 3\u20134 testable contributions, each tied to evidence. |\n| Built \u00a72 around your own trace, with numbered observations | Motivation should be a measurement, not a background survey. |\n\n---\n\n## 5. Open questions and TODOs, ranked by reviewer-rejection risk\n\n1. **The insight and the code (highest risk).** What is the code, why does it cut repair reads, and what is the one-sentence named insight? Without this the paper reads as \"we built another code\" and the PC will ask why it is not an existing repair-optimized code.\n2. **Fault-tolerance parity.** Does 1.18x storage tolerate the same failures as RS(10,4)? If not, the 1.18x versus 1.4x comparison is unfair. State it, or compare against RS configured at equal tolerance.\n3. **Baselines.** Add the strongest repair-efficient codes as baselines, plus replication, in a real system, not only analysis. `[TODO-EXP]`\n4. **The trace.** Source, size, duration, failure types. Is it production or synthetic? If synthetic, say so and do not call it production.\n5. **Costs and losing regimes.** Encode/decode CPU, write throughput, small-write amplification, multi-failure and correlated-failure behavior, and at least one workload where RS wins. `[TODO-EXP]`\n6. **Scale.** 20 nodes is small. Either add a larger-scale simulation or emulation, or state \"we evaluate at 20 nodes\" as a limitation and drop any scalability claim.\n7. **Repair time versus repair bandwidth.** A 62% bandwidth cut does not necessarily mean 62% faster repair. Report repair time and foreground-interference effects.\n8. **Variance.** Report at least 5 runs with standard deviation for the headline numbers.\n9. **Name and title.** Confirm \"ECStore\" is not a name in use. Pick a title from the three options.\n10. **Page limits and anonymity.** Check the current OSDI call for papers before finalizing.\n\n**Numbers I derived and you must confirm:** \u22483.8x repair traffic for ECStore (0.38 \u00d7 10x), which assumes the 62% is relative to RS(10,4) on the same trace.\n"}], "grading": {"expectations": [{"text": "Gives an explicit diagnosis naming at least 4 concrete flaws of the input draft", "passed": true, "evidence": "38 list/table lines before the rewrite"}, {"text": "Rewritten title has Name: subtitle form", "passed": true, "evidence": "title candidate: ECStore: diagnosis and OSDI rewrite"}, {"text": "Rewritten abstract is 150-230 words and uses only supplied numbers (no invented results)", "passed": true, "evidence": "173 words; numbers not in supplied facts: []"}, {"text": "States the storage-overhead vs repair-bandwidth tension and rejects replication and Reed-Solomon analytically", "passed": true, "evidence": "intro mentions repair/overhead/replication/RS=True"}, {"text": "Names a key insight and gives 3-4 testable contributions in the introduction", "passed": true, "evidence": "'insight' in intro=True; contribution bullets=4"}, {"text": "Background+Motivation is built around the 10x repair-traffic measurement and ends with numbered design challenges or goals", "passed": true, "evidence": "motivation section found=True; mentions 10x=True; challenge markers=4"}, {"text": "Uses section/figure cross-references", "passed": true, "evidence": "39 cross-references"}, {"text": "Clean prose: intensifiers at most 1.5 per 1000 words, no diary narration, no unquantified comparative claims", "passed": true, "evidence": "intensifiers/1000w=0.00; diary hits=0; unquantified comparatives=0"}], "summary": {"passed": 8, "failed": 0, "total": 8, "pass_rate": 1.0}, "execution_metrics": {"output_chars": 21337, "output_words": 3456, "total_tool_calls": 0, "errors_encountered": 0}, "timing": {"total_duration_seconds": 210.3}}}, {"id": "eval-2-draft-to-osdi-without_skill-run-1", "prompt": "(No prompt found)", "eval_id": null, "outputs": [{"name": "output.md", "type": "text", "content": "# ECStore: Diagnosis and Rewrite (Abstract, Introduction, Background + Motivation)\n\n## Part 1. Why the draft would not pass an OSDI PC\n\n| # | Problem | Why a PC reviewer reacts badly |\n|---|---------|--------------------------------|\n| 1 | **Opening is a platitude.** \"Distributed storage is very important in modern cloud\" says nothing a reviewer doesn't already know. | The first sentence should state the specific problem. Here that is the cost of repair in erasure-coded clusters. |\n| 2 | **No problem statement or quantified pain.** The draft has a solution (\"a new code\") but never says what is broken. Your strongest fact, that RS(10,4) repair moves 10x the lost data in your trace, is missing. | Reviewers judge importance by the size of the problem. Without a number, the work reads as a solution looking for a problem. |\n| 3 | **The narrative is a development diary.** \"We first tried replication\u2026 then Reed-Solomon\u2026 so we designed a new code.\" | This describes your path, not a design space. Reviewers want to know why the obvious alternatives fail, not what you tried first. The alternatives must also include the real competitors (LRC, regenerating/MSR codes such as Clay, Piggybacking/Hitchhiker-style codes), not only replication and RS. Replication and RS are straw men for a 2020s repair paper. |\n| 4 | **No insight.** \"Designed a new code\" is a mechanism, not a key idea. The draft never says why the code works, or why the tradeoff between storage, repair traffic and read latency can be broken. | OSDI papers are accepted for a transferable insight. The draft needs one sentence that starts with \"Our key observation is\u2026\". |\n| 5 | **Vague, unfalsifiable claims.** \"Highly scalable\", \"significantly faster\", \"novel\". Scalability is claimed from 20 nodes. Faster at what: repair, read, write? | Every adjective must be replaced by a number, a baseline and a workload. |\n| 6 | **The headline results are absent.** The draft omits 62% less repair bandwidth, 1.18x vs 1.4x storage, and degraded-read p99 within 8% of RS. | These are the paper's selling points. They also show an honest tradeoff, since there is a small degraded-read cost. |\n| 7 | **No challenges.** Nothing says why a repair-efficient code is hard to build into a real system. | Reviewers ask \"what is hard here?\". Without challenges the work looks like a straightforward code swap. Candidates are degraded reads, tiered HDD/NVMe placement, failure-domain placement, and write and update paths. |\n| 8 | **Weak or unsupported evaluation framing.** \"Tested on 20 machines\" gives no workloads, baselines, metrics or failure model. | Evaluation claims must map to the research questions the intro promises. |\n| 9 | **Implementation detail is misplaced and underspecified.** \"Implemented in Go\" is not a contribution. | Put the implementation facts (11k lines of Go, 20 nodes, 25 GbE, HDD and NVMe tiers) in the evaluation setup, with the scale stated honestly. |\n| 10 | **Roadmap paragraph is a placeholder.** \"Section 2 is background\u2026\" is filler. | Replace it with an explicit contributions list. Most OSDI intros drop the section roadmap. |\n| 11 | **Overlooked risks.** Reviewers will ask whether the 10x trace figure is representative, whether the 62% holds at larger scale, what happens under multi-failure, correlated failure or a slow node, and how the write and update path behaves. | These need to be answered in the paper, and flagged now in the placeholders below. |\n\n**Facts to fix before submission.** Everything marked `[TODO]` in the rewrite is information I don't have and haven't invented.\n\n- **The code itself.** The draft never says what it is. The intro needs one sentence on the mechanism. I have written the insight as a placeholder and you must replace it with the real one.\n- **Trace provenance.** Say where the trace comes from, its size and its duration.\n- **Baselines.** Name the baselines you compared against. I assume at least RS(10,4) and an LRC. If there is no LRC or Clay baseline, add one, because it is the first thing a reviewer will ask for.\n- **Derived number.** 62% less bandwidth applied to RS(10,4)'s 10x gives about 3.8x the lost data. I use that in the text, but only if the 62% is measured against RS(10,4) on the same trace. Confirm it.\n- **Storage savings.** 1.18x vs 1.4x is 16% less storage ((1.4 \u2212 1.18)/1.4 \u2248 15.7%). Fine to quote.\n- **Scale.** 20 nodes is small. Either add a simulation or analysis for larger scale, or drop \"scalable\" entirely. I dropped it.\n\n---\n\n## Part 2. Rewritten Abstract\n\n> Erasure coding is how large storage clusters keep storage overhead near 1.4x instead of the 3x of replication, but it makes repair expensive. In a production-style trace, repairing a lost block under Reed-Solomon RS(10,4) moves 10x the lost data across the network, and every degraded read pays the same fan-in. Existing remedies each give up something. Locally repairable codes cut repair reads but spend extra storage, and bandwidth-optimal regenerating codes `[TODO: cite the specific cost, e.g., sub-packetization, helper count, or disk I/O amplification]` and hurt degraded reads. We present ECStore, an erasure-coded storage system built on `[TODO: one-sentence key insight / the new code]`. This lets ECStore repair failures with far less network traffic without paying for it in storage or in degraded-read latency. ECStore `[TODO: one clause on the main system mechanisms, e.g., tier-aware placement across HDD and NVMe]`. On a 20-node cluster with 25 GbE networking and HDD and NVMe tiers, ECStore reduces repair bandwidth by 62% relative to RS(10,4) while using 1.18x storage overhead instead of 1.4x, and its degraded-read p99 latency stays within 8% of RS.\n\n(About 150 words. Add one sentence of the form \"ECStore also outperforms LRC/Clay by X\" once those baselines exist.)\n\n---\n\n## Part 3. Rewritten Introduction\n\n### 1  Introduction\n\nCloud storage systems hold exabytes of data on commodity servers whose disks, nodes and racks fail continuously. To survive failures without tripling the cost of storage, providers replace three-way replication with erasure codes. A Reed-Solomon code such as RS(10,4) stores 10 data blocks plus 4 parity blocks, tolerates any 4 losses, and costs 1.4x in raw capacity instead of 3x.\n\nThe savings come with a recurring operational cost: **repair**. To rebuild one lost block, an RS code must read 10 surviving blocks and ship them to one node, so the network and disks move 10x the lost data. In our trace, this is exactly what we observe: repair traffic of RS(10,4) is 10x the data lost `[TODO: trace source, size, duration, and share of cluster traffic consumed by repair]`. Repair competes with foreground traffic, and the same 10-block fan-in is paid by every degraded read, where a client reads a block whose home node is down or slow. Repair traffic therefore both stretches the window of vulnerability to further failures and inflates tail latency for users.\n\nThe literature has attacked this problem from several directions, but each answer gives up something that production operators care about:\n\n- **Replication** has cheap repair (1x) but costs 3x in storage. At cluster scale this is the cost that erasure coding was adopted to avoid.\n- **Locally repairable codes (LRC)** cut repair fan-in by adding local parities, but the extra parities raise storage overhead `[TODO: quote concrete numbers for the LRC configuration you compare against, e.g., its overhead and repair reads]`.\n- **Regenerating codes (e.g., MSR/Clay)** reach the theoretical minimum of repair bandwidth, but `[TODO: state the cost you actually measured, e.g., many helper nodes contacted, sub-packetization causing small disk reads, and degraded-read behavior]`.\n- **Plain RS** has the best storage and simple reads, but pays the full 10x repair fan-in.\n\nNo existing point gives low storage overhead, low repair traffic and RS-like degraded-read latency at the same time. `[TODO: confirm with your related-work survey that this is true for your baselines. This is the paper's central claim.]`\n\n**Key insight.** `[TODO: Replace with the real one. It should be one or two sentences that explain why the three-way tradeoff can be broken. For example: \"Our key observation is that X about failure patterns / the structure of the code allows Y.\" State why previous designs missed it.]`\n\nBuilding a system around this insight raises three challenges. `[TODO: rewrite with your real challenges. Candidates, each with the idea that solves it:`\n1. *`Code construction: the code must reach a given overhead (1.18x) while keeping repair fan-in low. \u2192 [how your code does it].`*\n2. *`Degraded reads: repair-efficient codes tend to read from more nodes or in smaller pieces, which hurts the tail. \u2192 [mechanism].`*\n3. *`Heterogeneous tiers and placement: HDD and NVMe tiers differ by orders of magnitude in random-read cost, so a code that reads small sub-blocks may be fast on NVMe and slow on HDD. \u2192 [tier-aware layout/placement].`*`]`\n\n**ECStore.** We present ECStore, an erasure-coded storage system that `[TODO: one-sentence summary of the design]`. We implemented ECStore in 11k lines of Go and evaluated it on a 20-node cluster with 25 GbE networking and both HDD and NVMe tiers, against RS(10,4) `[TODO: and LRC / Clay baselines]`. Our evaluation shows:\n\n- **Repair.** ECStore reduces repair bandwidth by 62% relative to RS(10,4), from 10x the lost data to about 3.8x `[TODO: confirm same-trace measurement]`.\n- **Storage.** ECStore uses 1.18x storage overhead versus 1.4x for RS(10,4), 16% less capacity.\n- **Foreground latency.** Degraded-read p99 latency stays within 8% of RS(10,4).\n- **Limits.** `[TODO: state honestly where ECStore loses, e.g., write/update cost, multi-failure behavior, or CPU overhead, with the numbers.]`\n\n**Contributions.** This paper makes the following contributions:\n\n1. A quantified characterization of repair cost in erasure-coded clusters, including the 10x repair amplification of RS(10,4) in our trace `[TODO: and what it implies for the existing remedies]`.\n2. `[TODO: The code / the key insight, in one line.]`\n3. The design and implementation of ECStore, which `[TODO: system mechanisms for challenges 2 and 3]`.\n4. An evaluation showing 62% lower repair bandwidth, 1.18x storage overhead, and degraded-read p99 within 8% of RS.\n\n*(No section-by-section roadmap. Only add one if the venue or page budget needs it.)*\n\n---\n\n## Part 4. Rewritten Background + Motivation\n\n### 2  Background and Motivation\n\n#### 2.1  Erasure coding in storage clusters\n\nA (k, m) erasure code splits an object into k data blocks and computes m parity blocks. Any k of the k+m blocks reconstruct the object. The blocks are placed on distinct failure domains (nodes or racks), so the system tolerates up to m failures. Storage overhead is (k+m)/k. For RS(10,4) this is 1.4x, versus 3x for three-way replication, and it tolerates 4 losses where replication with 3 copies tolerates 2.\n\nTwo operations matter for the rest of the paper.\n\n- **Repair.** When a node or disk fails, the system reconstructs every block that lived on it and writes it to a replacement. For RS(k, m), reconstructing one block needs k surviving blocks. Repair traffic is therefore k times the lost data, i.e., **10x for RS(10,4)**.\n- **Degraded read.** When a client requests a block whose node is unavailable or slow, the system reconstructs it on the fly from k other blocks. This is on the critical path of foreground reads, so it determines tail latency under failure.\n\n#### 2.2  Why repair is a problem\n\nRepair is not rare. At cluster scale, some disk or node is always failing or being drained `[TODO: failure rate from your trace or a cited study, e.g., failures per day per 1,000 nodes, and the fraction of cluster traffic consumed by repair]`. In our trace, RS(10,4) repair moves 10x the lost data `[TODO: absolute volume per day, share of network or disk bandwidth]`. This has three consequences:\n\n1. **Network and disk load.** Repair traffic competes with foreground I/O and slows it down.\n2. **Longer vulnerability windows.** Slower repair keeps stripes at reduced redundancy for longer, increasing the chance of data loss from additional failures.\n3. **Degraded-read tail latency.** A degraded read touches k blocks on k nodes, and tail latency is set by the slowest.\n\nFigure 1 `[TODO]` should show the repair traffic of RS(10,4) over time in the trace, normalized to the lost data, with the 10x line marked.\n\n#### 2.3  The design space and why existing points fall short\n\nWe compare the existing approaches on the three axes that matter to operators: storage overhead, repair traffic, and degraded-read latency.\n\n| Approach | Storage overhead | Repair traffic | Degraded-read latency | Main drawback |\n|---|---|---|---|---|\n| 3-way replication | 3x | 1x | Lowest | Capacity cost |\n| RS(10,4) | 1.4x | 10x | Fan-in of 10 blocks | Repair amplification |\n| LRC `[TODO: config]` | `[TODO]` | `[TODO]` | `[TODO]` | Extra parities raise overhead |\n| Regenerating (MSR/Clay) `[TODO: config]` | \u22481.4x | Near the theoretical minimum | `[TODO]` | `[TODO: sub-packetization, helper fan-in, small reads on HDD]` |\n| **ECStore** | **1.18x** | **\u221262% vs RS (\u22483.8x)** | **p99 within 8% of RS** | `[TODO: stated limitation]` |\n\n*(The first four rows must be filled with values you measured or can cite. The ECStore row is from your results.)*\n\nTwo observations from this table motivate ECStore.\n\n**Observation 1: Repair efficiency has so far been bought with storage or with read latency.** LRC pays in capacity. Regenerating codes pay in complexity and in read patterns that are expensive on slow media. Our numbers show a gap: nothing achieves less than RS(10,4)'s storage and less than its repair traffic while keeping degraded reads close to RS.\n\n**Observation 2: Heterogeneous tiers make the read pattern as important as the byte count.** On NVMe, reading many small sub-blocks is cheap, but on HDD, it is dominated by seeks. A code that minimizes bytes moved can still lose on HDD. A design aimed at real clusters must take the tier into account. `[TODO: back this with a microbenchmark of your own: HDD vs NVMe cost of the access pattern in question.]`\n\n#### 2.4  Goals and non-goals\n\nECStore targets clusters of the kind we measured: `[TODO: scale, failure model, object sizes]`, with HDD and NVMe tiers, 25 GbE networking and independent node and disk failures. Its goals are:\n\n- **G1.** Storage overhead below that of RS(10,4).\n- **G2.** Repair traffic substantially below 10x the lost data.\n- **G3.** Degraded-read tail latency comparable to RS.\n\nNon-goals: `[TODO: e.g., geo-distributed repair, correlated rack-scale failures, in-place small updates. State what you do not handle, so reviewers don't assume you claim it.]`\n\n---\n\n## Part 5. Notes for the next revision\n\n1. **Insight first.** Everything in brackets depends on one sentence: why can your code beat the existing tradeoff? Write that sentence before anything else. If you can't write it crisply, the paper is not ready.\n2. **Add the missing baselines.** LRC and a regenerating code (Clay) are unavoidable comparisons.\n3. **Scale.** Run or simulate beyond 20 nodes, or avoid any scalability claim.\n4. **Report where you lose.** The 8% degraded-read gap and any write, update or CPU cost should be stated in the intro. PCs trust papers that say this up front.\n5. **Evaluation plan** (to match the intro claims): (a) repair bandwidth and repair time versus baselines on the trace, (b) storage overhead, (c) degraded-read latency, p50 and p99, under foreground load, (d) HDD versus NVMe behavior, (e) multi-failure and slow-node behavior, (f) CPU and write/update overhead, (g) ablation of each mechanism.\n"}], "grading": {"expectations": [{"text": "Gives an explicit diagnosis naming at least 4 concrete flaws of the input draft", "passed": true, "evidence": "19 list/table lines before the rewrite"}, {"text": "Rewritten title has Name: subtitle form", "passed": true, "evidence": "title candidate: ECStore: Diagnosis and Rewrite (Abstract, Introduction, Background + Motivation)"}, {"text": "Rewritten abstract is 150-230 words and uses only supplied numbers (no invented results)", "passed": false, "evidence": "166 words; numbers not in supplied facts: ['150']"}, {"text": "States the storage-overhead vs repair-bandwidth tension and rejects replication and Reed-Solomon analytically", "passed": true, "evidence": "intro mentions repair/overhead/replication/RS=True"}, {"text": "Names a key insight and gives 3-4 testable contributions in the introduction", "passed": true, "evidence": "'insight' in intro=True; contribution bullets=4"}, {"text": "Background+Motivation is built around the 10x repair-traffic measurement and ends with numbered design challenges or goals", "passed": true, "evidence": "motivation section found=True; mentions 10x=True; challenge markers=7"}, {"text": "Uses section/figure cross-references", "passed": false, "evidence": "2 cross-references"}, {"text": "Clean prose: intensifiers at most 1.5 per 1000 words, no diary narration, no unquantified comparative claims", "passed": true, "evidence": "intensifiers/1000w=0.00; diary hits=0; unquantified comparatives=1"}], "summary": {"passed": 6, "failed": 2, "total": 8, "pass_rate": 0.75}, "execution_metrics": {"output_chars": 15709, "output_words": 2559, "total_tool_calls": 0, "errors_encountered": 0}, "timing": {"total_duration_seconds": 181.9}}}], "previous_feedback": {}, "previous_outputs": {}, "benchmark": {"metadata": {"skill_name": "osdi-paper-writer", "skill_path": "<path/to/skill>", "executor_model": "<model-name>", "analyzer_model": "<model-name>", "timestamp": "2026-11-27T14:27:28Z", "evals_run": [1, 2], "runs_per_configuration": 3}, "runs": [{"eval_id": 1, "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 8, "failed": 0, "total": 8, "time_seconds": 265.3, "tokens": 26819, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "Title has Name: subtitle form and at most 15 words", "passed": true, "evidence": "title candidate: Cairn: Load-Aware Scheduling over a Tiered KV Store for Long-Context LLM Serving"}, {"text": "Abstract is 150-230 words, contains a problem pivot and the supplied numbers (2.1x goodput, 3.4x p99 TTFT)", "passed": true, "evidence": "193 words; has2.1=True; has3.4=True; pivot=True"}, {"text": "States an explicit two-axis tension", "passed": true, "evidence": "'tension' count=2"}, {"text": "Rejects at least two strawmen on mechanistic grounds (not as a chronology)", "passed": true, "evidence": "'strawman' count=3; rejection words=12; diary=False"}, {"text": "Names 1-3 key insights or abstractions", "passed": true, "evidence": "'insight' count=15; named-pattern hits=0"}, {"text": "Introduction has 4-7 substantive paragraphs and ends with an explicit contributions list", "passed": true, "evidence": "7 substantive paragraphs; contributions mentioned=True"}, {"text": "Evaluation plan has numbered RQs, baselines, workloads, metrics, and explicitly flags the missing ablations without fabricating numbers", "passed": true, "evidence": "RQs=8; baseline=True; flagged_missing=True"}, {"text": "Clean prose: intensifiers at most 1.5 per 1000 words and no diary-style narration", "passed": true, "evidence": "intensifiers/1000w=0.00 over 3846 words; diary hits=0"}], "notes": []}, {"eval_id": 2, "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 8, "failed": 0, "total": 8, "time_seconds": 210.3, "tokens": 21337, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "Gives an explicit diagnosis naming at least 4 concrete flaws of the input draft", "passed": true, "evidence": "38 list/table lines before the rewrite"}, {"text": "Rewritten title has Name: subtitle form", "passed": true, "evidence": "title candidate: ECStore: diagnosis and OSDI rewrite"}, {"text": "Rewritten abstract is 150-230 words and uses only supplied numbers (no invented results)", "passed": true, "evidence": "173 words; numbers not in supplied facts: []"}, {"text": "States the storage-overhead vs repair-bandwidth tension and rejects replication and Reed-Solomon analytically", "passed": true, "evidence": "intro mentions repair/overhead/replication/RS=True"}, {"text": "Names a key insight and gives 3-4 testable contributions in the introduction", "passed": true, "evidence": "'insight' in intro=True; contribution bullets=4"}, {"text": "Background+Motivation is built around the 10x repair-traffic measurement and ends with numbered design challenges or goals", "passed": true, "evidence": "motivation section found=True; mentions 10x=True; challenge markers=4"}, {"text": "Uses section/figure cross-references", "passed": true, "evidence": "39 cross-references"}, {"text": "Clean prose: intensifiers at most 1.5 per 1000 words, no diary narration, no unquantified comparative claims", "passed": true, "evidence": "intensifiers/1000w=0.00; diary hits=0; unquantified comparatives=0"}], "notes": []}, {"eval_id": 1, "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.625, "passed": 5, "failed": 3, "total": 8, "time_seconds": 206.1, "tokens": 24939, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "Title has Name: subtitle form and at most 15 words", "passed": true, "evidence": "title candidate: Sensitivity: SLO tightness, context-length distribution, sharing degree (Zipf skew), DRAM and NVMe capacity, PCIe/NVMe bandwidth."}, {"text": "Abstract is 150-230 words, contains a problem pivot and the supplied numbers (2.1x goodput, 3.4x p99 TTFT)", "passed": false, "evidence": "337 words; has2.1=True; has3.4=True; pivot=True"}, {"text": "States an explicit two-axis tension", "passed": true, "evidence": "'tension' count=4"}, {"text": "Rejects at least two strawmen on mechanistic grounds (not as a chronology)", "passed": true, "evidence": "'strawman' count=2; rejection words=7; diary=False"}, {"text": "Names 1-3 key insights or abstractions", "passed": false, "evidence": "'insight' count=6; named-pattern hits=0"}, {"text": "Introduction has 4-7 substantive paragraphs and ends with an explicit contributions list", "passed": false, "evidence": "9 substantive paragraphs; contributions mentioned=True"}, {"text": "Evaluation plan has numbered RQs, baselines, workloads, metrics, and explicitly flags the missing ablations without fabricating numbers", "passed": true, "evidence": "RQs=9; baseline=True; flagged_missing=True"}, {"text": "Clean prose: intensifiers at most 1.5 per 1000 words and no diary-style narration", "passed": true, "evidence": "intensifiers/1000w=0.55 over 3634 words; diary hits=0"}], "notes": []}, {"eval_id": 2, "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.75, "passed": 6, "failed": 2, "total": 8, "time_seconds": 181.9, "tokens": 15709, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "Gives an explicit diagnosis naming at least 4 concrete flaws of the input draft", "passed": true, "evidence": "19 list/table lines before the rewrite"}, {"text": "Rewritten title has Name: subtitle form", "passed": true, "evidence": "title candidate: ECStore: Diagnosis and Rewrite (Abstract, Introduction, Background + Motivation)"}, {"text": "Rewritten abstract is 150-230 words and uses only supplied numbers (no invented results)", "passed": false, "evidence": "166 words; numbers not in supplied facts: ['150']"}, {"text": "States the storage-overhead vs repair-bandwidth tension and rejects replication and Reed-Solomon analytically", "passed": true, "evidence": "intro mentions repair/overhead/replication/RS=True"}, {"text": "Names a key insight and gives 3-4 testable contributions in the introduction", "passed": true, "evidence": "'insight' in intro=True; contribution bullets=4"}, {"text": "Background+Motivation is built around the 10x repair-traffic measurement and ends with numbered design challenges or goals", "passed": true, "evidence": "motivation section found=True; mentions 10x=True; challenge markers=7"}, {"text": "Uses section/figure cross-references", "passed": false, "evidence": "2 cross-references"}, {"text": "Clean prose: intensifiers at most 1.5 per 1000 words, no diary narration, no unquantified comparative claims", "passed": true, "evidence": "intensifiers/1000w=0.00; diary hits=0; unquantified comparatives=1"}], "notes": []}], "run_summary": {"with_skill": {"pass_rate": {"mean": 1.0, "stddev": 0.0, "min": 1.0, "max": 1.0}, "time_seconds": {"mean": 237.8, "stddev": 38.8909, "min": 210.3, "max": 265.3}, "tokens": {"mean": 24078.0, "stddev": 3876.3594, "min": 21337, "max": 26819}}, "without_skill": {"pass_rate": {"mean": 0.6875, "stddev": 0.0884, "min": 0.625, "max": 0.75}, "time_seconds": {"mean": 194.0, "stddev": 17.112, "min": 181.9, "max": 206.1}, "tokens": {"mean": 20324.0, "stddev": 6526.5956, "min": 15709, "max": 24939}}, "delta": {"pass_rate": "+0.31", "time_seconds": "+43.8", "tokens": "+3754"}}, "notes": []}};
+
+    // ---- State ----
+    let feedbackMap = {};  // run_id -> feedback text
+    let currentIndex = 0;
+    let visitedRuns = new Set();
+
+    // ---- Init ----
+    async function init() {
+      // Load saved feedback from server — but only if this isn't a fresh
+      // iteration (indicated by previous_feedback being present). When
+      // previous feedback exists, the feedback.json on disk is stale from
+      // the prior iteration and should not pre-fill the textareas.
+      const hasPrevious = Object.keys(EMBEDDED_DATA.previous_feedback || {}).length > 0
+        || Object.keys(EMBEDDED_DATA.previous_outputs || {}).length > 0;
+      if (!hasPrevious) {
+        try {
+          const resp = await fetch("/api/feedback");
+          const data = await resp.json();
+          if (data.reviews) {
+            for (const r of data.reviews) feedbackMap[r.run_id] = r.feedback;
+          }
+        } catch { /* first run, no feedback yet */ }
+      }
+
+      document.getElementById("skill-name").textContent = EMBEDDED_DATA.skill_name;
+      showRun(0);
+
+      // Wire up feedback auto-save
+      const textarea = document.getElementById("feedback");
+      let saveTimeout = null;
+      textarea.addEventListener("input", () => {
+        clearTimeout(saveTimeout);
+        document.getElementById("feedback-status").textContent = "";
+        saveTimeout = setTimeout(() => saveCurrentFeedback(), 800);
+      });
+    }
+
+    // ---- Navigation ----
+    function navigate(delta) {
+      const newIndex = currentIndex + delta;
+      if (newIndex >= 0 && newIndex < EMBEDDED_DATA.runs.length) {
+        saveCurrentFeedback();
+        showRun(newIndex);
+      }
+    }
+
+    function updateNavButtons() {
+      document.getElementById("prev-btn").disabled = currentIndex === 0;
+      document.getElementById("next-btn").disabled =
+        currentIndex === EMBEDDED_DATA.runs.length - 1;
+    }
+
+    // ---- Show a run ----
+    function showRun(index) {
+      currentIndex = index;
+      const run = EMBEDDED_DATA.runs[index];
+
+      // Progress
+      document.getElementById("progress").textContent =
+        `${index + 1} of ${EMBEDDED_DATA.runs.length}`;
+
+      // Prompt
+      document.getElementById("prompt-text").textContent = run.prompt;
+
+      // Config badge
+      const badge = document.getElementById("config-badge");
+      const configMatch = run.id.match(/(with_skill|without_skill|new_skill|old_skill)/);
+      if (configMatch) {
+        const config = configMatch[1];
+        const isBaseline = config === "without_skill" || config === "old_skill";
+        badge.textContent = config.replace(/_/g, " ");
+        badge.className = "config-badge " + (isBaseline ? "config-baseline" : "config-primary");
+        badge.style.display = "inline-block";
+      } else {
+        badge.style.display = "none";
+      }
+
+      // Outputs
+      renderOutputs(run);
+
+      // Previous outputs
+      renderPrevOutputs(run);
+
+      // Grades
+      renderGrades(run);
+
+      // Previous feedback
+      const prevFb = (EMBEDDED_DATA.previous_feedback || {})[run.id];
+      const prevEl = document.getElementById("prev-feedback");
+      if (prevFb) {
+        document.getElementById("prev-feedback-text").textContent = prevFb;
+        prevEl.style.display = "block";
+      } else {
+        prevEl.style.display = "none";
+      }
+
+      // Feedback
+      document.getElementById("feedback").value = feedbackMap[run.id] || "";
+      document.getElementById("feedback-status").textContent = "";
+
+      updateNavButtons();
+
+      // Track visited runs and promote done button when all visited
+      visitedRuns.add(index);
+      const doneBtn = document.getElementById("done-btn");
+      if (visitedRuns.size >= EMBEDDED_DATA.runs.length) {
+        doneBtn.classList.add("ready");
+      }
+
+      // Scroll main content to top
+      document.querySelector(".main").scrollTop = 0;
+    }
+
+    // ---- Render outputs ----
+    function renderOutputs(run) {
+      const container = document.getElementById("outputs-body");
+      container.innerHTML = "";
+
+      const outputs = run.outputs || [];
+      if (outputs.length === 0) {
+        container.innerHTML = '<div class="empty-state">No output files</div>';
+        return;
+      }
+
+      for (const file of outputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        // Always show file header with download link
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const content = document.createElement("div");
+        content.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          content.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          content.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          content.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(content, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          content.appendChild(a);
+        } else if (file.type === "error") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          pre.style.color = "var(--red)";
+          content.appendChild(pre);
+        }
+
+        fileDiv.appendChild(content);
+        container.appendChild(fileDiv);
+      }
+    }
+
+    // ---- XLSX rendering via SheetJS ----
+    function renderXlsx(container, b64Data) {
+      try {
+        const raw = Uint8Array.from(atob(b64Data), c => c.charCodeAt(0));
+        const wb = XLSX.read(raw, { type: "array" });
+
+        for (let i = 0; i < wb.SheetNames.length; i++) {
+          const sheetName = wb.SheetNames[i];
+          const ws = wb.Sheets[sheetName];
+
+          if (wb.SheetNames.length > 1) {
+            const sheetLabel = document.createElement("div");
+            sheetLabel.style.cssText =
+              "font-weight:600; font-size:0.8rem; color:#b0aea5; margin-top:0.5rem; margin-bottom:0.25rem;";
+            sheetLabel.textContent = "Sheet: " + sheetName;
+            container.appendChild(sheetLabel);
+          }
+
+          const htmlStr = XLSX.utils.sheet_to_html(ws, { editable: false });
+          const wrapper = document.createElement("div");
+          wrapper.innerHTML = htmlStr;
+          container.appendChild(wrapper);
+        }
+      } catch (err) {
+        container.textContent = "Error rendering spreadsheet: " + err.message;
+      }
+    }
+
+    // ---- Grades ----
+    function renderGrades(run) {
+      const section = document.getElementById("grades-section");
+      const content = document.getElementById("grades-content");
+
+      if (!run.grading) {
+        section.style.display = "none";
+        return;
+      }
+
+      const grading = run.grading;
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("grades-arrow").classList.remove("open");
+
+      const summary = grading.summary || {};
+      const expectations = grading.expectations || [];
+
+      let html = '<div style="padding: 1rem;">';
+
+      // Summary line
+      const passRate = summary.pass_rate != null
+        ? Math.round(summary.pass_rate * 100) + "%"
+        : "?";
+      const badgeClass = summary.pass_rate >= 0.8 ? "grade-pass" : summary.pass_rate >= 0.5 ? "" : "grade-fail";
+      html += '<div class="grades-summary">';
+      html += '<span class="grade-badge ' + badgeClass + '">' + passRate + '</span>';
+      html += '<span>' + (summary.passed || 0) + ' passed, ' + (summary.failed || 0) + ' failed of ' + (summary.total || 0) + '</span>';
+      html += '</div>';
+
+      // Assertions list
+      html += '<ul class="assertion-list">';
+      for (const exp of expectations) {
+        const statusClass = exp.passed ? "pass" : "fail";
+        const statusIcon = exp.passed ? "\u2713" : "\u2717";
+        html += '<li class="assertion-item">';
+        html += '<span class="assertion-status ' + statusClass + '">' + statusIcon + '</span>';
+        html += '<span>' + escapeHtml(exp.text) + '</span>';
+        if (exp.evidence) {
+          html += '<div class="assertion-evidence">' + escapeHtml(exp.evidence) + '</div>';
+        }
+        html += '</li>';
+      }
+      html += '</ul>';
+
+      html += '</div>';
+      content.innerHTML = html;
+    }
+
+    function toggleGrades() {
+      const content = document.getElementById("grades-content");
+      const arrow = document.getElementById("grades-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Previous outputs (collapsible) ----
+    function renderPrevOutputs(run) {
+      const section = document.getElementById("prev-outputs-section");
+      const content = document.getElementById("prev-outputs-content");
+      const prevOutputs = (EMBEDDED_DATA.previous_outputs || {})[run.id];
+
+      if (!prevOutputs || prevOutputs.length === 0) {
+        section.style.display = "none";
+        return;
+      }
+
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("prev-outputs-arrow").classList.remove("open");
+
+      // Render the files into the content area
+      content.innerHTML = "";
+      const wrapper = document.createElement("div");
+      wrapper.style.padding = "1rem";
+
+      for (const file of prevOutputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const fc = document.createElement("div");
+        fc.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          fc.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          fc.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          fc.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(fc, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          fc.appendChild(a);
+        }
+
+        fileDiv.appendChild(fc);
+        wrapper.appendChild(fileDiv);
+      }
+
+      content.appendChild(wrapper);
+    }
+
+    function togglePrevOutputs() {
+      const content = document.getElementById("prev-outputs-content");
+      const arrow = document.getElementById("prev-outputs-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Feedback (saved to server -> feedback.json) ----
+    function saveCurrentFeedback() {
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // Build reviews array from map
+      const reviews = [];
+      for (const [run_id, feedback] of Object.entries(feedbackMap)) {
+        if (feedback.trim()) {
+          reviews.push({ run_id, feedback, timestamp: new Date().toISOString() });
+        }
+      }
+
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reviews, status: "in_progress" }),
+      }).then(() => {
+        document.getElementById("feedback-status").textContent = "Saved";
+      }).catch(() => {
+        // Static mode or server unavailable — no-op on auto-save,
+        // feedback will be downloaded on final submit
+        document.getElementById("feedback-status").textContent = "Will download on submit";
+      });
+    }
+
+    // ---- Done ----
+    function showDoneDialog() {
+      // Save current textarea to feedbackMap (but don't POST yet)
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // POST once with status: complete — include ALL runs so the model
+      // can distinguish "no feedback" (looks good) from "not reviewed"
+      const reviews = [];
+      const ts = new Date().toISOString();
+      for (const r of EMBEDDED_DATA.runs) {
+        reviews.push({ run_id: r.id, feedback: feedbackMap[r.id] || "", timestamp: ts });
+      }
+      const payload = JSON.stringify({ reviews, status: "complete" }, null, 2);
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+      }).then(() => {
+        document.getElementById("done-overlay").classList.add("visible");
+      }).catch(() => {
+        // Server not available (static mode) — download as file
+        const blob = new Blob([payload], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "feedback.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        document.getElementById("done-overlay").classList.add("visible");
+      });
+    }
+
+    function closeDoneDialog() {
+      // Reset status back to in_progress
+      saveCurrentFeedback();
+      document.getElementById("done-overlay").classList.remove("visible");
+    }
+
+    // ---- Toast ----
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("visible");
+      setTimeout(() => toast.classList.remove("visible"), 2000);
+    }
+
+    // ---- Keyboard nav ----
+    document.addEventListener("keydown", (e) => {
+      // Don't capture when typing in textarea
+      if (e.target.tagName === "TEXTAREA") return;
+
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        navigate(-1);
+      } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        navigate(1);
+      }
+    });
+
+    // ---- Util ----
+    function getDownloadUri(file) {
+      if (file.data_uri) return file.data_uri;
+      if (file.data_b64) return "data:application/octet-stream;base64," + file.data_b64;
+      if (file.type === "text") return "data:text/plain;charset=utf-8," + encodeURIComponent(file.content);
+      return "#";
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // ---- View switching ----
+    function switchView(view) {
+      document.querySelectorAll(".view-tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+      document.querySelector(`[onclick="switchView('${view}')"]`).classList.add("active");
+      document.getElementById("panel-" + view).classList.add("active");
+    }
+
+    // ---- Benchmark rendering ----
+    function renderBenchmark() {
+      const data = EMBEDDED_DATA.benchmark;
+      if (!data) return;
+
+      // Show the tabs
+      document.getElementById("view-tabs").style.display = "flex";
+
+      const container = document.getElementById("benchmark-content");
+      const summary = data.run_summary || {};
+      const metadata = data.metadata || {};
+      const notes = data.notes || [];
+
+      let html = "";
+
+      // Header
+      html += "<h2 style='font-family: Poppins, sans-serif; margin-bottom: 0.5rem;'>Benchmark Results</h2>";
+      html += "<p style='color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.25rem;'>";
+      if (metadata.skill_name) html += "<strong>" + escapeHtml(metadata.skill_name) + "</strong> &mdash; ";
+      if (metadata.timestamp) html += metadata.timestamp + " &mdash; ";
+      if (metadata.evals_run) html += "Evals: " + metadata.evals_run.join(", ") + " &mdash; ";
+      html += (metadata.runs_per_configuration || "?") + " runs per configuration";
+      html += "</p>";
+
+      // Summary table
+      html += '<table class="benchmark-table">';
+
+      function fmtStat(stat, pct) {
+        if (!stat) return "—";
+        const suffix = pct ? "%" : "";
+        const m = pct ? (stat.mean * 100).toFixed(0) : stat.mean.toFixed(1);
+        const s = pct ? (stat.stddev * 100).toFixed(0) : stat.stddev.toFixed(1);
+        return m + suffix + " ± " + s + suffix;
+      }
+
+      function deltaClass(val) {
+        if (!val) return "";
+        const n = parseFloat(val);
+        if (n > 0) return "benchmark-delta-positive";
+        if (n < 0) return "benchmark-delta-negative";
+        return "";
+      }
+
+      // Discover config names dynamically (everything except "delta")
+      const configs = Object.keys(summary).filter(k => k !== "delta");
+      const configA = configs[0] || "config_a";
+      const configB = configs[1] || "config_b";
+      const labelA = configA.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const labelB = configB.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const a = summary[configA] || {};
+      const b = summary[configB] || {};
+      const delta = summary.delta || {};
+
+      html += "<thead><tr><th>Metric</th><th>" + escapeHtml(labelA) + "</th><th>" + escapeHtml(labelB) + "</th><th>Delta</th></tr></thead>";
+      html += "<tbody>";
+
+      html += "<tr><td><strong>Pass Rate</strong></td>";
+      html += "<td>" + fmtStat(a.pass_rate, true) + "</td>";
+      html += "<td>" + fmtStat(b.pass_rate, true) + "</td>";
+      html += '<td class="' + deltaClass(delta.pass_rate) + '">' + (delta.pass_rate || "—") + "</td></tr>";
+
+      // Time (only show row if data exists)
+      if (a.time_seconds || b.time_seconds) {
+        html += "<tr><td><strong>Time (s)</strong></td>";
+        html += "<td>" + fmtStat(a.time_seconds, false) + "</td>";
+        html += "<td>" + fmtStat(b.time_seconds, false) + "</td>";
+        html += '<td class="' + deltaClass(delta.time_seconds) + '">' + (delta.time_seconds ? delta.time_seconds + "s" : "—") + "</td></tr>";
+      }
+
+      // Tokens (only show row if data exists)
+      if (a.tokens || b.tokens) {
+        html += "<tr><td><strong>Tokens</strong></td>";
+        html += "<td>" + fmtStat(a.tokens, false) + "</td>";
+        html += "<td>" + fmtStat(b.tokens, false) + "</td>";
+        html += '<td class="' + deltaClass(delta.tokens) + '">' + (delta.tokens || "—") + "</td></tr>";
+      }
+
+      html += "</tbody></table>";
+
+      // Per-eval breakdown (if runs data available)
+      const runs = data.runs || [];
+      if (runs.length > 0) {
+        const evalIds = [...new Set(runs.map(r => r.eval_id))].sort((a, b) => a - b);
+
+        html += "<h3 style='font-family: Poppins, sans-serif; margin-bottom: 0.75rem;'>Per-Eval Breakdown</h3>";
+
+        const hasTime = runs.some(r => r.result && r.result.time_seconds != null);
+        const hasErrors = runs.some(r => r.result && r.result.errors > 0);
+
+        for (const evalId of evalIds) {
+          const evalRuns = runs.filter(r => r.eval_id === evalId);
+          const evalName = evalRuns[0] && evalRuns[0].eval_name ? evalRuns[0].eval_name : "Eval " + evalId;
+
+          html += "<h4 style='font-family: Poppins, sans-serif; margin: 1rem 0 0.5rem; color: var(--text);'>" + escapeHtml(evalName) + "</h4>";
+          html += '<table class="benchmark-table">';
+          html += "<thead><tr><th>Config</th><th>Run</th><th>Pass Rate</th>";
+          if (hasTime) html += "<th>Time (s)</th>";
+          if (hasErrors) html += "<th>Crashes During Execution</th>";
+          html += "</tr></thead>";
+          html += "<tbody>";
+
+          // Group by config and render with average rows
+          const configGroups = [...new Set(evalRuns.map(r => r.configuration))];
+          for (let ci = 0; ci < configGroups.length; ci++) {
+            const config = configGroups[ci];
+            const configRuns = evalRuns.filter(r => r.configuration === config);
+            if (configRuns.length === 0) continue;
+
+            const rowClass = ci === 0 ? "benchmark-row-with" : "benchmark-row-without";
+            const configLabel = config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+
+            for (const run of configRuns) {
+              const r = run.result || {};
+              const prClass = r.pass_rate >= 0.8 ? "benchmark-delta-positive" : r.pass_rate < 0.5 ? "benchmark-delta-negative" : "";
+              html += '<tr class="' + rowClass + '">';
+              html += "<td>" + configLabel + "</td>";
+              html += "<td>" + run.run_number + "</td>";
+              html += '<td class="' + prClass + '">' + ((r.pass_rate || 0) * 100).toFixed(0) + "% (" + (r.passed || 0) + "/" + (r.total || 0) + ")</td>";
+              if (hasTime) html += "<td>" + (r.time_seconds != null ? r.time_seconds.toFixed(1) : "—") + "</td>";
+              if (hasErrors) html += "<td>" + (r.errors || 0) + "</td>";
+              html += "</tr>";
+            }
+
+            // Average row
+            const rates = configRuns.map(r => (r.result || {}).pass_rate || 0);
+            const avgRate = rates.reduce((a, b) => a + b, 0) / rates.length;
+            const avgPrClass = avgRate >= 0.8 ? "benchmark-delta-positive" : avgRate < 0.5 ? "benchmark-delta-negative" : "";
+            html += '<tr class="benchmark-row-avg ' + rowClass + '">';
+            html += "<td>" + configLabel + "</td>";
+            html += "<td>Avg</td>";
+            html += '<td class="' + avgPrClass + '">' + (avgRate * 100).toFixed(0) + "%</td>";
+            if (hasTime) {
+              const times = configRuns.map(r => (r.result || {}).time_seconds).filter(t => t != null);
+              html += "<td>" + (times.length ? (times.reduce((a, b) => a + b, 0) / times.length).toFixed(1) : "—") + "</td>";
+            }
+            if (hasErrors) html += "<td></td>";
+            html += "</tr>";
+          }
+          html += "</tbody></table>";
+
+          // Per-assertion detail for this eval
+          const runsWithExpectations = {};
+          for (const config of configGroups) {
+            runsWithExpectations[config] = evalRuns.filter(r => r.configuration === config && r.expectations && r.expectations.length > 0);
+          }
+          const hasAnyExpectations = Object.values(runsWithExpectations).some(runs => runs.length > 0);
+          if (hasAnyExpectations) {
+            // Collect all unique assertion texts across all configs
+            const allAssertions = [];
+            const seen = new Set();
+            for (const config of configGroups) {
+              for (const run of runsWithExpectations[config]) {
+                for (const exp of (run.expectations || [])) {
+                  if (!seen.has(exp.text)) {
+                    seen.add(exp.text);
+                    allAssertions.push(exp.text);
+                  }
+                }
+              }
+            }
+
+            html += '<table class="benchmark-table" style="margin-top: 0.5rem;">';
+            html += "<thead><tr><th>Assertion</th>";
+            for (const config of configGroups) {
+              const label = config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+              html += "<th>" + escapeHtml(label) + "</th>";
+            }
+            html += "</tr></thead><tbody>";
+
+            for (const assertionText of allAssertions) {
+              html += "<tr><td>" + escapeHtml(assertionText) + "</td>";
+
+              for (const config of configGroups) {
+                html += "<td>";
+                for (const run of runsWithExpectations[config]) {
+                  const exp = (run.expectations || []).find(e => e.text === assertionText);
+                  if (exp) {
+                    const cls = exp.passed ? "benchmark-delta-positive" : "benchmark-delta-negative";
+                    const icon = exp.passed ? "\u2713" : "\u2717";
+                    html += '<span class="' + cls + '" title="Run ' + run.run_number + ': ' + escapeHtml(exp.evidence || "") + '">' + icon + "</span> ";
+                  } else {
+                    html += "— ";
+                  }
+                }
+                html += "</td>";
+              }
+              html += "</tr>";
+            }
+            html += "</tbody></table>";
+          }
+        }
+      }
+
+      // Notes
+      if (notes.length > 0) {
+        html += '<div class="benchmark-notes">';
+        html += "<h3>Analysis Notes</h3>";
+        html += "<ul>";
+        for (const note of notes) {
+          html += "<li>" + escapeHtml(note) + "</li>";
+        }
+        html += "</ul></div>";
+      }
+
+      container.innerHTML = html;
+    }
+
+    // ---- Start ----
+    init();
+    renderBenchmark();
+  </script>
+</body>
+</html>

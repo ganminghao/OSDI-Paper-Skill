@@ -1,0 +1,3283 @@
+{
+ "abstract_title_analysis_346": {
+  "count": 346,
+  "per_year": {
+   "2022": 49,
+   "2023": 55,
+   "2024": 53,
+   "2025": 53,
+   "2026": 136
+  },
+  "per_track": {
+   "storage_db": 44,
+   "os_kernel_virt_hw": 88,
+   "distributed_net_cloud": 62,
+   "verification_testing_security": 55,
+   "ml_llm_systems": 97
+  },
+  "track_share_by_year_pct": {
+   "2022": {
+    "storage_db": 18.4,
+    "os_kernel_virt_hw": 24.5,
+    "distributed_net_cloud": 16.3,
+    "verification_testing_security": 18.4,
+    "ml_llm_systems": 22.4
+   },
+   "2023": {
+    "os_kernel_virt_hw": 23.6,
+    "verification_testing_security": 20.0,
+    "storage_db": 18.2,
+    "ml_llm_systems": 16.4,
+    "distributed_net_cloud": 21.8
+   },
+   "2024": {
+    "distributed_net_cloud": 20.8,
+    "os_kernel_virt_hw": 18.9,
+    "ml_llm_systems": 34.0,
+    "verification_testing_security": 18.9,
+    "storage_db": 7.5
+   },
+   "2025": {
+    "verification_testing_security": 13.2,
+    "distributed_net_cloud": 18.9,
+    "os_kernel_virt_hw": 24.5,
+    "ml_llm_systems": 26.4,
+    "storage_db": 17.0
+   },
+   "2026": {
+    "storage_db": 8.8,
+    "ml_llm_systems": 33.1,
+    "os_kernel_virt_hw": 29.4,
+    "distributed_net_cloud": 15.4,
+    "verification_testing_security": 13.2
+   }
+  },
+  "title_words": {
+   "n": 346,
+   "mean": 9.25,
+   "p25": 7.0,
+   "median": 9.0,
+   "p75": 11.0
+  },
+  "title_colon_pct": 76.6,
+  "title_colon_pct_by_year": {
+   "2022": 73.5,
+   "2023": 76.4,
+   "2024": 67.9,
+   "2025": 69.8,
+   "2026": 83.8
+  },
+  "subtitle_kind_pct": {
+   "other (noun phrase etc.)": 53.2,
+   "gerund (Doing X ...)": 25.3,
+   "article + noun phrase": 20.4,
+   "towards": 1.1
+  },
+  "system_name_one_word_pct": 79.6,
+  "subtitle_top_words": [
+   [
+    "for",
+    122
+   ],
+   [
+    "and",
+    64
+   ],
+   [
+    "with",
+    48
+   ],
+   [
+    "a",
+    41
+   ],
+   [
+    "systems",
+    33
+   ],
+   [
+    "in",
+    31
+   ],
+   [
+    "of",
+    31
+   ],
+   [
+    "memory",
+    31
+   ],
+   [
+    "efficient",
+    30
+   ],
+   [
+    "via",
+    19
+   ],
+   [
+    "the",
+    19
+   ],
+   [
+    "distributed",
+    18
+   ],
+   [
+    "an",
+    17
+   ],
+   [
+    "learning",
+    17
+   ],
+   [
+    "data",
+    17
+   ],
+   [
+    "operational",
+    17
+   ],
+   [
+    "on",
+    16
+   ],
+   [
+    "training",
+    15
+   ],
+   [
+    "scheduling",
+    14
+   ],
+   [
+    "cloud",
+    13
+   ],
+   [
+    "system",
+    13
+   ],
+   [
+    "at",
+    13
+   ],
+   [
+    "to",
+    12
+   ],
+   [
+    "performance",
+    11
+   ],
+   [
+    "model",
+    11
+   ],
+   [
+    "deep",
+    11
+   ],
+   [
+    "inference",
+    11
+   ],
+   [
+    "serving",
+    11
+   ],
+   [
+    "dynamic",
+    11
+   ],
+   [
+    "llm",
+    11
+   ],
+   [
+    "large",
+    10
+   ],
+   [
+    "applications",
+    9
+   ],
+   [
+    "gpu",
+    9
+   ],
+   [
+    "scalable",
+    9
+   ],
+   [
+    "language",
+    9
+   ],
+   [
+    "scale",
+    8
+   ],
+   [
+    "enabling",
+    8
+   ],
+   [
+    "fast",
+    8
+   ],
+   [
+    "cache",
+    8
+   ],
+   [
+    "disaggregated",
+    8
+   ]
+  ],
+  "abstract_words": {
+   "n": 346,
+   "mean": 185.64,
+   "p25": 158.0,
+   "median": 188.5,
+   "p75": 215.75
+  },
+  "abstract_sentences": {
+   "n": 346,
+   "mean": 8.02,
+   "p25": 7.0,
+   "median": 8.0,
+   "p75": 9.0
+  },
+  "abstract_words_by_year": {
+   "2022": {
+    "n": 49,
+    "mean": 190.67,
+    "p25": 160.0,
+    "median": 196.0,
+    "p75": 228.0
+   },
+   "2023": {
+    "n": 55,
+    "mean": 184.07,
+    "p25": 157.0,
+    "median": 190.0,
+    "p75": 215.5
+   },
+   "2024": {
+    "n": 53,
+    "mean": 199.23,
+    "p25": 174.0,
+    "median": 204.0,
+    "p75": 222.0
+   },
+   "2025": {
+    "n": 53,
+    "mean": 173.17,
+    "p25": 148.0,
+    "median": 175.0,
+    "p75": 206.0
+   },
+   "2026": {
+    "n": 136,
+    "mean": 184.02,
+    "p25": 158.0,
+    "median": 180.5,
+    "p75": 211.25
+   }
+  },
+  "abstract_words_best_papers": {
+   "n": 12,
+   "mean": 178.58,
+   "p25": 148.5,
+   "median": 179.5,
+   "p75": 203.5
+  },
+  "abstract_cue_pct_of_papers": {
+   "problem_pivot (however/unfortunately/but/yet)": 85.5,
+   "prior_work (existing/prior/state-of-the-art/current)": 70.5,
+   "insight (key insight/observe/observation/we find)": 40.2,
+   "we_verb_present (we present/propose/design/introduce/build)": 72.8,
+   "named_system (X is a/provides/...)": 4.6,
+   "implementation_eval (implement/evaluate/deploy/experiments)": 82.4,
+   "quant_speedup (3.2x / 3.2×)": 46.8,
+   "production/real-world": 36.7
+  },
+  "abstract_cue_pct_by_year": {
+   "2022": {
+    "insight (key insight/observe/observation/we find)": 34.7,
+    "quant_speedup (3.2x / 3.2×)": 42.9,
+    "production/real-world": 30.6
+   },
+   "2023": {
+    "insight (key insight/observe/observation/we find)": 38.2,
+    "quant_speedup (3.2x / 3.2×)": 54.5,
+    "production/real-world": 30.9
+   },
+   "2024": {
+    "insight (key insight/observe/observation/we find)": 34.0,
+    "quant_speedup (3.2x / 3.2×)": 45.3,
+    "production/real-world": 32.1
+   },
+   "2025": {
+    "insight (key insight/observe/observation/we find)": 34.0,
+    "quant_speedup (3.2x / 3.2×)": 34.0,
+    "production/real-world": 30.2
+   },
+   "2026": {
+    "insight (key insight/observe/observation/we find)": 47.8,
+    "quant_speedup (3.2x / 3.2×)": 50.7,
+    "production/real-world": 45.6
+   }
+  },
+  "abstract_last_sentence_has_numbers_pct": 59.8,
+  "abstract_has_numbers_pct": 80.3,
+  "abstract_vague_word_per_1000w": 2.83,
+  "abstract_vague_top": [
+   [
+    "novel",
+    94
+   ],
+   [
+    "significantly",
+    41
+   ],
+   [
+    "highly",
+    31
+   ],
+   [
+    "very",
+    6
+   ],
+   [
+    "extremely",
+    5
+   ],
+   [
+    "dramatically",
+    4
+   ],
+   [
+    "tremendous",
+    1
+   ]
+  ],
+  "best_paper_titles": [
+   [
+    2022,
+    "osdi22-wang",
+    "MemLiner: Lining up Tracing and Application for a Far-Memory-Friendly Runtime"
+   ],
+   [
+    2022,
+    "osdi22-zhong",
+    "XRP: In-Kernel Storage Functions with eBPF"
+   ],
+   [
+    2023,
+    "osdi23-berger",
+    "Triangulating Python Performance Issues with SCALENE"
+   ],
+   [
+    2023,
+    "osdi23-sadok",
+    "Ensō: A Streaming Interface for NIC-Application Communication"
+   ],
+   [
+    2024,
+    "osdi24-chow",
+    "ServiceLab: Preventing Tiny Performance Regressions at Hyperscale through Pre-Production Testing"
+   ],
+   [
+    2024,
+    "osdi24-zhou",
+    "VeriSMo: A Verified Security Module for Confidential VMs"
+   ],
+   [
+    2024,
+    "osdi24-sun-xudong",
+    "Anvil: Verifying Liveness of Cluster Management Controllers"
+   ],
+   [
+    2025,
+    "osdi25-zhang-tony",
+    "Basilisk: Using Provenance Invariants to Automate Proofs of Undecidable Protocols"
+   ],
+   [
+    2025,
+    "osdi25-schuermann",
+    "Building Bridges: Safe Interactions with Foreign Languages through Omniglot"
+   ],
+   [
+    2026,
+    "osdi26-chen-luofan",
+    "Teaching the Old Dog New Tricks: Building Efficient Data Pipelines for Large-Scale LLM Pre-Training (Operational Systems)"
+   ],
+   [
+    2026,
+    "osdi26-lin-li",
+    "ValScope: Value-Semantics-Aware Metamorphic Testing for Detecting Logical Bugs in DBMSs"
+   ],
+   [
+    2026,
+    "osdi26-lamprou",
+    "Controlling Opaque-Component Effects with Semisolates and Try"
+   ]
+  ],
+  "abstract_first_words_top": [
+   [
+    "This paper",
+    16
+   ],
+   [
+    "We present",
+    10
+   ],
+   [
+    "With the",
+    7
+   ],
+   [
+    "In this",
+    5
+   ],
+   [
+    "We introduce",
+    4
+   ],
+   [
+    "The increasing",
+    3
+   ],
+   [
+    "Serverless computing",
+    3
+   ],
+   [
+    "The rapid",
+    3
+   ],
+   [
+    "Machine learning",
+    3
+   ],
+   [
+    "Large Language",
+    3
+   ],
+   [
+    "Distributed systems",
+    2
+   ],
+   [
+    "Due to",
+    2
+   ],
+   [
+    "As the",
+    2
+   ],
+   [
+    "Multi-version concurrency",
+    2
+   ],
+   [
+    "Datacenter applications",
+    2
+   ]
+  ]
+ },
+ "fulltext_analysis": {
+  "n_fulltext": 60,
+  "n_parsed": 56,
+  "sections_total": {
+   "n": 56,
+   "mean": 7.39,
+   "p25": 7.0,
+   "median": 7.0,
+   "p75": 8.0
+  },
+  "words_total": {
+   "n": 56,
+   "mean": 13969.25,
+   "p25": 12840.25,
+   "median": 14109.0,
+   "p75": 14695.75
+  },
+  "intro_paragraphs": {
+   "n": 56,
+   "mean": 5.21,
+   "p25": 4.0,
+   "median": 4.0,
+   "p75": 6.0
+  },
+  "intro_words": {
+   "n": 56,
+   "mean": 1310.93,
+   "p25": 1049.5,
+   "median": 1216.5,
+   "p75": 1467.25
+  },
+  "intro_has_contrib_pct": 44.6,
+  "intro_bullets_when_present": {
+   "n": 24,
+   "mean": 4.58,
+   "p25": 3.0,
+   "median": 3.0,
+   "p75": 4.0
+  },
+  "intro_mentions_fig1_pct": 53.6,
+  "sysname_first_pos_in_intro_median": 0.45,
+  "word_share_pct_by_section_type": {
+   "Introduction": {
+    "n": 56,
+    "mean": 11.69,
+    "p25": 9.48,
+    "median": 10.89,
+    "p75": 12.5
+   },
+   "Background/Motivation": {
+    "n": 56,
+    "mean": 5.89,
+    "p25": 0.0,
+    "median": 3.72,
+    "p75": 10.56
+   },
+   "Design/Overview": {
+    "n": 56,
+    "mean": 9.02,
+    "p25": 0.0,
+    "median": 0.0,
+    "p75": 18.45
+   },
+   "Other design/technique": {
+    "n": 56,
+    "mean": 45.64,
+    "p25": 24.06,
+    "median": 47.07,
+    "p75": 72.15
+   },
+   "Implementation": {
+    "n": 56,
+    "mean": 5.46,
+    "p25": 0.0,
+    "median": 0.0,
+    "p75": 6.03
+   },
+   "Evaluation": {
+    "n": 56,
+    "mean": 14.89,
+    "p25": 0.0,
+    "median": 15.81,
+    "p75": 23.73
+   },
+   "Related Work": {
+    "n": 56,
+    "mean": 4.33,
+    "p25": 0.0,
+    "median": 3.36,
+    "p75": 4.81
+   },
+   "Discussion/Limitations": {
+    "n": 56,
+    "mean": 1.96,
+    "p25": 0.0,
+    "median": 0.0,
+    "p75": 0.49
+   },
+   "Conclusion": {
+    "n": 56,
+    "mean": 1.13,
+    "p25": 0.0,
+    "median": 1.31,
+    "p75": 1.75
+   }
+  },
+  "fig_mentions": {
+   "n": 56,
+   "mean": 37.07,
+   "p25": 26.75,
+   "median": 39.0,
+   "p75": 49.25
+  },
+  "tab_mentions": {
+   "n": 56,
+   "mean": 7.79,
+   "p25": 3.75,
+   "median": 8.0,
+   "p75": 11.25
+  },
+  "section_cross_refs": {
+   "n": 56,
+   "mean": 24.8,
+   "p25": 12.75,
+   "median": 22.5,
+   "p75": 35.25
+  },
+  "we_phrases_per_1000w": {
+   "n": 56,
+   "mean": 6.46,
+   "p25": 4.84,
+   "median": 6.03,
+   "p75": 8.18
+  },
+  "vague_words_per_1000w": {
+   "n": 56,
+   "mean": 0.75,
+   "p25": 0.46,
+   "median": 0.72,
+   "p75": 0.97
+  },
+  "passive_per_1000w": {
+   "n": 56,
+   "mean": 5.67,
+   "p25": 4.48,
+   "median": 5.44,
+   "p75": 6.89
+  },
+  "eval_rq_pct": 28.6,
+  "has_ablation_pct": 51.8,
+  "has_limitations_pct": 78.6,
+  "lines_of_code_pct": 53.6,
+  "best_vs_other": {
+   "words_total": {
+    "best_mean": 13507.09,
+    "other_mean": 14082.22
+   },
+   "intro_paras": {
+    "best_mean": 4.91,
+    "other_mean": 5.29
+   },
+   "fig_mentions": {
+    "best_mean": 25.09,
+    "other_mean": 40
+   },
+   "sec_refs": {
+    "best_mean": 24.36,
+    "other_mean": 24.91
+   },
+   "we_per_1000": {
+    "best_mean": 6.76,
+    "other_mean": 6.38
+   },
+   "vague_per_1000": {
+    "best_mean": 0.75,
+    "other_mean": 0.75
+   },
+   "n_sections": {
+    "best_mean": 7.09,
+    "other_mean": 7.47
+   }
+  },
+  "top_level_title_words": [
+   [
+    "introduction",
+    56
+   ],
+   [
+    "evaluation",
+    35
+   ],
+   [
+    "conclusion",
+    35
+   ],
+   [
+    "related work",
+    34
+   ],
+   [
+    "implementation",
+    14
+   ],
+   [
+    "background",
+    10
+   ],
+   [
+    "background and motivation",
+    7
+   ],
+   [
+    "discussion",
+    7
+   ],
+   [
+    "motivation",
+    5
+   ],
+   [
+    "case studies",
+    3
+   ],
+   [
+    "redundant branch structures",
+    3
+   ],
+   [
+    "system design",
+    2
+   ],
+   [
+    "concluding remarks",
+    2
+   ],
+   [
+    "acknowledgments",
+    2
+   ],
+   [
+    "acknowledgements",
+    2
+   ],
+   [
+    "background and related work",
+    2
+   ],
+   [
+    "notify the user",
+    2
+   ],
+   [
+    "acknowledgment",
+    2
+   ],
+   [
+    "design",
+    2
+   ],
+   [
+    "memliner design and implementation",
+    1
+   ],
+   [
+    "m ark l ive b it m ap(o)",
+    1
+   ],
+   [
+    "unmodified jvm pre-gc",
+    1
+   ],
+   [
+    "design challenges and principles",
+    1
+   ],
+   [
+    "application",
+    1
+   ],
+   [
+    "number of threads",
+    1
+   ],
+   [
+    "cpu profiling",
+    1
+   ],
+   [
+    "memory and copy volume profiling",
+    1
+   ],
+   [
+    "gpu profiling",
+    1
+   ],
+   [
+    "gui design and implementation",
+    1
+   ],
+   [
+    "m1 m2",
+    1
+   ],
+   [
+    "efficient notifications",
+    1
+   ],
+   [
+    "number of cores",
+    1
+   ],
+   [
+    "servicelab from a user’s perspective",
+    1
+   ],
+   [
+    "applications tested by servicelab",
+    1
+   ],
+   [
+    "production experience",
+    1
+   ],
+   [
+    "machine-model layer",
+    1
+   ],
+   [
+    "implementing controllers",
+    1
+   ],
+   [
+    "eventually stable reconciliation (esr)",
+    1
+   ],
+   [
+    "anvil",
+    1
+   ],
+   [
+    "proving the esr theorem",
+    1
+   ]
+  ],
+  "section_sequences_top": [
+   [
+    "Introduction > Other design/technique > Design/Overview > Implementation > Evaluation > Related Work > Conclusion",
+    3
+   ],
+   [
+    "Introduction > Background/Motivation > Other design/technique > Related Work > Conclusion",
+    3
+   ],
+   [
+    "Introduction > Background/Motivation > Other design/technique > Evaluation",
+    2
+   ],
+   [
+    "Introduction > Other design/technique > Implementation > Related Work > Conclusion",
+    2
+   ],
+   [
+    "Introduction > Background/Motivation > Other design/technique > Evaluation > Conclusion",
+    2
+   ],
+   [
+    "Introduction > Background/Motivation > Other design/technique > Discussion/Limitations > Conclusion",
+    2
+   ],
+   [
+    "Introduction > Background/Motivation > Other design/technique",
+    2
+   ],
+   [
+    "Introduction > Background/Motivation > Other design/technique > Implementation > Evaluation",
+    2
+   ]
+  ],
+  "evaluation_section_number_median": 5.0
+ },
+ "per_paper_fulltext_rows": [
+  {
+   "id": "osdi22-wang",
+   "year": 2022,
+   "track": "os_kernel_virt_hw",
+   "best": true,
+   "n_sections": 6,
+   "titles": [
+    "1 Introduction",
+    "3 Background",
+    "4 MemLiner Design and Implementation",
+    "6 M ARK L IVE B IT M AP(o)",
+    "7 Evaluation",
+    "10 Unmodified JVM Pre-GC"
+   ],
+   "words_total": 14271,
+   "body_words": 12257,
+   "intro_paras": 8,
+   "intro_words": 1830,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": 0.26167117726657646,
+   "shares": {
+    "Introduction": 14.93024394223709,
+    "Background/Motivation": 10.557232601778576,
+    "Implementation": 26.898914905768134,
+    "Other design/technique": 27.780044056457534,
+    "Evaluation": 19.83356449375867
+   },
+   "fig_mentions": 31,
+   "tab_mentions": 8,
+   "sec_refs": 10,
+   "we_per_1000": 4.764907855090743,
+   "vague_per_1000": 1.471515661130965,
+   "passive_per_1000": 7.7079391773526735,
+   "first_fig_in_intro": true,
+   "eval_rq": false,
+   "has_ablation": false,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": false
+  },
+  {
+   "id": "osdi22-zhong",
+   "year": 2022,
+   "track": "storage_db",
+   "best": true,
+   "n_sections": 7,
+   "titles": [
+    "1 Introduction",
+    "2 Background and Motivation",
+    "3 Design Challenges and Principles",
+    "4 Application",
+    "5 Case Studies",
+    "6 Evaluation",
+    "9 Number of Threads"
+   ],
+   "words_total": 14164,
+   "body_words": 11166,
+   "intro_paras": 3,
+   "intro_words": 1029,
+   "intro_has_contrib_list": true,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": 0.4814530962599632,
+   "shares": {
+    "Introduction": 9.215475550779152,
+    "Background/Motivation": 20.840050152247894,
+    "Other design/technique": 62.2514777001612,
+    "Evaluation": 7.69299659681175
+   },
+   "fig_mentions": 32,
+   "tab_mentions": 10,
+   "sec_refs": 15,
+   "we_per_1000": 4.871505224512849,
+   "vague_per_1000": 0.4942106749505789,
+   "passive_per_1000": 7.130754024286925,
+   "first_fig_in_intro": false,
+   "eval_rq": true,
+   "has_ablation": true,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": true
+  },
+  {
+   "id": "osdi23-berger",
+   "year": 2023,
+   "track": "os_kernel_virt_hw",
+   "best": true,
+   "n_sections": 8,
+   "titles": [
+    "1 Introduction",
+    "2 CPU Profiling",
+    "3 Memory and Copy Volume Profiling",
+    "4 GPU Profiling",
+    "5 GUI Design and Implementation",
+    "7 Case Studies",
+    "8 Related Work",
+    "9 Conclusion"
+   ],
+   "words_total": 9662,
+   "body_words": 8361,
+   "intro_paras": 5,
+   "intro_words": 1059,
+   "intro_has_contrib_list": true,
+   "intro_bullets": 26,
+   "sysname_first_pos_in_intro": null,
+   "shares": {
+    "Introduction": 12.665949049156799,
+    "Other design/technique": 47.39863652673125,
+    "Implementation": 25.080731969860064,
+    "Related Work": 12.83339313479249,
+    "Conclusion": 2.021289319459395
+   },
+   "fig_mentions": 17,
+   "tab_mentions": 5,
+   "sec_refs": 43,
+   "we_per_1000": 4.967915545435727,
+   "vague_per_1000": 1.8629683295383979,
+   "passive_per_1000": 2.380459532187953,
+   "first_fig_in_intro": true,
+   "eval_rq": false,
+   "has_ablation": false,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": true
+  },
+  {
+   "id": "osdi23-sadok",
+   "year": 2023,
+   "track": "os_kernel_virt_hw",
+   "best": true,
+   "n_sections": 7,
+   "titles": [
+    "1 Introduction",
+    "2 Background and Motivation",
+    "3 M1 M2",
+    "4 Efficient Notifications",
+    "7 Evaluation",
+    "8 Number of cores",
+    "9 Conclusion"
+   ],
+   "words_total": 16800,
+   "body_words": 12033,
+   "intro_paras": 4,
+   "intro_words": 1379,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": null,
+   "shares": {
+    "Introduction": 11.460151250727167,
+    "Background/Motivation": 12.931106124823403,
+    "Other design/technique": 73.5643646638411,
+    "Evaluation": 0.2659353444693759,
+    "Conclusion": 1.7784426161389513
+   },
+   "fig_mentions": 42,
+   "tab_mentions": 2,
+   "sec_refs": 42,
+   "we_per_1000": 10.773809523809524,
+   "vague_per_1000": 0.7142857142857143,
+   "passive_per_1000": 5.238095238095238,
+   "first_fig_in_intro": false,
+   "eval_rq": false,
+   "has_ablation": true,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": true
+  },
+  {
+   "id": "osdi24-chow",
+   "year": 2024,
+   "track": "distributed_net_cloud",
+   "best": true,
+   "n_sections": 6,
+   "titles": [
+    "1 Introduction",
+    "2 ServiceLab from a User’s Perspective",
+    "3 Applications Tested by ServiceLab",
+    "6 Production Experience",
+    "7 Related Work",
+    "8 Conclusion"
+   ],
+   "words_total": 14356,
+   "body_words": 11646,
+   "intro_paras": 4,
+   "intro_words": 1428,
+   "intro_has_contrib_list": true,
+   "intro_bullets": 3,
+   "sysname_first_pos_in_intro": 0.08230012825994014,
+   "shares": {
+    "Introduction": 12.26172076249356,
+    "Other design/technique": 85.11076764554353,
+    "Related Work": 1.4339687446333504,
+    "Conclusion": 1.1935428473295553
+   },
+   "fig_mentions": 13,
+   "tab_mentions": 0,
+   "sec_refs": 11,
+   "we_per_1000": 6.338813039843967,
+   "vague_per_1000": 0.9055447199777097,
+   "passive_per_1000": 6.129841181387573,
+   "first_fig_in_intro": false,
+   "eval_rq": false,
+   "has_ablation": true,
+   "has_limitations": true,
+   "has_baseline_sota": false,
+   "lines_of_code": false
+  },
+  {
+   "id": "osdi24-zhou",
+   "year": 2024,
+   "track": "verification_testing_security",
+   "best": true,
+   "n_sections": 7,
+   "titles": [
+    "1 Introduction",
+    "3 System Design",
+    "5 Machine-Model Layer",
+    "7 Implementation",
+    "8 Evaluation",
+    "9 Related Work",
+    "10 Conclusion"
+   ],
+   "words_total": 12333,
+   "body_words": 10746,
+   "intro_paras": 8,
+   "intro_words": 2004,
+   "intro_has_contrib_list": true,
+   "intro_bullets": 4,
+   "sysname_first_pos_in_intro": null,
+   "shares": {
+    "Introduction": 18.648799553322167,
+    "Design/Overview": 15.252186860227061,
+    "Other design/technique": 43.45803089521682,
+    "Implementation": 3.6385631863018797,
+    "Evaluation": 13.363111855574168,
+    "Related Work": 4.057323655313605,
+    "Conclusion": 1.5819839940442955
+   },
+   "fig_mentions": 10,
+   "tab_mentions": 4,
+   "sec_refs": 9,
+   "we_per_1000": 8.351577069650531,
+   "vague_per_1000": 0.1621665450417579,
+   "passive_per_1000": 7.135327981837347,
+   "first_fig_in_intro": true,
+   "eval_rq": false,
+   "has_ablation": false,
+   "has_limitations": false,
+   "has_baseline_sota": true,
+   "lines_of_code": true
+  },
+  {
+   "id": "osdi24-sun-xudong",
+   "year": 2024,
+   "track": "verification_testing_security",
+   "best": true,
+   "n_sections": 9,
+   "titles": [
+    "1 Introduction",
+    "2 Implementing Controllers",
+    "3 Eventually Stable Reconciliation (ESR)",
+    "4 Anvil",
+    "5 Proving the ESR Theorem",
+    "6 Case Studies",
+    "7 Evaluation",
+    "8 Related Work",
+    "10 Concluding Remarks"
+   ],
+   "words_total": 15683,
+   "body_words": 12406,
+   "intro_paras": 4,
+   "intro_words": 1000,
+   "intro_has_contrib_list": true,
+   "intro_bullets": 4,
+   "sysname_first_pos_in_intro": 0.2376004433361042,
+   "shares": {
+    "Introduction": 8.060615831049493,
+    "Implementation": 11.534741254231824,
+    "Other design/technique": 62.26019667902628,
+    "Evaluation": 9.471223601483153,
+    "Related Work": 7.198129937127197,
+    "Conclusion": 1.475092697082057
+   },
+   "fig_mentions": 60,
+   "tab_mentions": 6,
+   "sec_refs": 42,
+   "we_per_1000": 6.8226742332461905,
+   "vague_per_1000": 0.0,
+   "passive_per_1000": 5.164828157877957,
+   "first_fig_in_intro": false,
+   "eval_rq": false,
+   "has_ablation": false,
+   "has_limitations": false,
+   "has_baseline_sota": false,
+   "lines_of_code": true
+  },
+  {
+   "id": "osdi25-zhang-tony",
+   "year": 2025,
+   "track": "verification_testing_security",
+   "best": true,
+   "n_sections": 6,
+   "titles": [
+    "1 Introduction",
+    "2 The Burden of Inductive Invariants",
+    "3 Expressing Inductive Invariants with Only",
+    "4 Automating Provenance Invariants With",
+    "7 User hints (if needed)",
+    "8 Conclusion"
+   ],
+   "words_total": 12862,
+   "body_words": 10507,
+   "intro_paras": 4,
+   "intro_words": 1145,
+   "intro_has_contrib_list": true,
+   "intro_bullets": 3,
+   "sysname_first_pos_in_intro": 0.7729744426318651,
+   "shares": {
+    "Introduction": 10.897496906824022,
+    "Other design/technique": 86.64699723993527,
+    "Conclusion": 2.455505853240697
+   },
+   "fig_mentions": 15,
+   "tab_mentions": 12,
+   "sec_refs": 39,
+   "we_per_1000": 8.163582646555746,
+   "vague_per_1000": 0.6219872492613902,
+   "passive_per_1000": 5.286891618721816,
+   "first_fig_in_intro": false,
+   "eval_rq": false,
+   "has_ablation": false,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": true
+  },
+  {
+   "id": "osdi25-schuermann",
+   "year": 2025,
+   "track": "os_kernel_virt_hw",
+   "best": true,
+   "n_sections": 7,
+   "titles": [
+    "1 Introduction",
+    "2 Background & Motivation",
+    "3 Unencrypted(CString),",
+    "4 Slice Pointer",
+    "7 Listing 2: A Rust wrapper around the C library function",
+    "8 Discussion & Future Work",
+    "9 Conclusion"
+   ],
+   "words_total": 14066,
+   "body_words": 11373,
+   "intro_paras": 3,
+   "intro_words": 614,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": null,
+   "shares": {
+    "Introduction": 5.39875142882265,
+    "Background/Motivation": 5.961487734107096,
+    "Other design/technique": 84.90284005979073,
+    "Discussion/Limitations": 1.9519915589554206,
+    "Conclusion": 1.784929218324101
+   },
+   "fig_mentions": 18,
+   "tab_mentions": 10,
+   "sec_refs": 30,
+   "we_per_1000": 6.469500924214418,
+   "vague_per_1000": 0.4265605004976539,
+   "passive_per_1000": 4.478885255225366,
+   "first_fig_in_intro": false,
+   "eval_rq": false,
+   "has_ablation": true,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": true
+  },
+  {
+   "id": "osdi26-chen-luofan",
+   "year": 2026,
+   "track": "ml_llm_systems",
+   "best": true,
+   "n_sections": 7,
+   "titles": [
+    "1 Introduction",
+    "2 We propose software-defined optimizations leveraging",
+    "3 Cross-DC Companion Evaluation",
+    "4 Initialization I/O Storm",
+    "5 MM-L Transformation Wall",
+    "7 Related Work",
+    "8 Conclusion"
+   ],
+   "words_total": 11414,
+   "body_words": 9053,
+   "intro_paras": 3,
+   "intro_words": 637,
+   "intro_has_contrib_list": true,
+   "intro_bullets": 3,
+   "sysname_first_pos_in_intro": null,
+   "shares": {
+    "Introduction": 7.0363415442394786,
+    "Other design/technique": 72.08660112669833,
+    "Evaluation": 16.558047056224456,
+    "Related Work": 2.5958245885341875,
+    "Conclusion": 1.7231856843035458
+   },
+   "fig_mentions": 26,
+   "tab_mentions": 15,
+   "sec_refs": 13,
+   "we_per_1000": 6.921324688978448,
+   "vague_per_1000": 0.8761170492377782,
+   "passive_per_1000": 3.767303311722446,
+   "first_fig_in_intro": false,
+   "eval_rq": false,
+   "has_ablation": true,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": false
+  },
+  {
+   "id": "osdi26-lin-li",
+   "year": 2026,
+   "track": "verification_testing_security",
+   "best": true,
+   "n_sections": 8,
+   "titles": [
+    "1 Introduction",
+    "3 SQL Query Approximation",
+    "4 Approach",
+    "5 Implementation",
+    "6 Evaluation",
+    "7 Found",
+    "8 Related Work",
+    "9 Conclusion"
+   ],
+   "words_total": 12967,
+   "body_words": 11225,
+   "intro_paras": 8,
+   "intro_words": 2078,
+   "intro_has_contrib_list": true,
+   "intro_bullets": 3,
+   "sysname_first_pos_in_intro": 0.6168942565017498,
+   "shares": {
+    "Introduction": 18.51224944320713,
+    "Other design/technique": 24.347438752783965,
+    "Design/Overview": 21.683741648106903,
+    "Implementation": 7.857461024498886,
+    "Evaluation": 21.104677060133632,
+    "Related Work": 4.650334075723831,
+    "Conclusion": 1.8440979955456571
+   },
+   "fig_mentions": 12,
+   "tab_mentions": 15,
+   "sec_refs": 14,
+   "we_per_1000": 5.938150690213619,
+   "vague_per_1000": 0.6940695611937997,
+   "passive_per_1000": 4.935605768489242,
+   "first_fig_in_intro": true,
+   "eval_rq": true,
+   "has_ablation": false,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": true
+  },
+  {
+   "id": "osdi22-mahgoub",
+   "year": 2022,
+   "track": "distributed_net_cloud",
+   "best": false,
+   "n_sections": 9,
+   "titles": [
+    "1 Introduction",
+    "3 ExtractClassify",
+    "4 Implementation",
+    "5 Experimental Evaluation",
+    "6 Pre-warming Policy Simulator",
+    "7 Related Work",
+    "8 Discussion",
+    "9 Conclusion",
+    "10 Acknowledgments"
+   ],
+   "words_total": 14788,
+   "body_words": 11966,
+   "intro_paras": 12,
+   "intro_words": 2463,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": null,
+   "shares": {
+    "Introduction": 20.583319404980777,
+    "Other design/technique": 31.923784054821997,
+    "Implementation": 3.0920942670900886,
+    "Evaluation": 30.778873474845394,
+    "Related Work": 6.175831522647501,
+    "Discussion/Limitations": 6.0086912919939826,
+    "Conclusion": 1.4374059836202573
+   },
+   "fig_mentions": 44,
+   "tab_mentions": 9,
+   "sec_refs": 11,
+   "we_per_1000": 10.549093859886394,
+   "vague_per_1000": 1.622937516905599,
+   "passive_per_1000": 5.004057343792264,
+   "first_fig_in_intro": true,
+   "eval_rq": false,
+   "has_ablation": false,
+   "has_limitations": false,
+   "has_baseline_sota": true,
+   "lines_of_code": true
+  },
+  {
+   "id": "osdi22-zhu",
+   "year": 2022,
+   "track": "ml_llm_systems",
+   "best": false,
+   "n_sections": 7,
+   "titles": [
+    "1 Introduction",
+    "2 Motivation and Key Observations",
+    "3 Codegen",
+    "5 Figure 6: The pseudo code of an rProgram on a device with a",
+    "6 Func GetNextRTileShapes(T:rTile, mem:MemLayer)",
+    "7 Related Work",
+    "8 Conclusion"
+   ],
+   "words_total": 12695,
+   "body_words": 11234,
+   "intro_paras": 4,
+   "intro_words": 1045,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": 0.32344296710986703,
+   "shares": {
+    "Introduction": 9.302118568630942,
+    "Background/Motivation": 2.670464660850988,
+    "Other design/technique": 83.30069432081181,
+    "Related Work": 3.4092932170197616,
+    "Conclusion": 1.3174292326864874
+   },
+   "fig_mentions": 54,
+   "tab_mentions": 12,
+   "sec_refs": 14,
+   "we_per_1000": 5.435210712879086,
+   "vague_per_1000": 1.260338716029933,
+   "passive_per_1000": 5.198897203623474,
+   "first_fig_in_intro": true,
+   "eval_rq": false,
+   "has_ablation": false,
+   "has_limitations": false,
+   "has_baseline_sota": true,
+   "lines_of_code": true
+  },
+  {
+   "id": "osdi22-david",
+   "year": 2022,
+   "track": "os_kernel_virt_hw",
+   "best": false,
+   "n_sections": 9,
+   "titles": [
+    "1 Introduction",
+    "2 Survey of Dependency Usage in OSS",
+    "3 U PGRADVISOR Overview",
+    "4 Static Analysis of Dependency Updates",
+    "5 Dynamic Hardware Tracing",
+    "6 Implementation",
+    "7 Evaluation",
+    "8 Related Work",
+    "9 Conclusions and Future Work"
+   ],
+   "words_total": 12563,
+   "body_words": 10840,
+   "intro_paras": 3,
+   "intro_words": 1319,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": null,
+   "shares": {
+    "Introduction": 12.16789667896679,
+    "Other design/technique": 37.398523985239855,
+    "Design/Overview": 14.086715867158672,
+    "Implementation": 4.520295202952029,
+    "Evaluation": 23.634686346863468,
+    "Related Work": 5.894833948339484,
+    "Conclusion": 2.2970479704797047
+   },
+   "fig_mentions": 53,
+   "tab_mentions": 9,
+   "sec_refs": 24,
+   "we_per_1000": 10.984637427366074,
+   "vague_per_1000": 0.7959882193743533,
+   "passive_per_1000": 7.880283371806097,
+   "first_fig_in_intro": true,
+   "eval_rq": false,
+   "has_ablation": false,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": false
+  },
+  {
+   "id": "osdi22-chajed",
+   "year": 2022,
+   "track": "verification_testing_security",
+   "best": false,
+   "n_sections": 10,
+   "titles": [
+    "1 Introduction",
+    "2 Related work",
+    "3 Offset uint64",
+    "4 Specifying DaisyNFS",
+    "5 Verification approach",
+    "6 Verifying the transaction system",
+    "7 Verifying the Dafny implementation",
+    "8 Development effort",
+    "9 Evaluation",
+    "10 Conclusion"
+   ],
+   "words_total": 13623,
+   "body_words": 11914,
+   "intro_paras": 4,
+   "intro_words": 1354,
+   "intro_has_contrib_list": true,
+   "intro_bullets": 4,
+   "sysname_first_pos_in_intro": null,
+   "shares": {
+    "Introduction": 11.364780929998322,
+    "Related Work": 15.385261037434951,
+    "Other design/technique": 23.20799059929495,
+    "Design/Overview": 22.62044653349001,
+    "Implementation": 12.380392815175425,
+    "Evaluation": 13.639415813328856,
+    "Conclusion": 1.4017122712774888
+   },
+   "fig_mentions": 38,
+   "tab_mentions": 0,
+   "sec_refs": 22,
+   "we_per_1000": 6.092637451369009,
+   "vague_per_1000": 0.14681054099684357,
+   "passive_per_1000": 7.120311238346913,
+   "first_fig_in_intro": false,
+   "eval_rq": true,
+   "has_ablation": false,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": true
+  },
+  {
+   "id": "osdi23-meza",
+   "year": 2023,
+   "track": "distributed_net_cloud",
+   "best": false,
+   "n_sections": 6,
+   "titles": [
+    "1 Introduction",
+    "2 Background",
+    "3 Shed Server Load",
+    "4 Degrade Product Features",
+    "5 Lessons Learned",
+    "6 Conclusion"
+   ],
+   "words_total": 10907,
+   "body_words": 9496,
+   "intro_paras": 4,
+   "intro_words": 950,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": 0.5432157610422624,
+   "shares": {
+    "Introduction": 10.004212299915753,
+    "Background/Motivation": 3.8121314237573714,
+    "Other design/technique": 75.02106149957876,
+    "Discussion/Limitations": 7.129317607413648,
+    "Conclusion": 4.033277169334457
+   },
+   "fig_mentions": 40,
+   "tab_mentions": 5,
+   "sec_refs": 10,
+   "we_per_1000": 10.727056019070321,
+   "vague_per_1000": 1.0085266342715686,
+   "passive_per_1000": 7.426423397817915,
+   "first_fig_in_intro": true,
+   "eval_rq": false,
+   "has_ablation": true,
+   "has_limitations": false,
+   "has_baseline_sota": true,
+   "lines_of_code": false
+  },
+  {
+   "id": "osdi23-zhang-chen",
+   "year": 2023,
+   "track": "ml_llm_systems",
+   "best": false,
+   "n_sections": 7,
+   "titles": [
+    "1 Introduction",
+    "2 Background and Motivation",
+    "3 C OCKTAILER Design",
+    "4 Implementation",
+    "5 Evaluation",
+    "6 Related Work",
+    "7 Conclusion"
+   ],
+   "words_total": 14041,
+   "body_words": 11324,
+   "intro_paras": 4,
+   "intro_words": 1052,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": null,
+   "shares": {
+    "Introduction": 9.290003532320736,
+    "Background/Motivation": 12.363122571529495,
+    "Design/Overview": 26.492405510420348,
+    "Implementation": 21.78558813140233,
+    "Evaluation": 23.52525609325327,
+    "Related Work": 4.795125397386083,
+    "Conclusion": 1.748498763687743
+   },
+   "fig_mentions": 67,
+   "tab_mentions": 3,
+   "sec_refs": 11,
+   "we_per_1000": 2.3502599529948007,
+   "vague_per_1000": 0.28487999430240013,
+   "passive_per_1000": 9.187379816252404,
+   "first_fig_in_intro": true,
+   "eval_rq": false,
+   "has_ablation": true,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": true
+  },
+  {
+   "id": "osdi23-min",
+   "year": 2023,
+   "track": "storage_db",
+   "best": false,
+   "n_sections": 6,
+   "titles": [
+    "1 Introduction",
+    "2 Background and Motivation",
+    "3 Performance Characterization of a ZNS SSD",
+    "5 Evaluation",
+    "6 Related Work",
+    "7 Conclusion"
+   ],
+   "words_total": 14043,
+   "body_words": 12105,
+   "intro_paras": 3,
+   "intro_words": 569,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": 0.5306633291614519,
+   "shares": {
+    "Introduction": 4.700536968194961,
+    "Background/Motivation": 15.481206113176373,
+    "Evaluation": 71.60677406030565,
+    "Related Work": 7.244940107393639,
+    "Conclusion": 0.966542750929368
+   },
+   "fig_mentions": 48,
+   "tab_mentions": 4,
+   "sec_refs": 12,
+   "we_per_1000": 6.19525742362743,
+   "vague_per_1000": 0.640888698995941,
+   "passive_per_1000": 4.415011037527594,
+   "first_fig_in_intro": true,
+   "eval_rq": false,
+   "has_ablation": false,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": false
+  },
+  {
+   "id": "osdi23-angel",
+   "year": 2023,
+   "track": "verification_testing_security",
+   "best": false,
+   "n_sections": 8,
+   "titles": [
+    "1 Introduction",
+    "2 Context and rollback attacks",
+    "3 Rollback protection",
+    "4 An overview of Nimble",
+    "5 Design details and correctness",
+    "6 Implementation",
+    "7 Evaluation",
+    "10 Read 50p"
+   ],
+   "words_total": 14972,
+   "body_words": 13136,
+   "intro_paras": 4,
+   "intro_words": 1483,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": 0.5751774575177457,
+   "shares": {
+    "Introduction": 11.289585870889159,
+    "Other design/technique": 38.79415347137637,
+    "Background/Motivation": 6.196711327649208,
+    "Design/Overview": 34.698538367844094,
+    "Implementation": 2.481729598051157,
+    "Evaluation": 6.539281364190012
+   },
+   "fig_mentions": 12,
+   "tab_mentions": 0,
+   "sec_refs": 17,
+   "we_per_1000": 6.946299759551162,
+   "vague_per_1000": 1.0018701576275715,
+   "passive_per_1000": 4.2078546620358,
+   "first_fig_in_intro": false,
+   "eval_rq": true,
+   "has_ablation": true,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": true
+  },
+  {
+   "id": "osdi24-camaioni",
+   "year": 2024,
+   "track": "distributed_net_cloud",
+   "best": false,
+   "n_sections": 8,
+   "titles": [
+    "1 Introduction",
+    "2 Atomic Broadcast",
+    "3 Distilled Batches",
+    "4 Chop Chop",
+    "5 Implementation Details",
+    "6 Evaluation",
+    "7 Related Work",
+    "8 Concluding Remarks"
+   ],
+   "words_total": 14665,
+   "body_words": 11925,
+   "intro_paras": 4,
+   "intro_words": 1232,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": 0.10027196405344685,
+   "shares": {
+    "Introduction": 10.331236897274634,
+    "Other design/technique": 46.742138364779876,
+    "Implementation": 5.937106918238993,
+    "Evaluation": 31.49685534591195,
+    "Related Work": 4.268343815513627,
+    "Conclusion": 1.2243186582809225
+   },
+   "fig_mentions": 37,
+   "tab_mentions": 0,
+   "sec_refs": 52,
+   "we_per_1000": 5.523354926696215,
+   "vague_per_1000": 0.8864643709512444,
+   "passive_per_1000": 6.818956699624957,
+   "first_fig_in_intro": true,
+   "eval_rq": true,
+   "has_ablation": false,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": true
+  },
+  {
+   "id": "osdi24-bin-faisal",
+   "year": 2024,
+   "track": "ml_llm_systems",
+   "best": false,
+   "n_sections": 7,
+   "titles": [
+    "1 Introduction",
+    "2 A Case for Predictable Scheduling",
+    "3 Predictability-Centric Scheduling (PCS)",
+    "4 Policy",
+    "6 Normalized Avg JCT",
+    "7 Related work",
+    "8 Conclusion"
+   ],
+   "words_total": 14517,
+   "body_words": 10482,
+   "intro_paras": 5,
+   "intro_words": 1426,
+   "intro_has_contrib_list": true,
+   "intro_bullets": 4,
+   "sysname_first_pos_in_intro": null,
+   "shares": {
+    "Introduction": 13.604273993512688,
+    "Background/Motivation": 16.304140431215416,
+    "Other design/technique": 64.52966991032245,
+    "Related Work": 3.978248425872925,
+    "Conclusion": 1.583667239076512
+   },
+   "fig_mentions": 28,
+   "tab_mentions": 2,
+   "sec_refs": 37,
+   "we_per_1000": 6.544051801336364,
+   "vague_per_1000": 1.5843493834814355,
+   "passive_per_1000": 5.924088999104498,
+   "first_fig_in_intro": false,
+   "eval_rq": false,
+   "has_ablation": true,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": false
+  },
+  {
+   "id": "osdi24-he",
+   "year": 2024,
+   "track": "os_kernel_virt_hw",
+   "best": false,
+   "n_sections": 6,
+   "titles": [
+    "1 Introduction",
+    "2 Background",
+    "3 Related Work",
+    "5 Microbenchmark Evaluation",
+    "7 Discussion",
+    "8 Conclusion"
+   ],
+   "words_total": 14162,
+   "body_words": 9239,
+   "intro_paras": 4,
+   "intro_words": 1149,
+   "intro_has_contrib_list": true,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": 0.6053499450348113,
+   "shares": {
+    "Introduction": 12.436410866976946,
+    "Background/Motivation": 4.697478082043511,
+    "Related Work": 44.36627340621279,
+    "Evaluation": 32.9689360320381,
+    "Discussion/Limitations": 4.297001840025977,
+    "Conclusion": 1.2338997727026735
+   },
+   "fig_mentions": 44,
+   "tab_mentions": 10,
+   "sec_refs": 1,
+   "we_per_1000": 4.2366897330885465,
+   "vague_per_1000": 0.49428046886033045,
+   "passive_per_1000": 6.143200112978393,
+   "first_fig_in_intro": true,
+   "eval_rq": false,
+   "has_ablation": true,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": false
+  },
+  {
+   "id": "osdi24-mcallister",
+   "year": 2024,
+   "track": "storage_db",
+   "best": false,
+   "n_sections": 9,
+   "titles": [
+    "1 Introduction",
+    "2 Log Par88ons",
+    "3 Challenges in flash caching",
+    "4 Write-Read-Erase iNterfaces (WREN)",
+    "5 FairyWREN Overview and Design",
+    "6 Evaluation",
+    "7 Related Work",
+    "8 Conclusion",
+    "9 Acknowledgements"
+   ],
+   "words_total": 16295,
+   "body_words": 12663,
+   "intro_paras": 1,
+   "intro_words": 115,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": null,
+   "shares": {
+    "Introduction": 0.9081576245755351,
+    "Other design/technique": 22.73552870567796,
+    "Background/Motivation": 16.402116402116402,
+    "Design/Overview": 24.47287372660507,
+    "Evaluation": 32.08560372739477,
+    "Related Work": 2.9297954671089,
+    "Conclusion": 0.46592434652136144
+   },
+   "fig_mentions": 52,
+   "tab_mentions": 8,
+   "sec_refs": 0,
+   "we_per_1000": 5.830009205277692,
+   "vague_per_1000": 0.7977907333537895,
+   "passive_per_1000": 3.6207425590671987,
+   "first_fig_in_intro": false,
+   "eval_rq": true,
+   "has_ablation": true,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": false
+  },
+  {
+   "id": "osdi24-jiang",
+   "year": 2024,
+   "track": "verification_testing_security",
+   "best": false,
+   "n_sections": 7,
+   "titles": [
+    "1 Introduction",
+    "2 Motivation",
+    "3 Equivalent Expression Transformation",
+    "4 Redundant Branch Structures",
+    "5 Redundant Branch Structures",
+    "6 Redundant Branch Structures",
+    "7 Origin"
+   ],
+   "words_total": 10765,
+   "body_words": 9577,
+   "intro_paras": 7,
+   "intro_words": 1310,
+   "intro_has_contrib_list": true,
+   "intro_bullets": 3,
+   "sysname_first_pos_in_intro": null,
+   "shares": {
+    "Introduction": 13.678604991124569,
+    "Background/Motivation": 11.287459538477602,
+    "Other design/technique": 75.03393547039782
+   },
+   "fig_mentions": 41,
+   "tab_mentions": 23,
+   "sec_refs": 12,
+   "we_per_1000": 8.267533673943335,
+   "vague_per_1000": 1.114723641430562,
+   "passive_per_1000": 8.267533673943335,
+   "first_fig_in_intro": true,
+   "eval_rq": false,
+   "has_ablation": false,
+   "has_limitations": true,
+   "has_baseline_sota": false,
+   "lines_of_code": true
+  },
+  {
+   "id": "osdi25-bhat",
+   "year": 2025,
+   "track": "distributed_net_cloud",
+   "best": false,
+   "n_sections": 7,
+   "titles": [
+    "1 Introduction",
+    "2 Motivation",
+    "3 SpecLog and Fix-Ante Ordering",
+    "4 Belfast Design and Implementation",
+    "5 Applications",
+    "6 Evaluation",
+    "8 Belfast"
+   ],
+   "words_total": 14478,
+   "body_words": 12892,
+   "intro_paras": 4,
+   "intro_words": 1588,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": null,
+   "shares": {
+    "Introduction": 12.317716413279554,
+    "Background/Motivation": 10.145826869376357,
+    "Other design/technique": 38.68290412659013,
+    "Implementation": 22.866894197952217,
+    "Evaluation": 15.986658392801738
+   },
+   "fig_mentions": 43,
+   "tab_mentions": 0,
+   "sec_refs": 32,
+   "we_per_1000": 5.594695399917116,
+   "vague_per_1000": 0.9669843901091311,
+   "passive_per_1000": 5.87097665423401,
+   "first_fig_in_intro": false,
+   "eval_rq": true,
+   "has_ablation": true,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": false
+  },
+  {
+   "id": "osdi25-cheng",
+   "year": 2025,
+   "track": "ml_llm_systems",
+   "best": false,
+   "n_sections": 9,
+   "titles": [
+    "1 Introduction",
+    "2 Motivation",
+    "3 PipeThreader Abstraction",
+    "4 PipeThreader Scheduling",
+    "5 PipeThreader Implementation",
+    "6 Evaluation",
+    "7 Discussion",
+    "8 Related Work",
+    "9 Conclusion"
+   ],
+   "words_total": 12527,
+   "body_words": 10587,
+   "intro_paras": 2,
+   "intro_words": 519,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": 0.5380304243394716,
+   "shares": {
+    "Introduction": 4.902238594502692,
+    "Background/Motivation": 9.483328610560122,
+    "Design/Overview": 22.67875696609049,
+    "Other design/technique": 11.41966562765656,
+    "Implementation": 12.487012373665817,
+    "Evaluation": 30.19741192027959,
+    "Discussion/Limitations": 3.75932747709455,
+    "Related Work": 3.6554264664210825,
+    "Conclusion": 1.4168319637291018
+   },
+   "fig_mentions": 53,
+   "tab_mentions": 8,
+   "sec_refs": 4,
+   "we_per_1000": 3.6720683324020116,
+   "vague_per_1000": 0.8781032968787419,
+   "passive_per_1000": 4.470344056837232,
+   "first_fig_in_intro": false,
+   "eval_rq": false,
+   "has_ablation": false,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": true
+  },
+  {
+   "id": "osdi25-giortamis",
+   "year": 2025,
+   "track": "os_kernel_virt_hw",
+   "best": false,
+   "n_sections": 9,
+   "titles": [
+    "1 Introduction",
+    "3 Motivation and Key Ideas",
+    "4 Quantum Operating System (QOS)",
+    "5 Error Mitigator",
+    "6 Estimator",
+    "7 Multi-programmer",
+    "8 Scheduler",
+    "10 Related work",
+    "11 Conclusion and Discussion"
+   ],
+   "words_total": 14348,
+   "body_words": 11318,
+   "intro_paras": 10,
+   "intro_words": 2422,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": 0.24858513779527558,
+   "shares": {
+    "Introduction": 21.399540554868352,
+    "Background/Motivation": 8.63226718501502,
+    "Design/Overview": 6.388054426577134,
+    "Other design/technique": 58.34953171938505,
+    "Related Work": 3.383990104258703,
+    "Conclusion": 1.8466160098957414
+   },
+   "fig_mentions": 46,
+   "tab_mentions": 2,
+   "sec_refs": 61,
+   "we_per_1000": 7.805965988291051,
+   "vague_per_1000": 0.5575689991636466,
+   "passive_per_1000": 4.042375243936437,
+   "first_fig_in_intro": true,
+   "eval_rq": false,
+   "has_ablation": false,
+   "has_limitations": false,
+   "has_baseline_sota": true,
+   "lines_of_code": false
+  },
+  {
+   "id": "osdi25-pan",
+   "year": 2025,
+   "track": "storage_db",
+   "best": false,
+   "n_sections": 8,
+   "titles": [
+    "1 Introduction",
+    "3 Observations and Motivations",
+    "4 Metadata Write-Once File System Model",
+    "5 WOFS Implementation",
+    "6 Evaluation",
+    "7 Discussions and Future Work",
+    "8 Related Work",
+    "9 Conclusion"
+   ],
+   "words_total": 16729,
+   "body_words": 12424,
+   "intro_paras": 11,
+   "intro_words": 2030,
+   "intro_has_contrib_list": true,
+   "intro_bullets": 3,
+   "sysname_first_pos_in_intro": null,
+   "shares": {
+    "Introduction": 16.339343206696714,
+    "Background/Motivation": 10.57630392788152,
+    "Design/Overview": 18.399871216999355,
+    "Implementation": 15.091757887958789,
+    "Evaluation": 31.535737282678685,
+    "Discussion/Limitations": 4.5556986477784935,
+    "Related Work": 2.1973599484868,
+    "Conclusion": 1.3039278815196393
+   },
+   "fig_mentions": 44,
+   "tab_mentions": 15,
+   "sec_refs": 36,
+   "we_per_1000": 6.934066590949848,
+   "vague_per_1000": 0.47821148903102395,
+   "passive_per_1000": 5.140773507083508,
+   "first_fig_in_intro": true,
+   "eval_rq": true,
+   "has_ablation": true,
+   "has_limitations": true,
+   "has_baseline_sota": false,
+   "lines_of_code": true
+  },
+  {
+   "id": "osdi25-leblanc",
+   "year": 2025,
+   "track": "verification_testing_security",
+   "best": false,
+   "n_sections": 7,
+   "titles": [
+    "1 Introduction",
+    "2 Background and related work",
+    "3 Verifying crash consistency using PoWER",
+    "4 Provably detecting corruption",
+    "5 Verified systems",
+    "6 Evaluation",
+    "8 Thread count"
+   ],
+   "words_total": 14801,
+   "body_words": 12444,
+   "intro_paras": 4,
+   "intro_words": 1312,
+   "intro_has_contrib_list": true,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": null,
+   "shares": {
+    "Introduction": 10.54323368691739,
+    "Related Work": 9.932497589199615,
+    "Other design/technique": 53.2304725168756,
+    "Design/Overview": 18.595306975249116,
+    "Evaluation": 7.698489231758277
+   },
+   "fig_mentions": 13,
+   "tab_mentions": 8,
+   "sec_refs": 23,
+   "we_per_1000": 8.310249307479225,
+   "vague_per_1000": 0.6756300249983109,
+   "passive_per_1000": 7.43193027498142,
+   "first_fig_in_intro": false,
+   "eval_rq": true,
+   "has_ablation": false,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": true
+  },
+  {
+   "id": "osdi26-zhao",
+   "year": 2026,
+   "track": "distributed_net_cloud",
+   "best": false,
+   "n_sections": 8,
+   "titles": [
+    "1 Introduction",
+    "4 GPU-Graph",
+    "5 Deferrable Discovery with Graph Tiering",
+    "6 Execution with Coordinated Pipeline",
+    "7 Evaluation",
+    "8 Discussion",
+    "9 Related Work",
+    "10 Conclusion"
+   ],
+   "words_total": 16716,
+   "body_words": 10745,
+   "intro_paras": 4,
+   "intro_words": 1051,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": null,
+   "shares": {
+    "Introduction": 9.781293624941833,
+    "Other design/technique": 57.096323871568174,
+    "Evaluation": 23.880874825500232,
+    "Discussion/Limitations": 4.755700325732899,
+    "Related Work": 2.7175430432759424,
+    "Conclusion": 1.7682643089809214
+   },
+   "fig_mentions": 72,
+   "tab_mentions": 5,
+   "sec_refs": 32,
+   "we_per_1000": 5.443886097152429,
+   "vague_per_1000": 0.7178750897343862,
+   "passive_per_1000": 5.683177793730557,
+   "first_fig_in_intro": true,
+   "eval_rq": false,
+   "has_ablation": true,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": true
+  },
+  {
+   "id": "osdi26-hu-weifang",
+   "year": 2026,
+   "track": "ml_llm_systems",
+   "best": false,
+   "n_sections": 6,
+   "titles": [
+    "1 Introduction",
+    "3 Tessera Design",
+    "4 Implementation",
+    "5 Engineering Experience and Discussion",
+    "7 Related Work",
+    "8 Conclusion"
+   ],
+   "words_total": 12409,
+   "body_words": 9575,
+   "intro_paras": 15,
+   "intro_words": 2146,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 3,
+   "sysname_first_pos_in_intro": 0.2056140350877193,
+   "shares": {
+    "Introduction": 22.412532637075717,
+    "Design/Overview": 26.37075718015666,
+    "Implementation": 5.587467362924282,
+    "Discussion/Limitations": 39.77023498694517,
+    "Related Work": 3.112271540469974,
+    "Conclusion": 2.7467362924281984
+   },
+   "fig_mentions": 32,
+   "tab_mentions": 10,
+   "sec_refs": 24,
+   "we_per_1000": 3.7069868643726327,
+   "vague_per_1000": 0.40293335482311227,
+   "passive_per_1000": 3.868160206301878,
+   "first_fig_in_intro": true,
+   "eval_rq": false,
+   "has_ablation": true,
+   "has_limitations": false,
+   "has_baseline_sota": true,
+   "lines_of_code": true
+  },
+  {
+   "id": "osdi26-carin",
+   "year": 2026,
+   "track": "os_kernel_virt_hw",
+   "best": false,
+   "n_sections": 10,
+   "titles": [
+    "1 Introduction",
+    "2 Background",
+    "3 Measurement Study",
+    "4 PeeR: Preemptable eBPF Execution Runtime",
+    "5 Cooperative Preemption",
+    "6 Correctness and Hook Safety",
+    "8 Evaluation",
+    "9 Discussion",
+    "10 Related Work",
+    "11 Conclusion"
+   ],
+   "words_total": 13935,
+   "body_words": 11882,
+   "intro_paras": 4,
+   "intro_words": 1189,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": 0.4171835515736274,
+   "shares": {
+    "Introduction": 10.006732873253661,
+    "Background/Motivation": 5.209560680020199,
+    "Other design/technique": 54.856084834202996,
+    "Evaluation": 19.920888739269483,
+    "Discussion/Limitations": 3.0802895135499075,
+    "Related Work": 5.689277899343545,
+    "Conclusion": 1.2371654603602087
+   },
+   "fig_mentions": 31,
+   "tab_mentions": 9,
+   "sec_refs": 37,
+   "we_per_1000": 4.664513814137065,
+   "vague_per_1000": 0.2870470039468963,
+   "passive_per_1000": 2.798708288482239,
+   "first_fig_in_intro": false,
+   "eval_rq": false,
+   "has_ablation": true,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": true
+  },
+  {
+   "id": "osdi26-zhang-wen",
+   "year": 2026,
+   "track": "storage_db",
+   "best": false,
+   "n_sections": 8,
+   "titles": [
+    "1 Introduction",
+    "3 Overview",
+    "4 Exploring Executions",
+    "5 Generating a Policy",
+    "6 Implementation and Practical Aspects",
+    "7 Evaluation",
+    "8 Related Work",
+    "9 Discussion and Future Work"
+   ],
+   "words_total": 16027,
+   "body_words": 11272,
+   "intro_paras": 8,
+   "intro_words": 1534,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": null,
+   "shares": {
+    "Introduction": 13.608942512420157,
+    "Design/Overview": 9.794180269694818,
+    "Other design/technique": 38.679914833215044,
+    "Implementation": 3.814762242725337,
+    "Evaluation": 24.192689850958125,
+    "Related Work": 4.8349893541518805,
+    "Discussion/Limitations": 5.0745209368346345
+   },
+   "fig_mentions": 3,
+   "tab_mentions": 15,
+   "sec_refs": 121,
+   "we_per_1000": 8.236101578586135,
+   "vague_per_1000": 0.24957883571473138,
+   "passive_per_1000": 5.677918512510139,
+   "first_fig_in_intro": false,
+   "eval_rq": false,
+   "has_ablation": true,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": false
+  },
+  {
+   "id": "osdi22-gao",
+   "year": 2022,
+   "track": "distributed_net_cloud",
+   "best": false,
+   "n_sections": 9,
+   "titles": [
+    "1 Introduction",
+    "2 Understanding Mobile Graphics APIs",
+    "3 System Overview",
+    "4 Graphics Projection",
+    "5 Flow Control",
+    "6 Data Teleporting",
+    "7 Implementation",
+    "8 Evaluation",
+    "10 Trinity"
+   ],
+   "words_total": 13214,
+   "body_words": 12044,
+   "intro_paras": 6,
+   "intro_words": 1285,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": 0.5458965844402277,
+   "shares": {
+    "Introduction": 10.669212886084358,
+    "Other design/technique": 56.8997010959814,
+    "Design/Overview": 7.912653603454002,
+    "Implementation": 3.8110262371305215,
+    "Evaluation": 20.707406177349718
+   },
+   "fig_mentions": 42,
+   "tab_mentions": 2,
+   "sec_refs": 33,
+   "we_per_1000": 9.838050552444377,
+   "vague_per_1000": 1.5892235507794763,
+   "passive_per_1000": 6.583926138943545,
+   "first_fig_in_intro": true,
+   "eval_rq": false,
+   "has_ablation": true,
+   "has_limitations": false,
+   "has_baseline_sota": false,
+   "lines_of_code": true
+  },
+  {
+   "id": "osdi22-sima",
+   "year": 2022,
+   "track": "ml_llm_systems",
+   "best": false,
+   "n_sections": 6,
+   "titles": [
+    "1 Introduction",
+    "2 Low-Latency Model Updates in DLRSs",
+    "3 Checkpoint &",
+    "4 Model update",
+    "7 Function PruneCache():",
+    "10 Latency (s)"
+   ],
+   "words_total": 14064,
+   "body_words": 10795,
+   "intro_paras": 4,
+   "intro_words": 1079,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": 0.5191656508194501,
+   "shares": {
+    "Introduction": 9.99536822603057,
+    "Other design/technique": 90.00463177396944
+   },
+   "fig_mentions": 18,
+   "tab_mentions": 0,
+   "sec_refs": 25,
+   "we_per_1000": 7.75028441410694,
+   "vague_per_1000": 0.9954493742889647,
+   "passive_per_1000": 3.5551763367463027,
+   "first_fig_in_intro": false,
+   "eval_rq": false,
+   "has_ablation": true,
+   "has_limitations": false,
+   "has_baseline_sota": true,
+   "lines_of_code": false
+  },
+  {
+   "id": "osdi22-park",
+   "year": 2022,
+   "track": "os_kernel_virt_hw",
+   "best": false,
+   "n_sections": 7,
+   "titles": [
+    "1 Introduction",
+    "2 Background And Motivation",
+    "3 The SynCord Framework",
+    "4 Notify the user",
+    "7 Notify the user",
+    "8 Conclusion",
+    "9 Acknowledgment"
+   ],
+   "words_total": 13645,
+   "body_words": 11494,
+   "intro_paras": 4,
+   "intro_words": 1002,
+   "intro_has_contrib_list": true,
+   "intro_bullets": 4,
+   "sysname_first_pos_in_intro": null,
+   "shares": {
+    "Introduction": 8.717591787019314,
+    "Background/Motivation": 9.06559944318775,
+    "Other design/technique": 81.20758656690447,
+    "Conclusion": 1.0092222028884636
+   },
+   "fig_mentions": 29,
+   "tab_mentions": 18,
+   "sec_refs": 35,
+   "we_per_1000": 6.8156834005130085,
+   "vague_per_1000": 0.43972150971051666,
+   "passive_per_1000": 2.418468303407842,
+   "first_fig_in_intro": false,
+   "eval_rq": false,
+   "has_ablation": false,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": true
+  },
+  {
+   "id": "osdi22-flinn",
+   "year": 2022,
+   "track": "storage_db",
+   "best": false,
+   "n_sections": 5,
+   "titles": [
+    "1 Introduction",
+    "2 Design and Implementation",
+    "3 Evaluation",
+    "4 Related work",
+    "6 In contrast to all of these prior distribution systems, Owl’s"
+   ],
+   "words_total": 12775,
+   "body_words": 11601,
+   "intro_paras": 7,
+   "intro_words": 1612,
+   "intro_has_contrib_list": true,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": 0.8268645357686454,
+   "shares": {
+    "Introduction": 13.895353848806137,
+    "Implementation": 61.92569606068442,
+    "Evaluation": 17.6795103870356,
+    "Related Work": 4.335833117834669,
+    "Design/Overview": 2.163606585639169
+   },
+   "fig_mentions": 16,
+   "tab_mentions": 12,
+   "sec_refs": 6,
+   "we_per_1000": 4.931506849315069,
+   "vague_per_1000": 1.1741682974559686,
+   "passive_per_1000": 5.009784735812133,
+   "first_fig_in_intro": false,
+   "eval_rq": true,
+   "has_ablation": false,
+   "has_limitations": false,
+   "has_baseline_sota": false,
+   "lines_of_code": false
+  },
+  {
+   "id": "osdi22-lou-demystifying",
+   "year": 2022,
+   "track": "verification_testing_security",
+   "best": false,
+   "n_sections": 4,
+   "titles": [
+    "1 Introduction",
+    "2 Background",
+    "3 Study Methodology",
+    "4 OpTriggerEvent"
+   ],
+   "words_total": 14449,
+   "body_words": 12339,
+   "intro_paras": 3,
+   "intro_words": 1097,
+   "intro_has_contrib_list": true,
+   "intro_bullets": 7,
+   "sysname_first_pos_in_intro": null,
+   "shares": {
+    "Introduction": 8.890509765783289,
+    "Background/Motivation": 4.789691222951617,
+    "Other design/technique": 86.31979901126509
+   },
+   "fig_mentions": 27,
+   "tab_mentions": 15,
+   "sec_refs": 13,
+   "we_per_1000": 8.374281957228874,
+   "vague_per_1000": 0.6920894179527995,
+   "passive_per_1000": 8.166655131843035,
+   "first_fig_in_intro": false,
+   "eval_rq": false,
+   "has_ablation": false,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": false
+  },
+  {
+   "id": "osdi23-saokar",
+   "year": 2023,
+   "track": "distributed_net_cloud",
+   "best": false,
+   "n_sections": 7,
+   "titles": [
+    "1 Introduction",
+    "2 Comparison of Services Mesh Architectures",
+    "3 ServiceRouter Design",
+    "4 Evaluation",
+    "5 Limitations of SRLib and Our Solutions",
+    "6 Related Work",
+    "7 Conclusion"
+   ],
+   "words_total": 13495,
+   "body_words": 11731,
+   "intro_paras": 6,
+   "intro_words": 1434,
+   "intro_has_contrib_list": true,
+   "intro_bullets": 3,
+   "sysname_first_pos_in_intro": 0.12910899653979238,
+   "shares": {
+    "Introduction": 12.224021822521523,
+    "Design/Overview": 42.1873668058989,
+    "Evaluation": 31.38692353593044,
+    "Discussion/Limitations": 7.467394084050806,
+    "Related Work": 4.364504304833347,
+    "Conclusion": 2.369789446764982
+   },
+   "fig_mentions": 49,
+   "tab_mentions": 11,
+   "sec_refs": 13,
+   "we_per_1000": 4.297888106706187,
+   "vague_per_1000": 0.8151167098925528,
+   "passive_per_1000": 6.595035198221564,
+   "first_fig_in_intro": true,
+   "eval_rq": true,
+   "has_ablation": false,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": false
+  },
+  {
+   "id": "osdi23-grubic",
+   "year": 2023,
+   "track": "ml_llm_systems",
+   "best": false,
+   "n_sections": 7,
+   "titles": [
+    "1 Introduction",
+    "2 Overview of Software Deployment at Meta",
+    "3 Deployment Scenarios and Solutions",
+    "4 Case Study of FrontFaaS",
+    "6 Deploy",
+    "7 Related work",
+    "8 Conclusion"
+   ],
+   "words_total": 14527,
+   "body_words": 12977,
+   "intro_paras": 6,
+   "intro_words": 1462,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 3,
+   "sysname_first_pos_in_intro": 0.0779783393501805,
+   "shares": {
+    "Introduction": 11.266086152423519,
+    "Background/Motivation": 10.256607844648224,
+    "Other design/technique": 74.20821453340525,
+    "Related Work": 1.8031902596902212,
+    "Conclusion": 2.465901209832781
+   },
+   "fig_mentions": 33,
+   "tab_mentions": 9,
+   "sec_refs": 24,
+   "we_per_1000": 4.405589591794589,
+   "vague_per_1000": 1.0325600605768568,
+   "passive_per_1000": 8.398155159358437,
+   "first_fig_in_intro": false,
+   "eval_rq": false,
+   "has_ablation": true,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": true
+  },
+  {
+   "id": "osdi23-zhou-zhe",
+   "year": 2023,
+   "track": "os_kernel_virt_hw",
+   "best": false,
+   "n_sections": 7,
+   "titles": [
+    "1 Introduction",
+    "2 Background",
+    "4 Hot Syscall Identifier",
+    "5 BTC Runtime and Translator",
+    "6 Evaluation",
+    "8 Related Work",
+    "9 Conclusion"
+   ],
+   "words_total": 12468,
+   "body_words": 10445,
+   "intro_paras": 4,
+   "intro_words": 1043,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 3,
+   "sysname_first_pos_in_intro": null,
+   "shares": {
+    "Introduction": 9.985639061752034,
+    "Background/Motivation": 20.584011488750598,
+    "Other design/technique": 31.249401627573,
+    "Evaluation": 34.46625179511728,
+    "Related Work": 2.144566778362853,
+    "Conclusion": 1.5701292484442317
+   },
+   "fig_mentions": 29,
+   "tab_mentions": 12,
+   "sec_refs": 19,
+   "we_per_1000": 9.544433750401026,
+   "vague_per_1000": 0.5614372794353545,
+   "passive_per_1000": 13.314084055181263,
+   "first_fig_in_intro": true,
+   "eval_rq": false,
+   "has_ablation": true,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": true
+  },
+  {
+   "id": "osdi23-lu",
+   "year": 2023,
+   "track": "storage_db",
+   "best": false,
+   "n_sections": 7,
+   "titles": [
+    "1 Introduction",
+    "2 Background",
+    "3 CL2",
+    "4 Results",
+    "5 Natural Concurrency Control",
+    "6 Evaluation",
+    "8 Facebook-TAO"
+   ],
+   "words_total": 14961,
+   "body_words": 12526,
+   "intro_paras": 4,
+   "intro_words": 914,
+   "intro_has_contrib_list": true,
+   "intro_bullets": 4,
+   "sysname_first_pos_in_intro": 0.4472436277415531,
+   "shares": {
+    "Introduction": 7.2968226089733355,
+    "Background/Motivation": 3.6324445154079514,
+    "Other design/technique": 73.44722976209485,
+    "Evaluation": 15.62350311352387
+   },
+   "fig_mentions": 44,
+   "tab_mentions": 1,
+   "sec_refs": 17,
+   "we_per_1000": 4.545150725218902,
+   "vague_per_1000": 0.4678831628901811,
+   "passive_per_1000": 7.285609250718535,
+   "first_fig_in_intro": false,
+   "eval_rq": false,
+   "has_ablation": false,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": false
+  },
+  {
+   "id": "osdi23-albab",
+   "year": 2023,
+   "track": "verification_testing_security",
+   "best": false,
+   "n_sections": 7,
+   "titles": [
+    "1 Introduction",
+    "2 Background and Related Work",
+    "3 K9db Overview",
+    "4 Modeling Data Ownership and Sharing",
+    "7 CREATE TABLE taggings (",
+    "8 CREATE TABLE share (",
+    "9 Conclusion"
+   ],
+   "words_total": 14340,
+   "body_words": 11880,
+   "intro_paras": 3,
+   "intro_words": 921,
+   "intro_has_contrib_list": true,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": 0.23007732365472622,
+   "shares": {
+    "Introduction": 7.752525252525253,
+    "Related Work": 8.215488215488216,
+    "Design/Overview": 3.9983164983164983,
+    "Other design/technique": 78.6952861952862,
+    "Conclusion": 1.3383838383838385
+   },
+   "fig_mentions": 40,
+   "tab_mentions": 0,
+   "sec_refs": 26,
+   "we_per_1000": 3.6262203626220364,
+   "vague_per_1000": 0.0697350069735007,
+   "passive_per_1000": 3.8354253835425385,
+   "first_fig_in_intro": false,
+   "eval_rq": false,
+   "has_ablation": false,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": true
+  },
+  {
+   "id": "osdi24-yu",
+   "year": 2024,
+   "track": "distributed_net_cloud",
+   "best": false,
+   "n_sections": 8,
+   "titles": [
+    "1 Introduction",
+    "2 Background and Motivation",
+    "3 Gateway Marking",
+    "4 Optimistic Gateway Marking (OGM)",
+    "5 Beaver’s Partial Snapshot Protocol",
+    "6 Implementation",
+    "7 Evaluation",
+    "10 Figure 13: Measurement of the minimum time window for a"
+   ],
+   "words_total": 13689,
+   "body_words": 11453,
+   "intro_paras": 4,
+   "intro_words": 1110,
+   "intro_has_contrib_list": true,
+   "intro_bullets": 3,
+   "sysname_first_pos_in_intro": 0.4666576673866091,
+   "shares": {
+    "Introduction": 9.691783812101633,
+    "Background/Motivation": 16.711778573299572,
+    "Other design/technique": 63.09263948310486,
+    "Implementation": 2.2701475595913734,
+    "Evaluation": 8.233650571902558
+   },
+   "fig_mentions": 60,
+   "tab_mentions": 5,
+   "sec_refs": 17,
+   "we_per_1000": 5.113594857184601,
+   "vague_per_1000": 0.4383081306158229,
+   "passive_per_1000": 2.4837460734896633,
+   "first_fig_in_intro": true,
+   "eval_rq": true,
+   "has_ablation": false,
+   "has_limitations": false,
+   "has_baseline_sota": true,
+   "lines_of_code": true
+  },
+  {
+   "id": "osdi24-liu",
+   "year": 2024,
+   "track": "ml_llm_systems",
+   "best": false,
+   "n_sections": 7,
+   "titles": [
+    "1 Introduction",
+    "2 Understanding Application Decision Process",
+    "3 Design of ChameleonAPI",
+    "5 Evaluation",
+    "6 Related Work",
+    "7 Conclusion",
+    "8 Due to space constraints, we discuss related papers that have"
+   ],
+   "words_total": 15914,
+   "body_words": 11062,
+   "intro_paras": 5,
+   "intro_words": 1373,
+   "intro_has_contrib_list": true,
+   "intro_bullets": 2,
+   "sysname_first_pos_in_intro": 0.8428714301589065,
+   "shares": {
+    "Introduction": 12.41186042306997,
+    "Other design/technique": 20.54782137045742,
+    "Design/Overview": 39.58596998734406,
+    "Evaluation": 23.042849394322907,
+    "Related Work": 3.5617429036340624,
+    "Conclusion": 0.8497559211715784
+   },
+   "fig_mentions": 54,
+   "tab_mentions": 18,
+   "sec_refs": 36,
+   "we_per_1000": 5.592560010054041,
+   "vague_per_1000": 0.5027020233756441,
+   "passive_per_1000": 5.592560010054041,
+   "first_fig_in_intro": true,
+   "eval_rq": true,
+   "has_ablation": true,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": false
+  },
+  {
+   "id": "osdi24-xiang",
+   "year": 2024,
+   "track": "os_kernel_virt_hw",
+   "best": false,
+   "n_sections": 5,
+   "titles": [
+    "1 Introduction",
+    "2 Motivation and Related Work",
+    "3 N OMAD Design and Implementation",
+    "6 Change PTE mapping",
+    "7 Acknowledgments"
+   ],
+   "words_total": 14482,
+   "body_words": 11605,
+   "intro_paras": 4,
+   "intro_words": 1203,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": null,
+   "shares": {
+    "Introduction": 10.36622145626885,
+    "Related Work": 22.274881516587676,
+    "Implementation": 2.8091339939681172,
+    "Other design/technique": 64.54976303317535
+   },
+   "fig_mentions": 35,
+   "tab_mentions": 13,
+   "sec_refs": 5,
+   "we_per_1000": 4.350227869078856,
+   "vague_per_1000": 0.8286148322054965,
+   "passive_per_1000": 6.283662477558348,
+   "first_fig_in_intro": true,
+   "eval_rq": false,
+   "has_ablation": true,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": false
+  },
+  {
+   "id": "osdi24-shu",
+   "year": 2024,
+   "track": "storage_db",
+   "best": false,
+   "n_sections": 8,
+   "titles": [
+    "1 Introduction",
+    "2 Background",
+    "3 Key Observations and Implications",
+    "4 BurstCBS Overview",
+    "5 BurstCBS Design",
+    "6 Evaluation",
+    "8 Base-level VM I/O depth",
+    "10 All VMs"
+   ],
+   "words_total": 12413,
+   "body_words": 10263,
+   "intro_paras": 4,
+   "intro_words": 1116,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": null,
+   "shares": {
+    "Introduction": 10.874013446360713,
+    "Background/Motivation": 21.631102016954106,
+    "Design/Overview": 38.117509500146156,
+    "Evaluation": 1.4615609470914936,
+    "Other design/technique": 27.91581408944753
+   },
+   "fig_mentions": 67,
+   "tab_mentions": 6,
+   "sec_refs": 16,
+   "we_per_1000": 11.922983968420205,
+   "vague_per_1000": 1.5306533472971884,
+   "passive_per_1000": 4.914202851848868,
+   "first_fig_in_intro": true,
+   "eval_rq": false,
+   "has_ablation": false,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": false
+  },
+  {
+   "id": "osdi25-chai-xiaohu",
+   "year": 2025,
+   "track": "distributed_net_cloud",
+   "best": false,
+   "n_sections": 10,
+   "titles": [
+    "1 Introduction",
+    "2 Characterizing Cold Start in Production",
+    "3 AFaaS Overview",
+    "4 Detailed Design",
+    "5 Implementation",
+    "6 Evaluation",
+    "7 Discussion",
+    "8 Lessons Learned and Experiences",
+    "9 Related Work",
+    "10 Conclusion"
+   ],
+   "words_total": 14152,
+   "body_words": 10164,
+   "intro_paras": 6,
+   "intro_words": 1211,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": null,
+   "shares": {
+    "Introduction": 11.914600550964188,
+    "Other design/technique": 28.522235340417158,
+    "Design/Overview": 19.185360094451003,
+    "Implementation": 2.853207398661944,
+    "Evaluation": 19.765840220385677,
+    "Discussion/Limitations": 11.835891381345927,
+    "Related Work": 3.7288469106650926,
+    "Conclusion": 2.1940181031090122
+   },
+   "fig_mentions": 47,
+   "tab_mentions": 6,
+   "sec_refs": 30,
+   "we_per_1000": 4.098360655737705,
+   "vague_per_1000": 0.847936687394008,
+   "passive_per_1000": 6.430186546071226,
+   "first_fig_in_intro": true,
+   "eval_rq": true,
+   "has_ablation": true,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": false
+  },
+  {
+   "id": "osdi25-jiang",
+   "year": 2025,
+   "track": "ml_llm_systems",
+   "best": false,
+   "n_sections": 8,
+   "titles": [
+    "1 Introduction",
+    "2 Silent Errors in DL Training",
+    "3 System Design",
+    "4 Implementation",
+    "5 Evaluation",
+    "6 Trace Size (Normalized)",
+    "7 Related Work",
+    "8 Conclusion"
+   ],
+   "words_total": 14018,
+   "body_words": 12037,
+   "intro_paras": 4,
+   "intro_words": 1498,
+   "intro_has_contrib_list": true,
+   "intro_bullets": 8,
+   "sysname_first_pos_in_intro": null,
+   "shares": {
+    "Introduction": 12.444961369111905,
+    "Other design/technique": 19.606214172966688,
+    "Design/Overview": 28.420702832931795,
+    "Implementation": 9.811414804353245,
+    "Evaluation": 23.394533521641605,
+    "Related Work": 4.536013956966022,
+    "Conclusion": 1.7861593420287447
+   },
+   "fig_mentions": 28,
+   "tab_mentions": 7,
+   "sec_refs": 14,
+   "we_per_1000": 7.0623484091881865,
+   "vague_per_1000": 0.5706948209445,
+   "passive_per_1000": 7.561706377514624,
+   "first_fig_in_intro": true,
+   "eval_rq": false,
+   "has_ablation": false,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": false
+  },
+  {
+   "id": "osdi25-pismenny",
+   "year": 2025,
+   "track": "os_kernel_virt_hw",
+   "best": false,
+   "n_sections": 7,
+   "titles": [
+    "1 Introduction",
+    "2 The NIC-CPU Interface Today",
+    "3 Motivation",
+    "4 RxBisect",
+    "5 Prototype",
+    "6 Evaluation",
+    "8 Varying Bx ring size We evaluate the sensitivity of the I/O"
+   ],
+   "words_total": 14221,
+   "body_words": 11647,
+   "intro_paras": 4,
+   "intro_words": 1222,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": null,
+   "shares": {
+    "Introduction": 10.491972181677685,
+    "Other design/technique": 34.42088091353997,
+    "Background/Motivation": 15.99553533098652,
+    "Implementation": 8.877822615265734,
+    "Evaluation": 30.213788958530092
+   },
+   "fig_mentions": 52,
+   "tab_mentions": 6,
+   "sec_refs": 37,
+   "we_per_1000": 5.20357218198439,
+   "vague_per_1000": 0.14063708599957808,
+   "passive_per_1000": 5.90675761198228,
+   "first_fig_in_intro": false,
+   "eval_rq": false,
+   "has_ablation": true,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": false
+  },
+  {
+   "id": "osdi25-huang-yibo",
+   "year": 2025,
+   "track": "storage_db",
+   "best": false,
+   "n_sections": 7,
+   "titles": [
+    "1 Introduction",
+    "2 CXL Pod Background and Challenges",
+    "3 Tigon Design and Implementation",
+    "4 B,2",
+    "5 Related Work",
+    "6 Conclusion",
+    "7 Acknowledgment"
+   ],
+   "words_total": 15880,
+   "body_words": 12016,
+   "intro_paras": 5,
+   "intro_words": 1680,
+   "intro_has_contrib_list": true,
+   "intro_bullets": 4,
+   "sysname_first_pos_in_intro": 0.3321247280638144,
+   "shares": {
+    "Introduction": 13.981358189081226,
+    "Background/Motivation": 7.082223701731025,
+    "Implementation": 2.5798934753661786,
+    "Other design/technique": 72.32856191744341,
+    "Related Work": 3.3288948069241013,
+    "Conclusion": 0.6990679094540613
+   },
+   "fig_mentions": 24,
+   "tab_mentions": 2,
+   "sec_refs": 27,
+   "we_per_1000": 5.541561712846348,
+   "vague_per_1000": 0.818639798488665,
+   "passive_per_1000": 4.974811083123425,
+   "first_fig_in_intro": true,
+   "eval_rq": false,
+   "has_ablation": false,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": true
+  },
+  {
+   "id": "osdi26-chai",
+   "year": 2026,
+   "track": "distributed_net_cloud",
+   "best": false,
+   "n_sections": 7,
+   "titles": [
+    "1 Introduction",
+    "3 Slot Idle",
+    "5 Implementation",
+    "6 Total CU (M)",
+    "7 Failure Analysis",
+    "8 Related Work",
+    "9 Conclusion"
+   ],
+   "words_total": 15508,
+   "body_words": 10564,
+   "intro_paras": 19,
+   "intro_words": 3461,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 2,
+   "sysname_first_pos_in_intro": null,
+   "shares": {
+    "Introduction": 32.76221128360469,
+    "Other design/technique": 45.87277546383945,
+    "Implementation": 16.64142370314275,
+    "Related Work": 3.4078000757288907,
+    "Conclusion": 1.3157894736842106
+   },
+   "fig_mentions": 57,
+   "tab_mentions": 15,
+   "sec_refs": 10,
+   "we_per_1000": 2.708279597627031,
+   "vague_per_1000": 1.0317255610007738,
+   "passive_per_1000": 5.158627805003869,
+   "first_fig_in_intro": true,
+   "eval_rq": false,
+   "has_ablation": true,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": false
+  },
+  {
+   "id": "osdi26-zhou-yang",
+   "year": 2026,
+   "track": "ml_llm_systems",
+   "best": false,
+   "n_sections": 8,
+   "titles": [
+    "1 Introduction",
+    "2 Background and Motivation",
+    "4 Reduce/Copy",
+    "5 Implementation",
+    "6 Evaluation",
+    "7 Discussion",
+    "8 Other Related Work",
+    "9 Conclusion"
+   ],
+   "words_total": 17612,
+   "body_words": 11631,
+   "intro_paras": 4,
+   "intro_words": 1110,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": 0.44982243851111403,
+   "shares": {
+    "Introduction": 9.543461439257158,
+    "Background/Motivation": 2.5707161894935946,
+    "Other design/technique": 50.184850829679306,
+    "Implementation": 2.6137047545352936,
+    "Evaluation": 27.615854182787377,
+    "Discussion/Limitations": 3.8345800017195426,
+    "Related Work": 2.2526008081850226,
+    "Conclusion": 1.384231794342705
+   },
+   "fig_mentions": 58,
+   "tab_mentions": 10,
+   "sec_refs": 38,
+   "we_per_1000": 5.961844197138315,
+   "vague_per_1000": 0.28389734272087214,
+   "passive_per_1000": 2.214399273222803,
+   "first_fig_in_intro": false,
+   "eval_rq": true,
+   "has_ablation": false,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": true
+  },
+  {
+   "id": "osdi26-srivatsan",
+   "year": 2026,
+   "track": "os_kernel_virt_hw",
+   "best": false,
+   "n_sections": 9,
+   "titles": [
+    "1 Introduction",
+    "2 Motivation",
+    "3 Developer Experience",
+    "4 Design",
+    "5 Implementation",
+    "6 Evaluation",
+    "7 Related Work",
+    "9 Future Work",
+    "10 Limitations"
+   ],
+   "words_total": 12577,
+   "body_words": 10668,
+   "intro_paras": 4,
+   "intro_words": 1254,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": null,
+   "shares": {
+    "Introduction": 11.754780652418448,
+    "Background/Motivation": 10.067491563554556,
+    "Other design/technique": 16.572928383952007,
+    "Design/Overview": 13.08586426696663,
+    "Implementation": 6.327334083239595,
+    "Evaluation": 30.1931008623922,
+    "Related Work": 5.989876265466816,
+    "Discussion/Limitations": 6.008623922009749
+   },
+   "fig_mentions": 15,
+   "tab_mentions": 11,
+   "sec_refs": 15,
+   "we_per_1000": 8.666613659855292,
+   "vague_per_1000": 0.3975510853144629,
+   "passive_per_1000": 6.201796930905622,
+   "first_fig_in_intro": false,
+   "eval_rq": false,
+   "has_ablation": true,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": false
+  },
+  {
+   "id": "osdi26-ni",
+   "year": 2026,
+   "track": "storage_db",
+   "best": false,
+   "n_sections": 7,
+   "titles": [
+    "1 Introduction",
+    "2 Background",
+    "3 Design",
+    "4 Evaluation",
+    "5 Related Work",
+    "6 Conclusion",
+    "7 Acknowledgements"
+   ],
+   "words_total": 12374,
+   "body_words": 10552,
+   "intro_paras": 3,
+   "intro_words": 778,
+   "intro_has_contrib_list": true,
+   "intro_bullets": 4,
+   "sysname_first_pos_in_intro": null,
+   "shares": {
+    "Introduction": 7.373009855951478,
+    "Background/Motivation": 13.229719484457922,
+    "Design/Overview": 48.73957543593632,
+    "Evaluation": 23.673237300985594,
+    "Related Work": 5.96095526914329,
+    "Conclusion": 0.48332069749810463,
+    "Other design/technique": 0.5401819560272934
+   },
+   "fig_mentions": 31,
+   "tab_mentions": 7,
+   "sec_refs": 43,
+   "we_per_1000": 11.071601745595604,
+   "vague_per_1000": 0.8081461128171974,
+   "passive_per_1000": 4.525618231776305,
+   "first_fig_in_intro": true,
+   "eval_rq": true,
+   "has_ablation": true,
+   "has_limitations": false,
+   "has_baseline_sota": true,
+   "lines_of_code": false
+  },
+  {
+   "id": "osdi26-cheng",
+   "year": 2026,
+   "track": "os_kernel_virt_hw",
+   "best": false,
+   "n_sections": 8,
+   "titles": [
+    "1 Introduction",
+    "2 Background",
+    "3 SM-Level Graph Representation",
+    "4 The MPK Compiler",
+    "5 In-Kernel Parallel Runtime",
+    "6 Evaluation",
+    "8 GPUs",
+    "9 Conclusion"
+   ],
+   "words_total": 12916,
+   "body_words": 10400,
+   "intro_paras": 4,
+   "intro_words": 1086,
+   "intro_has_contrib_list": false,
+   "intro_bullets": 0,
+   "sysname_first_pos_in_intro": 0.39620950185683185,
+   "shares": {
+    "Introduction": 10.442307692307692,
+    "Background/Motivation": 10.557692307692308,
+    "Other design/technique": 59.00961538461539,
+    "Evaluation": 18.298076923076923,
+    "Conclusion": 1.6923076923076923
+   },
+   "fig_mentions": 50,
+   "tab_mentions": 6,
+   "sec_refs": 29,
+   "we_per_1000": 1.7033137194177763,
+   "vague_per_1000": 0.774233508826262,
+   "passive_per_1000": 4.567977702074946,
+   "first_fig_in_intro": true,
+   "eval_rq": false,
+   "has_ablation": true,
+   "has_limitations": true,
+   "has_baseline_sota": true,
+   "lines_of_code": true
+  }
+ ]
+}

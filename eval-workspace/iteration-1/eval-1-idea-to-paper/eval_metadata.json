@@ -1,0 +1,15 @@
+{
+ "eval_id": 1,
+ "eval_name": "eval-1-idea-to-paper",
+ "prompt": "I have a systems idea and want to turn it into an OSDI paper. Idea: LLM serving engines keep per-request KV caches in GPU HBM, so long-context requests with shared prefixes constantly evict each other. I prototyped a tiered KV store (HBM -> CPU DRAM -> NVMe) with a scheduler that is aware of cache-load latency and of concurrent requests waiting on the same context. Rough numbers on a single 8xH100 node with vLLM as base: 2.1x higher goodput at a 2s TTFT SLO on a long-document QA trace, 3.4x lower p99 TTFT, about 4k lines of Python/C++. I have no ablations yet. Please produce the paper blueprint (tension, strawmen, insights, challenges->mechanisms), a title, a full abstract, a full introduction, and an evaluation plan with research questions.",
+ "assertions": [
+  "Title has Name: subtitle form and at most 15 words",
+  "Abstract is 150-230 words, contains a problem pivot and the supplied numbers (2.1x goodput, 3.4x p99 TTFT)",
+  "States an explicit two-axis tension",
+  "Rejects at least two strawmen on mechanistic grounds (not as a chronology)",
+  "Names 1-3 key insights or abstractions",
+  "Introduction has 4-7 substantive paragraphs and ends with an explicit contributions list",
+  "Evaluation plan has numbered RQs, baselines, workloads, metrics, and explicitly flags the missing ablations without fabricating numbers",
+  "Clean prose: intensifiers at most 1.5 per 1000 words and no diary-style narration"
+ ]
+}

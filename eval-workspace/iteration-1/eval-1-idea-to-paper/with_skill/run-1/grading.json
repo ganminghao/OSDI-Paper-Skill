@@ -1,0 +1,59 @@
+{
+ "expectations": [
+  {
+   "text": "Title has Name: subtitle form and at most 15 words",
+   "passed": true,
+   "evidence": "title candidate: Cairn: Load-Aware Scheduling over a Tiered KV Store for Long-Context LLM Serving"
+  },
+  {
+   "text": "Abstract is 150-230 words, contains a problem pivot and the supplied numbers (2.1x goodput, 3.4x p99 TTFT)",
+   "passed": true,
+   "evidence": "193 words; has2.1=True; has3.4=True; pivot=True"
+  },
+  {
+   "text": "States an explicit two-axis tension",
+   "passed": true,
+   "evidence": "'tension' count=2"
+  },
+  {
+   "text": "Rejects at least two strawmen on mechanistic grounds (not as a chronology)",
+   "passed": true,
+   "evidence": "'strawman' count=3; rejection words=12; diary=False"
+  },
+  {
+   "text": "Names 1-3 key insights or abstractions",
+   "passed": true,
+   "evidence": "'insight' count=15; named-pattern hits=0"
+  },
+  {
+   "text": "Introduction has 4-7 substantive paragraphs and ends with an explicit contributions list",
+   "passed": true,
+   "evidence": "7 substantive paragraphs; contributions mentioned=True"
+  },
+  {
+   "text": "Evaluation plan has numbered RQs, baselines, workloads, metrics, and explicitly flags the missing ablations without fabricating numbers",
+   "passed": true,
+   "evidence": "RQs=8; baseline=True; flagged_missing=True"
+  },
+  {
+   "text": "Clean prose: intensifiers at most 1.5 per 1000 words and no diary-style narration",
+   "passed": true,
+   "evidence": "intensifiers/1000w=0.00 over 3846 words; diary hits=0"
+  }
+ ],
+ "summary": {
+  "passed": 8,
+  "failed": 0,
+  "total": 8,
+  "pass_rate": 1.0
+ },
+ "execution_metrics": {
+  "output_chars": 26819,
+  "output_words": 4306,
+  "total_tool_calls": 0,
+  "errors_encountered": 0
+ },
+ "timing": {
+  "total_duration_seconds": 265.3
+ }
+}

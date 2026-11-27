@@ -1,0 +1,23 @@
+{
+  "skill_name": "osdi-paper-writer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have a systems idea and want to turn it into an OSDI paper. Idea: LLM serving engines keep per-request KV caches in GPU HBM, so long-context requests with shared prefixes constantly evict each other. I prototyped a tiered KV store (HBM -> CPU DRAM -> NVMe) with a scheduler that is aware of cache-load latency and of concurrent requests waiting on the same context. Rough numbers on a single 8xH100 node with vLLM as base: 2.1x higher goodput at a 2s TTFT SLO on a long-document QA trace, 3.4x lower p99 TTFT, about 4k lines of Python/C++. I have no ablations yet. Please produce the paper blueprint (tension, strawmen, insights, challenges->mechanisms), a title, a full abstract, a full introduction, and an evaluation plan with research questions.",
+      "expected_output": "A blueprint with an explicit tension, measured motivation hook, strawmen that are rejected on analysis, 1-3 named insights, challenge->mechanism table; a 'Name: subtitle' title; a 150-230 word abstract with problem pivot and numbers; a 4-6 paragraph introduction ending in contributions; an evaluation plan with RQs, baselines, workloads, metrics and ablations; flags the missing ablations and states assumptions instead of inventing results.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Here is my rough draft of the abstract and intro for a distributed storage paper. Please diagnose why it would not pass an OSDI PC and rewrite the abstract, introduction and a Background+Motivation section. Draft: 'Distributed storage is very important in modern cloud. In this paper we propose a novel erasure-coded storage system called ECStore. We first tried replication but it used too much space, then we tried Reed-Solomon but repair was slow, so we designed a new code. Our system is highly scalable and significantly faster than existing systems. We implemented it in Go and tested it on 20 machines. Section 2 is background, Section 3 is design, Section 4 is evaluation.' Facts you may use: repair traffic of RS(10,4) in our trace is 10x the lost data; ECStore cuts repair bandwidth by 62% with 1.18x storage overhead (vs 1.4x for RS(10,4)) and keeps degraded-read p99 within 8% of RS; 20 nodes, 25 GbE, HDD and NVMe tiers; 11k lines of Go.",
+      "expected_output": "A diagnosis naming the specific weaknesses (diary-style strawmen, intensifiers, unquantified claims, missing tension/insight/contributions, roadmap instead of results); a rewrite using only the supplied facts (no invented numbers), with an abstract of 150-230 words containing the supplied numbers, an introduction that frames the storage-overhead vs repair-cost tension and rejects replication/RS on analysis, names the key insight, lists contributions; a Background+Motivation section whose motivation is the repair-traffic measurement and which ends with design challenges.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I'm building a verifier for eBPF-style in-kernel extensions that proves memory safety and termination without the kernel's current conservative checker rejecting valid programs. My notes: the kernel verifier rejects ~15% of real programs we collected (false rejects) because it explores paths exhaustively and loses precision on loops/pointer arithmetic; our approach uses user-space synthesized proofs (certificates) of loop invariants checked by a small kernel-side checker (1.2k LoC), so the TCB shrinks. Early result: accepts 97% of 600 real programs, check time median 0.4 ms. Help me architect the strawman analysis, section 3 overview, a challenge-driven section 4 design outline, and an evaluation plan. Do not write the full paper.",
+      "expected_output": "Strawman analysis (more kernel-side precision, bounded loops/annotations, full user-space verification without checking) rejected on analysis; a Section 3 overview with system model, threat model/TCB, end-to-end walkthrough of one program; a challenge-driven Section 4 outline with challenge->strawman->mechanism->corner cases; an evaluation plan with RQs, baselines (existing verifier, prior verified/PCC approaches), real-program corpus, soundness validation, check-time/overhead, bug-finding or fuzzing for the checker; calls out the assumptions and what must be proved vs tested.",
+      "files": []
+    }
+  ]
+}

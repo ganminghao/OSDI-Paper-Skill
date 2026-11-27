@@ -1,0 +1,15 @@
+{
+ "eval_id": 2,
+ "eval_name": "eval-2-draft-to-osdi",
+ "prompt": "Here is my rough draft of the abstract and intro for a distributed storage paper. Please diagnose why it would not pass an OSDI PC and rewrite the abstract, introduction and a Background+Motivation section. Draft: 'Distributed storage is very important in modern cloud. In this paper we propose a novel erasure-coded storage system called ECStore. We first tried replication but it used too much space, then we tried Reed-Solomon but repair was slow, so we designed a new code. Our system is highly scalable and significantly faster than existing systems. We implemented it in Go and tested it on 20 machines. Section 2 is background, Section 3 is design, Section 4 is evaluation.' Facts you may use: repair traffic of RS(10,4) in our trace is 10x the lost data; ECStore cuts repair bandwidth by 62% with 1.18x storage overhead (vs 1.4x for RS(10,4)) and keeps degraded-read p99 within 8% of RS; 20 nodes, 25 GbE, HDD and NVMe tiers; 11k lines of Go.",
+ "assertions": [
+  "Gives an explicit diagnosis naming at least 4 concrete flaws of the input draft",
+  "Rewritten title has Name: subtitle form",
+  "Rewritten abstract is 150-230 words and uses only supplied numbers (no invented results)",
+  "States the storage-overhead vs repair-bandwidth tension and rejects replication and Reed-Solomon analytically",
+  "Names a key insight and gives 3-4 testable contributions in the introduction",
+  "Background+Motivation is built around the 10x repair-traffic measurement and ends with numbered design challenges or goals",
+  "Uses section/figure cross-references",
+  "Clean prose: intensifiers at most 1.5 per 1000 words, no diary narration, no unquantified comparative claims"
+ ]
+}

@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+corpus/pdfs/
+corpus/raw_html/
+corpus/fetch_log.txt
+corpus/reports/

@@ -1,0 +1,59 @@
+{
+ "expectations": [
+  {
+   "text": "Gives an explicit diagnosis naming at least 4 concrete flaws of the input draft",
+   "passed": true,
+   "evidence": "38 list/table lines before the rewrite"
+  },
+  {
+   "text": "Rewritten title has Name: subtitle form",
+   "passed": true,
+   "evidence": "title candidate: ECStore: diagnosis and OSDI rewrite"
+  },
+  {
+   "text": "Rewritten abstract is 150-230 words and uses only supplied numbers (no invented results)",
+   "passed": true,
+   "evidence": "173 words; numbers not in supplied facts: []"
+  },
+  {
+   "text": "States the storage-overhead vs repair-bandwidth tension and rejects replication and Reed-Solomon analytically",
+   "passed": true,
+   "evidence": "intro mentions repair/overhead/replication/RS=True"
+  },
+  {
+   "text": "Names a key insight and gives 3-4 testable contributions in the introduction",
+   "passed": true,
+   "evidence": "'insight' in intro=True; contribution bullets=4"
+  },
+  {
+   "text": "Background+Motivation is built around the 10x repair-traffic measurement and ends with numbered design challenges or goals",
+   "passed": true,
+   "evidence": "motivation section found=True; mentions 10x=True; challenge markers=4"
+  },
+  {
+   "text": "Uses section/figure cross-references",
+   "passed": true,
+   "evidence": "39 cross-references"
+  },
+  {
+   "text": "Clean prose: intensifiers at most 1.5 per 1000 words, no diary narration, no unquantified comparative claims",
+   "passed": true,
+   "evidence": "intensifiers/1000w=0.00; diary hits=0; unquantified comparatives=0"
+  }
+ ],
+ "summary": {
+  "passed": 8,
+  "failed": 0,
+  "total": 8,
+  "pass_rate": 1.0
+ },
+ "execution_metrics": {
+  "output_chars": 21337,
+  "output_words": 3456,
+  "total_tool_calls": 0,
+  "errors_encountered": 0
+ },
+ "timing": {
+  "total_duration_seconds": 210.3
+ }
+}
