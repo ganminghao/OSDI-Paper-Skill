@@ -176,6 +176,22 @@ def main():
     diary = re.findall(r"\b(we (first|then|next|also) (tried|attempted)|initially,? we|at first we)\b", text, re.I)
     if diary: flag("info", "Diary-style narration ('we first tried...') detected; present the strawman as an analysis of why a design fails, not a chronology.")
 
+    # sentence-to-sentence cohesion (see references/paragraph-flow-and-cohesion.md)
+    crutch_pat = r"\b(what['\u2019]s more|first and foremost|needless to say|it is worth noting|it should be noted that|it is important to note that)\b|(?:^|(?<=[.!?]\s))Besides,"
+    crutch = [m.group(0).strip() for m in re.finditer(crutch_pat, text, re.I | re.M)]
+    glue = re.findall(r"(?:^|(?<=[.!?]\s)|\n)(Moreover|Furthermore|Additionally|In addition),", text)
+    glue_rate = 1000.0 * len(glue) / max(1, words)
+    stats["crutch_transitions"] = len(crutch)
+    stats["additive_glue_per_1000w"] = round(glue_rate, 2)
+    if crutch:
+        flag("warn", f"Filler transitions {sorted(set(c.lower() for c in crutch))[:4]}: absent or very rare in OSDI papers. Delete, or open with the real relation (This mismatch..., To avoid X, However, Hence).")
+    if glue_rate > 3.0 and words > 400:
+        flag("warn", f"Additive glue (Moreover/Furthermore/Additionally/In addition) at {glue_rate:.1f} per 1000 words; OSDI papers use them about 1-3 times per paper. Replace with Given->New relay or the true logical connector.")
+    labels = re.findall(r"(?:^|\n)\s*((?:In this (?:section|subsection|paper),? we (?:will )?(?:discuss|describe|introduce|present|detail|explain)|Next,? we (?:will )?(?:discuss|describe|introduce|present|explain)|Now,? we (?:discuss|describe|turn to))[^.\n]{0,60})", text, re.I)
+    stats["topic_label_openers"] = len(labels)
+    if labels:
+        flag("warn", f"{len(labels)} paragraph(s) open with a topic label ('{labels[0][:60]}...'). Open with the claim instead (see paragraph-flow-and-cohesion.md).")
+
     order = {"high": 0, "warn": 1, "info": 2}
     issues.sort(key=lambda i: order[i["severity"]])
     report = {"file": path, "stats": stats, "issues": issues, "norms": NORMS}

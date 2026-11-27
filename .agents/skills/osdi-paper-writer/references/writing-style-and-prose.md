@@ -29,6 +29,7 @@ Every paragraph does one job. Structure: **claim → mechanism or evidence → i
 - The **first sentence is a falsifiable claim or takeaway**, not a topic label: "Tail latency is dominated by head-of-line blocking in the softirq path" rather than "We now discuss tail latency".
 - The middle supplies the mechanism or the number and where it comes from (Figure/§).
 - The last sentence says what follows from it for the design or the next paragraph.
+For how sentences inside the paragraph connect (Given → New relay, constant subject, colon/semicolon unpacking, which connector to use) and six sentence-by-sentence paragraph templates, read `paragraph-flow-and-cohesion.md`. In the corpus, `This/These/Such + noun` and `To + verb` openers carry most links; `Moreover/Furthermore/It is worth noting/First and foremost` are rare or absent.
 **Skim test:** read only the first sentences of every paragraph in §1–§2. They should read as the argument of the paper. Reviewers do exactly this under load.
 Length: aim for 100–180 words per paragraph; over ~220 words, split. A paragraph that makes two claims is two paragraphs.
 

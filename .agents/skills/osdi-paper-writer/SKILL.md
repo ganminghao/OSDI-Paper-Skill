@@ -34,14 +34,14 @@ Work through these in order, producing each artifact. Use `assets/osdi-paper-out
 4. **Insight(s) and names.** One to three; one-sentence form; each named. Validate or say how to validate.
 5. **Challenge → mechanism map.** The challenges the insight creates; one mechanism each; fast/slow path, failure handling, assumptions, scope.
 6. **Evaluation matrix.** RQs, claims, baselines (strongest + state of practice + "minus the idea"), workloads, metrics, ablation per insight, scale/sensitivity/failure, overhead, one regime where it loses. Flag missing experiments.
-7. **Draft in this order:** title, abstract, introduction, then (if asked) §2 motivation, §3 overview, design outline, evaluation section. Follow `references/section-by-section-blueprint.md`.
+7. **Draft in this order:** title, abstract, introduction, then (if asked) §2 motivation, §3 overview, design outline, evaluation section. Follow `references/section-by-section-blueprint.md`, and build each paragraph with the sentence templates in `references/paragraph-flow-and-cohesion.md`.
 8. **Self-check** with `scripts/lint_osdi_draft.py` on what you wrote (save to a file first), and fix findings.
 Give the user a short "what to do next" list ranked by reviewer risk.
 
 ## Mode B: draft → OSDI rewrite
 1. Save or locate the draft text and run `python3 scripts/lint_osdi_draft.py DRAFT --json` (works on `.md`, `.tex`, `.txt`). Treat output as pointers, not a verdict.
 2. **Diagnose before rewriting.** Name concrete defects in a short ranked list: missing tension; insight buried or absent; strawmen told as a diary; adjectives instead of numbers; unquantified comparatives; intro that is a roadmap; motivation that is background; design as a feature list; evaluation without questions, baselines, ablation or overhead; no limitations.
-3. **Rewrite** using claim-led paragraphs (`references/writing-style-and-prose.md`): abstract in five moves, intro choreography, motivation built on the user's own measurement, challenge-driven design outline. Use only the facts supplied; mark gaps with TODO tags.
+3. **Rewrite** using claim-led paragraphs (`references/writing-style-and-prose.md`) whose sentences relay into each other (`references/paragraph-flow-and-cohesion.md`): abstract in five moves, intro choreography, motivation built on the user's own measurement, challenge-driven design outline. Use only the facts supplied; mark gaps with TODO tags.
 4. Return: diagnosis, rewritten sections, a short change log mapping each major change to the corpus-backed reason, and the open questions.
 
 ## Mode C: red-team and polish
@@ -59,6 +59,7 @@ Give the user a short "what to do next" list ranked by reviewer risk.
 - **State scope and limits yourself.** Specific, bounded limitations read as maturity; hidden ones read as reviewer ammunition. Turn restrictions into principles where honest.
 - **Numbers carry the argument.** Give ranges, baselines and conditions; define metrics; no intensifiers.
 - **Dense cross-reference.** Forward pointers in the intro and `§` references everywhere let skimming reviewers reach evidence.
+- **Chain sentences by content, not by glue.** End a sentence on the new idea and open the next with `This mismatch...` or `To avoid such stalls...`; use However/Hence/For example only for a real contrast, consequence or instance. In 64 OSDI full texts, This/These/Such and To+verb openers are about 8x more common than Moreover+Furthermore combined, and "First and foremost" never appears.
 - **Stay in the user's voice and facts.** The aim is clarity and argument, not ornament.
 
 ## Resource map (progressive disclosure)
@@ -66,6 +67,7 @@ Read only what the current task needs.
 - `references/idea-development-playbook.md` — the mismatch→tension→hook→strawman→insight→mechanism engine; how to turn engineering into an insight; archetypes; diagnostic questions. **Read for Mode A, or whenever the idea feels weak.**
 - `references/section-by-section-blueprint.md` — measured norms and paragraph-level blueprint for title, abstract, §1–§8, figures; pre-submission audit. **Read before drafting or rewriting any section.**
 - `references/writing-style-and-prose.md` — paragraph geometry, precision rules, number handling, figure/caption style, six before/after rewrites, PC red-team checklist. **Read for polish and Mode C.**
+- `references/paragraph-flow-and-cohesion.md` — how sentences connect inside a paragraph: measured transition usage, four cohesion laws (Given → New relay, constant subject, colon/semicolon unpacking, right connector), six sentence-by-sentence paragraph templates (wall, strawman, insight, mechanism, corner case, figure reading), annotated real examples, banned crutches, repair checklist. **Read when drafting or rewriting any paragraph, and when prose feels choppy.**
 - `references/track-playbooks.md` — how each subarea frames problems, evaluates, and writes, with reviewer checklists and verbatim exemplar sentences (for calibration only). **Read the section for the user's track.**
 - `references/corpus-insights-2022-2026.md` — statistics from 346 papers, 12 Best Paper profiles, cross-cutting patterns, and what the study can and cannot support. **Read when you need evidence for a style claim or exemplars of Best Papers.**
 - `references/osdi_2022_2026_catalog_compact.jsonl` — every OSDI '22–'26 paper (id, year, track, title, abstract, PDF URL). Do not read it whole; search it with the script.
